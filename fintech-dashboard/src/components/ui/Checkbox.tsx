@@ -1,0 +1,101 @@
+// Checkbox Component
+// Form choice control with draw-on checkmark, spring press feedback
+
+'use client';
+
+import { forwardRef, type InputHTMLAttributes, type Ref } from 'react';
+import { motion } from 'motion/react';
+import { cn } from '@/lib/utils';
+import { SPRING_PRESS, TRANSITION_FAST } from '@/lib/ease';
+import { Check } from 'lucide-react';
+
+export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+  label?: string;
+  indeterminate?: boolean;
+}
+
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
+  (
+    {
+      className,
+      label,
+      indeterminate = false,
+      checked,
+      disabled,
+      id: providedId,
+      ...props
+    },
+    ref
+  ) => {
+    const generatedId = `checkbox-${Math.random().toString(36).substr(2, 9)}`;
+    const id = providedId || generatedId;
+
+    return (
+      <div className="flex items-center gap-2">
+        <motion.label className="relative inline-flex cursor-pointer" htmlFor={id}>
+          <input
+            ref={ref}
+            type="checkbox"
+            id={id}
+            checked={checked}
+            disabled={disabled}
+            indeterminate={indeterminate}
+            className="sr-only peer"
+            {...props}
+          />
+          <motion.div
+            className={cn(
+              'relative flex items-center justify-center',
+              'w-5 h-5 rounded-sm border-2',
+              'bg-white dark:bg-zinc-900',
+              'border-zinc-300 dark:border-zinc-600',
+              'peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500 peer-focus-visible:ring-offset-2',
+              'disabled:opacity-50 disabled:cursor-not-allowed',
+              'peer-checked:bg-blue-600 peer-checked:border-blue-600',
+              'peer-checked:dark:bg-blue-500 peer-checked:dark:border-blue-500',
+              'peer-indeterminate:bg-blue-600 peer-indeterminate:border-blue-600',
+              'transition-colors duration-150'
+            )}
+            whileTap={{ scale: 0.9 }}
+            transition={SPRING_PRESS}
+          >
+            <AnimatePresence>
+              {(checked || indeterminate) && (
+                <motion.svg
+                  className="absolute w-3.5 h-3.5 text-white stroke-current"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  strokeWidth={3}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 0.5, rotate: 10 }}
+                  transition={SPRING_BOUNCE}
+                >
+                  {indeterminate ? (
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  ) : (
+                    <polyline points="20 6 9 17 4 12" />
+                  )}
+                </motion.svg>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </motion.label>
+        {label && (
+          <span
+            className={cn(
+              'text-sm text-zinc-700 dark:text-zinc-300',
+              disabled && 'opacity-50 cursor-not-allowed'
+            )}
+          >
+            {label}
+          </span>
+        )}
+      </div>
+    );
+  }
+);
+
+Checkbox.displayName = 'Checkbox';

@@ -1,0 +1,11 @@
+{
+    "schema_version": 2,
+    "commit": "",
+    "indexed_at": "2026-10-21T08:23:12Z",
+    "project": "fintech-dashboard",
+    "nodes": 64,
+    "edges": 78,
+    "original_size": 1835008,
+    "compressed_size": 61404,
+    "compression_level": 9
+}

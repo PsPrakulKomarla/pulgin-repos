@@ -1,0 +1,378 @@
+{
+  "resourceRoot": "C:\\Users\\prakul\\Desktop\\pulgin repos",
+  "resources": {
+    "codebase-intelligence": {
+      "path": "00-core/codebase-intelligence/codebase-memory-mcp-main",
+      "useWhen": [
+        "repository architecture",
+        "dependencies",
+        "relationships",
+        "impact analysis"
+      ]
+    },
+    "persistent-memory": {
+      "path": "00-core/agent-memory/memory-graph-main",
+      "useWhen": [
+        "previous fixes",
+        "decisions",
+        "errors",
+        "patterns",
+        "workflows"
+      ]
+    },
+    "ui-ux-motion": {
+      "path": "01-agent-skills/motion/ai-ui-ux-motion-engine-main",
+      "useWhen": [
+        "UI/UX",
+        "motion design",
+        "interactive frontend"
+      ]
+    },
+    "animated-components": {
+      "path": "01-agent-skills/motion/motion-ui-skill-main",
+      "useWhen": [
+        "animated React components",
+        "animated Next.js components"
+      ]
+    },
+    "3d-charts": {
+      "path": "04-3d-webgl/3d-charts/tricharts-main",
+      "useWhen": [
+        "3D charts",
+        "data visualization"
+      ]
+    },
+    "3d-analytics": {
+      "path": "05-visualization/dashboards/3danalytics-main",
+      "useWhen": [
+        "3D analytics",
+        "analytical visualization"
+      ]
+    },
+    "3d-globe": {
+      "path": "05-visualization/globes/Webgl-Data-Globe-main",
+      "useWhen": [
+        "3D globe",
+        "earth visualization"
+      ]
+    },
+    "gis-mapping": {
+      "path": "05-visualization/maps/react-visgl-maplibre-master",
+      "useWhen": [
+        "GIS",
+        "maps",
+        "geospatial visualization",
+        "MapLibre",
+        "WebGL maps"
+      ]
+    },
+    "network-visualization": {
+      "path": "05-visualization/networks/netuniverse-main",
+      "useWhen": [
+        "network graph",
+        "transaction graph",
+        "relationship visualization"
+      ]
+    },
+    "glass-ui": {
+      "path": "03-ui-ux/glassmorphism/liquid-glass-react-master",
+      "useWhen": [
+        "glass UI",
+        "glassmorphism",
+        "liquid glass"
+      ]
+    },
+    "ui-reference": {
+      "path": "03-ui-ux/references/better-web-ui-main",
+      "useWhen": [
+        "UI reference",
+        "web design patterns"
+      ]
+    },
+    "web-performance": {
+      "path": "08-performance/webgl-performance/web-optimization-main",
+      "useWhen": [
+        "Three.js performance",
+        "WebGL performance",
+        "R3F performance",
+        "shader optimization"
+      ]
+    },
+    "dataset-discovery": {
+      "path": "09-data/dataset-catalogs/awesome-public-datasets",
+      "useWhen": [
+        "dataset discovery",
+        "finding public datasets"
+      ]
+    },
+    "computer-use-datasets": {
+      "path": "09-data/computer-use/Computer-Browser-Phone-Use-Agent-Datasets",
+      "useWhen": [
+        "computer-use agents",
+        "browser agents",
+        "phone-use agents",
+        "agent benchmarks"
+      ]
+    },
+    "pretrained-models": {
+      "path": "MODEL-HUB (absent - see useWhen)",
+      "useWhen": [
+        "pretrained model selection",
+        "AI model discovery",
+        "transfer learning",
+        "inference model selection",
+        "NOTE: no local model resources exist in pulgin repos (MODEL-HUB folder is absent on disk)",
+        "use installed provider SDKs (OpenAI, Anthropic, Bedrock, Vertex, Ollama local) or hosted registries such as Hugging Face for pretrained models"
+      ]
+    },
+    "assemblyai": {
+      "path": "10-audio-voice/skills/assemblyai-skill",
+      "useWhen": [
+        "speech-to-text",
+        "audio transcription",
+        "audio intelligence",
+        "voice agents",
+        "AssemblyAI API"
+      ]
+    },
+    "neo4j-agent-memory": {
+      "path": "00-core/agent-memory/agent-memory-main",
+      "useWhen": [
+        "graph-native agent memory",
+        "long-term agent memory backed by Neo4j",
+        "conversation memory as knowledge graph",
+        "reasoning memory and reasoning traces",
+        "entity extraction (POLE models, spaCy, GLiNER, LLM)",
+        "multi-tenant memory scoping",
+        "LangChain, Pydantic AI, Google ADK, CrewAI integrations",
+        "MCP server with 16 memory tools",
+        "NAMS hosted service (memory.neo4jlabs.com) or self-hosted Neo4j 5.20+"
+      ]
+    },
+    "taste-skill": {
+      "path": "taste-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "type": "agent-skill (frontend design direction)",
+      "capabilities": {
+        "primary": ["anti-slop frontend design direction", "layout, typography, spacing, visual hierarchy and motion quality"],
+        "secondary": ["brief inference (design read)", "adjustable design dials", "audit-first redesign workflow"]
+      },
+      "license": "MIT",
+      "installedSkills": ["taste-skill (skill name: design-taste-frontend)", "redesign-skill (skill name: redesign-existing-projects)"],
+      "installedTo": ["~/.agents/skills", "~/.cline/skills", "~/.codex/skills", "~/.config/opencode/skills", "~/.cursor/skills", "~/.gemini/config/skills"],
+      "supportedAgents": ["Cline (INVOCABLE — runtime verified)", "Codex (CONFIGURED)", "OpenCode (CONFIGURED)", "Cursor (CONFIGURED)", "Antigravity via ~/.gemini/config/skills (CONFIGURED, not runtime-tested)"],
+      "dependencies": ["none — instruction-file skill"],
+      "useWhen": ["new landing pages, portfolios, marketing/editorial sites", "frontend implementation quality", "reducing generic AI-generated interfaces", "improving an existing project's design (redesign-skill)"],
+      "doNotUseWhen": ["dashboards, data tables, multi-step product UI (skill explicitly excludes these)", "motion strategy and animation recipes (use motion-anything)", "performance or accessibility auditing (use impeccable detect / web-optimization)"],
+      "overlaps": ["ai-ui-ux-motion-engine", "impeccable", "better-web-ui-main", "awesome-design-skills"],
+      "verification": "RUNTIME VERIFIED — invoked in Cline; full SKILL.md loaded via native skill mechanism. Other repo skills (gpt-taste, imagegen-*, brandkit, soft/minimalist/brutalist, output-skill) intentionally NOT installed."
+    },
+    "impeccable": {
+      "path": "impeccable",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "type": "agent-skill + standalone CLI design detector",
+      "capabilities": {
+        "primary": ["design critique and UI audit", "deterministic anti-pattern detection (59 rules: side-tab borders, purple gradients, bounce easing, dark glows, contrast, touch targets, line length)", "visual polish workflows (craft, bolder, clarify, distill)"],
+        "secondary": ["design-system documentation", "hooks for automatic scans", "live browser DOM iteration"]
+      },
+      "license": "Apache-2.0",
+      "installedSkills": ["impeccable (from .agents/skills/impeccable universal build)"],
+      "installedTo": ["~/.agents/skills", "~/.cline/skills", "~/.codex/skills", "~/.config/opencode/skills", "~/.cursor/skills", "~/.gemini/config/skills"],
+      "supportedAgents": ["upstream supports Cursor, Claude Code, Copilot, Gemini CLI, Codex, Grok, OpenCode, Antigravity; locally CONFIGURED for Cline/Codex/OpenCode/Cursor/Antigravity skill discovery; CLI detect is agent-independent"],
+      "dependencies": ["engine binary at ~/.impeccable/bin/impeccable.exe (v4.0.0, installed manually)", "Node only for npx shims", "Chrome/Chromium/Edge only for URL scans"],
+      "useWhen": ["UI audit before shipping", "detecting AI-slop anti-patterns", "design critique and polish passes", "contrast/accessibility sanity checks"],
+      "doNotUseWhen": ["building new UI direction from scratch (use taste-skill)", "backend-only tasks", "motion strategy (use motion-anything)"],
+      "overlaps": ["taste-skill", "better-web-ui-main", "web-optimization-main"],
+      "verification": "RUNTIME VERIFIED — detect slop.html found 7 anti-patterns (side-tab, dark-glow, ai-color-palette, low-contrast x3), exit code 2. NOTE: launcher first-run auto-download was corrupted/quarantined once ('checksum mismatch'); manual download of engine-v0.1.14 succeeded. Automatic hooks NOT installed (require per-harness interactive trust approval)."
+    },
+    "awesome-design-skills": {
+      "path": "awesome-design-skills",
+      "repo": "https://github.com/bergside/awesome-design-skills",
+      "type": "discovery catalog of design-system skills (67 styles, SKILL.md + DESIGN.md each)",
+      "capabilities": {
+        "primary": ["discover reusable design-system styles (editorial, bento, brutalism, neobrutalism, minimal, glassmorphism, shadcn, riso, retro, and more)"],
+        "secondary": ["pull a single style per project via `npx typeui.sh pull <slug>` or direct copy of skills/<slug>/SKILL.md"]
+      },
+      "license": "MIT",
+      "installedSkills": ["none globally — catalog only"],
+      "installedTo": [],
+      "supportedAgents": ["any agent that reads SKILL.md files"],
+      "dependencies": ["npx/typeui.sh CLI only for online pulls; local catalog is plain markdown"],
+      "selectionRules": ["CATALOG ONLY — never copy the whole catalog into agent skills dirs", "pick at most one style per project, when the project's visual direction calls for it", "prefer taste-skill for direction unless a specific named style is requested"],
+      "useWhen": ["a project needs an explicit named visual direction (editorial, bento, neobrutalism, ...)", "comparing alternative design directions"],
+      "doNotUseWhen": ["ordinary UI work (overkill — load taste-skill instead)", "auditing (use impeccable)"],
+      "overlaps": ["taste-skill (direction-setting overlaps; taste-skill is the default)", "impeccable (the catalog contains its own 'impeccable' style entry)"],
+      "verification": "RUNTIME VERIFIED — skills/index.json parsed (67 slugs); skills/editorial/SKILL.md verified readable as a selected design reference. typeui.sh CLI dry-run PARTIAL (npx spinner output not capturable in this shell; local catalog access fully works)."
+    },
+    "img2threejs": {
+      "path": "img2threejs",
+      "repo": "https://github.com/img2threejs/img2threejs",
+      "type": "agent-skill (image-to-3D reconstruction by code, NOT mesh/photogrammetry generation)",
+      "capabilities": {
+        "primary": ["rebuild an object/character from a reference image as a code-only, procedural, animation-ready Three.js model", "ObjectSculptSpec JSON + TypeScript factory returning THREE.Group with sculptRuntime userData"],
+        "secondary": ["staged quality-gated pipeline (blockout, structural, form, material, surface, lighting, interaction, optimization)", "GLB emission targets", "character/anatomy track"]
+      },
+      "license": "Apache-2.0",
+      "installedSkills": ["img2threejs (SKILL.md router + grimoire/ + forge/ + docs/)"],
+      "installedTo": ["~/.agents/skills", "~/.cline/skills", "~/.codex/skills", "~/.config/opencode/skills", "~/.cursor/skills", "~/.gemini/config/skills"],
+      "supportedAgents": ["Claude Code, Codex, OpenCode per upstream; CONFIGURED for all five local agents via skills dirs"],
+      "dependencies": ["Python 3.10+ stdlib for forge/ scripts (on this Windows box invoke as `python`; the `python3` alias is absent)", "agent vision or a browser tool for render-vs-reference review", "no GPU and no external APIs required (sponsored generative-3D APIs are optional comparison tools only)"],
+      "useWhen": ["turning a reference image into procedural Three.js geometry", "code-only 3D assets that must stay editable and animatable", "complements existing Three.js/WebGL/globe/map resources"],
+      "doNotUseWhen": ["photogrammetry or mesh extraction is required", "data visualization charts (use tricharts)", "globe/map scenes (use existing globe/map resources)"],
+      "overlaps": ["04-3d-webgl resources (complementary: those are scenes/components; this is object reconstruction)", "Webgl-Data-Globe", "tricharts"],
+      "verification": "RUNTIME VERIFIED — forge/state.py (init/status/mark) executes from the installed skill copy under Python 3.10.11. Identity confirmed: official repo is img2threejs/img2threejs (17.9k stars); CCPR-2025/img2threejs is a stale fork and Alice-P197/img2threejs is a 1-star copy — neither installed."
+    },
+    "ponytail": {
+      "path": "00-core/agent-infrastructure/ponytail",
+      "repo": "https://github.com/DietrichGebert/ponytail",
+      "type": "agent rules + plugin system (lazy senior dev mode)",
+      "capabilities": {
+        "primary": ["YAGNI-first coding policy", "stdlib/native/installed-deps-first ladder", "minimal-diff discipline"],
+        "secondary": ["intensity levels lite/full/ultra", "audit/debt/gain slash commands"]
+      },
+      "license": "MIT",
+      "version": "4.13.0 (local clone, git main clean @ 552acd5)",
+      "installedTo": [
+        "~/.cline/rules/ponytail.md",
+        "~/.codex (marketplace ponytail@ponytail enabled — uses GitHub clone, NOT the local copy)",
+        "~/.config/opencode (plugin: local .opencode/plugins/ponytail.mjs)",
+        "~/.cursor/rules/ponytail.mdc (alwaysApply)"
+      ],
+      "supportedAgents": ["Cline (rules PASS)", "Codex (marketplace plugin CONFIGURED)", "OpenCode (local plugin PASS)", "Cursor (rule PASS)", "Antigravity NOT CONFIGURED (repo ships gemini-extension.json + skills/ponytail/SKILL.md, unused)"],
+      "dependencies": ["none — instruction/plugin files"],
+      "useWhen": ["every coding task where minimal solution discipline is wanted", "reviewing AI-generated diffs for over-engineering"],
+      "doNotUseWhen": ["non-coding tasks", "when the user explicitly requests a fuller implementation"],
+      "overlaps": ["none locally"],
+      "verification": "RECHECKED 2026-10-18 Phase 4: package.json version 4.13.0; adapters .opencode/.cursor/.clinerules/.agents/.claude-plugin/.codex-plugin all present; OpenCode plugin target file exists; Codex marketplace cache populated. Local copy vs marketplace copy can DRIFT (documented risk R2)."
+    },
+    "motion-intelligence": {
+      "path": "03-ui-ux/animation/motion-anything",
+      "repo": "https://github.com/nexu-io/motion-anything",
+      "type": "agent-skill (animation technology selection + motion intent classification)",
+      "capabilities": {
+        "primary": ["choose the right animation stack (CSS/Motion, GSAP, R3F+Drei, React Spring, Theatre.js, Lenis, Postprocessing)", "map natural-language motion requests to implementation strategies"]
+      },
+      "license": "Apache-2.0",
+      "installedSkills": ["motion-anything (root router) + decision/SKILL.md (animation-strategy) + motion-intent/SKILL.md"],
+      "installedTo": ["~/.agents/skills/motion-anything"],
+      "supportedAgents": ["Cline (INVOCABLE — runtime verified 2026-10-18)", "Codex/OpenCode/Cursor/Antigravity NOT INSTALLED in their skills dirs"],
+      "dependencies": ["none — instruction-file skill"],
+      "useWhen": ["UI animation requested and the correct animation technology is unclear", "page transitions, scroll reveals, parallax, cinematic motion"],
+      "doNotUseWhen": ["static UI work", "component library browsing (use motion-ui / react-bits)"],
+      "overlaps": ["ai-ui-ux-motion-engine", "motion-ui-skill", "GSAP", "react-bits"],
+      "verification": "RECHECKED 2026-10-18 Phase 4: root SKILL.md router + both sub-SKILL.md files present with valid frontmatter; root router listed in Cline's live skill set this session."
+    },
+    "code-intelligence": {
+      "path": "00-core/codebase-intelligence/serena",
+      "repo": "https://github.com/oraios/serena",
+      "type": "source repository + agent-skill set (semantic code intelligence)",
+      "capabilities": {
+        "primary": ["semantic symbol discovery", "precise code edits", "symbol reference/impact analysis"]
+      },
+      "license": "Apache-2.0",
+      "installedSkills": ["serena (root router) + symbol-search + precise-edit + symbol-references"],
+      "installedTo": ["~/.agents/skills/serena"],
+      "supportedAgents": ["Cline (router added 2026-10-19 Phase 4 Item 3)", "others NOT INSTALLED"],
+      "dependencies": ["Serena runtime (MCP server, language servers) required for actual execution — skill files alone are guidance"],
+      "useWhen": ["locating symbols by meaning", "refactors needing reference awareness"],
+      "doNotUseWhen": ["string-literal search (grep is fine)", "repos where LSP tooling is unavailable"],
+      "overlaps": ["codebase-memory-mcp search_graph"],
+      "verification": "RECHECKED 2026-10-18: git main clean @ 3b99f8b0; 3 sub-skills verified with frontmatter."
+    },
+    "security": {
+      "path": "07-security/penetration-testing/strix",
+      "repo": "https://github.com/usestrix/strix",
+      "type": "source repository + agent-skill set (authorized offensive security)",
+      "capabilities": {
+        "primary": ["white-box code vuln discovery with sandbox-proven PoCs", "black-box web/API pentesting", "OWASP Top 10:2025 + API Top 10:2023", "CI diff-scoped scanning", "finding remediation + re-verification", "managed app.strix.ai platform runs"]
+      },
+      "license": "Apache-2.0",
+      "installedSkills": ["strix (root router) + 9 sub-skills (find/penetration-testing/api-security-testing/owasp-top-10/web-app/application-security/ci-scanning/fix/managed-pentesting)"],
+      "installedTo": ["~/.agents/skills/strix"],
+      "supportedAgents": ["Cline (router added 2026-10-19 Phase 4 Item 3)", "others NOT INSTALLED"],
+      "dependencies": ["self-hosted: Docker + LLM provider; managed: app.strix.ai account/credits; AUTHORIZED targets only"],
+      "useWhen": ["authorized pentests, security reviews, CI security gates, remediation of found vulns"],
+      "doNotUseWhen": ["unauthorized targets", "non-UI/non-security tasks"],
+      "overlaps": ["07-security category refs"],
+      "verification": "RECHECKED 2026-10-18: git main clean @ f1386ca; all 9 sub-skill SKILL.md files verified."
+    },
+    "browser-automation": {
+      "path": "06-browser-automation/browserbase/browserbase-skills",
+      "repo": "https://github.com/browserbase/skills",
+      "type": "agent-skill set (browser automation/testing via Browserbase)",
+      "capabilities": {
+        "primary": ["browser control for web testing", "UI behavior validation", "screenshots/traces", "autonomous browsing"]
+      },
+      "license": "Apache-2.0",
+      "installedSkills": ["browserbase (root router) + automation (browser-automation) + testing (browser-testing)"],
+      "installedTo": ["~/.agents/skills/browserbase"],
+      "supportedAgents": ["Cline (router added 2026-10-19 Phase 4 Item 3)", "others NOT INSTALLED"],
+      "dependencies": ["Browserbase API key + account for cloud sessions (skill files readable without)"],
+      "useWhen": ["web app testing", "UI validation", "browser-based research"],
+      "doNotUseWhen": ["no-browser tasks"],
+      "overlaps": ["Codex bundled browser plugin", "webcmd-browser skill"],
+      "verification": "RECHECKED 2026-10-18: git main clean @ 6811ca3; both sub-skills verified."
+    },
+    "react-bits": {
+      "path": "01-ui-ux/react-bits",
+      "type": "source repository (animated React component library)",
+      "useWhen": ["animated React components", "copy-paste UI bits", "declares three/@react-three/fiber/drei deps (reference for R3F usage)"],
+      "verification": "git main clean @ 06b3dfa8; registry path verified 2026-10-18."
+    },
+    "skiper-ui": {
+      "path": "01-ui-ux/skiper-ui",
+      "type": "source repository (modern UI layouts/components)",
+      "useWhen": ["layout component reference", "interaction patterns"],
+      "verification": "git main clean @ f9dfd89 (2025-07-31 — oldest repo; may be stale upstream)."
+    },
+    "gsap": {
+      "path": "01-ui-ux/GSAP",
+      "type": "source repository (animation library, full source incl. src/types)",
+      "useWhen": ["timeline/scroll animation reference", "GSAP usage questions", "companion to motion-anything decisions"],
+      "verification": "git master clean @ 13e2b79."
+    },
+    "animaster": {
+      "path": "01-ui-ux/animaster",
+      "type": "documentation/reference resource",
+      "useWhen": ["animation technique reference"],
+      "verification": "present, NO-GIT (zip extract)."
+    },
+    "brag": {
+      "path": "01-agent-skills/general/brag",
+      "type": "agent-skill source (installed copies live in agent skill dirs)",
+      "installedTo": ["~/.agents/skills/brag", "~/.gemini/config/skills/brag"],
+      "supportedAgents": ["Cline (INVOCABLE — in live skill list)", "Antigravity (CONFIGURED)"],
+      "useWhen": ["tasks matching brag's SKILL.md description"],
+      "verification": "git main clean @ 7079945; SKILL.md present in both install locations."
+    },
+    "webcmd-skills": {
+      "path": "EXTERNAL: C:/Users/prakul/.webcmd/skills",
+      "type": "skill set (web command tooling) exposed to agents via junctions",
+      "installedSkills": ["smart-search", "webcmd-usage", "webcmd-browser", "webcmd-browser-sitemap", "webcmd-sitemap-author", "webcmd-adapter-author", "webcmd-autofix"],
+      "installedTo": ["~/.agents/skills (7 junctions — targets verified resolvable)"],
+      "supportedAgents": ["Cline (INVOCABLE — all 7 in live skill list)", "others NOT INSTALLED"],
+      "dependencies": ["webcmd runtime at ~/.webcmd"],
+      "useWhen": ["webcmd workflows", "web/browser/sitemap commands"],
+      "verification": "RECHECKED 2026-10-18: junction targets exist; NOTE path is OUTSIDE resourceRoot (only absolute-path entry — flagged for Phase 6 normalization)."
+    },
+    "emil-skills": {
+      "path": "emilkowalski-skills",
+      "repo": "https://github.com/emilkowalski/skills",
+      "type": "agent-skill set (design + animation guidance for designers/engineers, MIT, by Emil Kowalski — Vercel/Linear alumni)",
+      "capabilities": {
+        "primary": ["animation craft (curves, durations, properties)", "strict animation review", "codebase-wide animation audit + prioritized plans", "finding genuine motion opportunities", "animation performance debugging", "motion vocabulary for precise prompts", "Apple design/motion principles for web", "UI library selection", "multi-variant UI prototyping", "mobile native-feel fixes", "worst-case data UI breaking"],
+        "secondary": ["main design-eng guidance skill (emil-design-eng) as the umbrella entry point"]
+      },
+      "license": "MIT",
+      "installedSkills": ["emil-design-eng", "animate", "review-animations", "improve-animations", "find-animation-opportunities", "animation-performance", "animation-vocabulary", "apple-design", "pick-ui-library", "prototype", "mobile-native", "break-ui"],
+      "excludedUpstream": ["animate-expo (React Native/Expo — no RN project)", "write-swift (Swift — no Swift project)", "ask-sonner (Sonner toast lib — no Sonner usage)"],
+      "installedTo": ["~/.agents/skills", "~/.codex/skills", "~/.config/opencode/skills", "~/.cursor/skills", "~/.gemini/config/skills"],
+      "supportedAgents": ["Cline (INVOCABLE via ~/.agents/skills — runtime verified 2026-10-20)", "Codex/OpenCode/Cursor/Antigravity (installed to their skills dirs; runtime NOT VERIFIED — runtimes not invokable from audit session)"],
+      "dependencies": ["none — instruction-file skills; companion files (RECIPES/STANDARDS/AUDIT/PLAN-TEMPLATE/PICKER/CATALOG .md) preserved per skill"],
+      "useWhen": ["building or reviewing animations", "choosing easing/duration/properties", "auditing animation performance", "picking UI libraries", "prototyping UI variants", "making web apps feel native on mobile", "stress-testing UI with worst-case data"],
+      "doNotUseWhen": ["React Native/Expo projects (use animate-expo from upstream)", "Swift development (use write-swift from upstream)", "Sonner-specific work (use ask-sonner from upstream)"],
+      "overlaps": ["motion-anything (technology selection vs craft)", "motion-ui (components vs guidance)", "ai-ui-ux-motion-engine"],
+      "verification": "INSTALLED 2026-10-20 from official clone (git main @ 2d22863) into 5 agent skill dirs; 60/60 SKILL.md verified present; excluded upstream skills confirmed absent; companion files preserved; protected installs (motion-anything, motion-ui, taste-skill, impeccable) untouched."
+    }
+  }
+}

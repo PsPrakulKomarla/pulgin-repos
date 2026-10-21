@@ -1,0 +1,226 @@
+{
+  "resourceRoot": "C:\\Users\\prakul\\Desktop\\pulgin repos",
+  "resources": {
+    "codebase-intelligence": {
+      "path": "00-core/codebase-intelligence/codebase-memory-mcp-main",
+      "useWhen": [
+        "repository architecture",
+        "dependencies",
+        "relationships",
+        "impact analysis"
+      ]
+    },
+    "persistent-memory": {
+      "path": "00-core/agent-memory/memory-graph-main",
+      "useWhen": [
+        "previous fixes",
+        "decisions",
+        "errors",
+        "patterns",
+        "workflows"
+      ]
+    },
+    "ui-ux-motion": {
+      "path": "01-agent-skills/motion/ai-ui-ux-motion-engine-main",
+      "useWhen": [
+        "UI/UX",
+        "motion design",
+        "interactive frontend"
+      ]
+    },
+    "animated-components": {
+      "path": "01-agent-skills/motion/motion-ui-skill-main",
+      "useWhen": [
+        "animated React components",
+        "animated Next.js components"
+      ]
+    },
+    "3d-charts": {
+      "path": "04-3d-webgl/3d-charts/tricharts-main",
+      "useWhen": [
+        "3D charts",
+        "data visualization"
+      ]
+    },
+    "3d-analytics": {
+      "path": "05-visualization/dashboards/3danalytics-main",
+      "useWhen": [
+        "3D analytics",
+        "analytical visualization"
+      ]
+    },
+    "3d-globe": {
+      "path": "05-visualization/globes/Webgl-Data-Globe-main",
+      "useWhen": [
+        "3D globe",
+        "earth visualization"
+      ]
+    },
+    "gis-mapping": {
+      "path": "05-visualization/maps/react-visgl-maplibre-master",
+      "useWhen": [
+        "GIS",
+        "maps",
+        "geospatial visualization",
+        "MapLibre",
+        "WebGL maps"
+      ]
+    },
+    "network-visualization": {
+      "path": "05-visualization/networks/netuniverse-main",
+      "useWhen": [
+        "network graph",
+        "transaction graph",
+        "relationship visualization"
+      ]
+    },
+    "glass-ui": {
+      "path": "03-ui-ux/glassmorphism/liquid-glass-react-master",
+      "useWhen": [
+        "glass UI",
+        "glassmorphism",
+        "liquid glass"
+      ]
+    },
+    "ui-reference": {
+      "path": "03-ui-ux/references/better-web-ui-main",
+      "useWhen": [
+        "UI reference",
+        "web design patterns"
+      ]
+    },
+    "web-performance": {
+      "path": "08-performance/webgl-performance/web-optimization-main",
+      "useWhen": [
+        "Three.js performance",
+        "WebGL performance",
+        "R3F performance",
+        "shader optimization"
+      ]
+    },
+    "dataset-discovery": {
+      "path": "09-data/dataset-catalogs/awesome-public-datasets",
+      "useWhen": [
+        "dataset discovery",
+        "finding public datasets"
+      ]
+    },
+    "computer-use-datasets": {
+      "path": "09-data/computer-use/Computer-Browser-Phone-Use-Agent-Datasets",
+      "useWhen": [
+        "computer-use agents",
+        "browser agents",
+        "phone-use agents",
+        "agent benchmarks"
+      ]
+    },
+    "pretrained-models": {
+      "path": "MODEL-HUB (absent - see useWhen)",
+      "useWhen": [
+        "pretrained model selection",
+        "AI model discovery",
+        "transfer learning",
+        "inference model selection",
+        "NOTE: no local model resources exist in pulgin repos (MODEL-HUB folder is absent on disk)",
+        "use installed provider SDKs (OpenAI, Anthropic, Bedrock, Vertex, Ollama local) or hosted registries such as Hugging Face for pretrained models"
+      ]
+    },
+    "assemblyai": {
+      "path": "10-audio-voice/skills/assemblyai-skill",
+      "useWhen": [
+        "speech-to-text",
+        "audio transcription",
+        "audio intelligence",
+        "voice agents",
+        "AssemblyAI API"
+      ]
+    },
+    "neo4j-agent-memory": {
+      "path": "00-core/agent-memory/agent-memory-main",
+      "useWhen": [
+        "graph-native agent memory",
+        "long-term agent memory backed by Neo4j",
+        "conversation memory as knowledge graph",
+        "reasoning memory and reasoning traces",
+        "entity extraction (POLE models, spaCy, GLiNER, LLM)",
+        "multi-tenant memory scoping",
+        "LangChain, Pydantic AI, Google ADK, CrewAI integrations",
+        "MCP server with 16 memory tools",
+        "NAMS hosted service (memory.neo4jlabs.com) or self-hosted Neo4j 5.20+"
+      ]
+    },
+    "taste-skill": {
+      "path": "taste-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "type": "agent-skill (frontend design direction)",
+      "capabilities": {
+        "primary": ["anti-slop frontend design direction", "layout, typography, spacing, visual hierarchy and motion quality"],
+        "secondary": ["brief inference (design read)", "adjustable design dials", "audit-first redesign workflow"]
+      },
+      "license": "MIT",
+      "installedSkills": ["taste-skill (skill name: design-taste-frontend)", "redesign-skill (skill name: redesign-existing-projects)"],
+      "installedTo": ["~/.agents/skills", "~/.cline/skills", "~/.codex/skills", "~/.config/opencode/skills", "~/.cursor/skills", "~/.gemini/config/skills"],
+      "supportedAgents": ["Cline (INVOCABLE — runtime verified)", "Codex (CONFIGURED)", "OpenCode (CONFIGURED)", "Cursor (CONFIGURED)", "Antigravity via ~/.gemini/config/skills (CONFIGURED, not runtime-tested)"],
+      "dependencies": ["none — instruction-file skill"],
+      "useWhen": ["new landing pages, portfolios, marketing/editorial sites", "frontend implementation quality", "reducing generic AI-generated interfaces", "improving an existing project's design (redesign-skill)"],
+      "doNotUseWhen": ["dashboards, data tables, multi-step product UI (skill explicitly excludes these)", "motion strategy and animation recipes (use motion-anything)", "performance or accessibility auditing (use impeccable detect / web-optimization)"],
+      "overlaps": ["ai-ui-ux-motion-engine", "impeccable", "better-web-ui-main", "awesome-design-skills"],
+      "verification": "RUNTIME VERIFIED — invoked in Cline; full SKILL.md loaded via native skill mechanism. Other repo skills (gpt-taste, imagegen-*, brandkit, soft/minimalist/brutalist, output-skill) intentionally NOT installed."
+    },
+    "impeccable": {
+      "path": "impeccable",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "type": "agent-skill + standalone CLI design detector",
+      "capabilities": {
+        "primary": ["design critique and UI audit", "deterministic anti-pattern detection (59 rules: side-tab borders, purple gradients, bounce easing, dark glows, contrast, touch targets, line length)", "visual polish workflows (craft, bolder, clarify, distill)"],
+        "secondary": ["design-system documentation", "hooks for automatic scans", "live browser DOM iteration"]
+      },
+      "license": "Apache-2.0",
+      "installedSkills": ["impeccable (from .agents/skills/impeccable universal build)"],
+      "installedTo": ["~/.agents/skills", "~/.cline/skills", "~/.codex/skills", "~/.config/opencode/skills", "~/.cursor/skills", "~/.gemini/config/skills"],
+      "supportedAgents": ["upstream supports Cursor, Claude Code, Copilot, Gemini CLI, Codex, Grok, OpenCode, Antigravity; locally CONFIGURED for Cline/Codex/OpenCode/Cursor/Antigravity skill discovery; CLI detect is agent-independent"],
+      "dependencies": ["engine binary at ~/.impeccable/bin/impeccable.exe (v4.0.0, installed manually)", "Node only for npx shims", "Chrome/Chromium/Edge only for URL scans"],
+      "useWhen": ["UI audit before shipping", "detecting AI-slop anti-patterns", "design critique and polish passes", "contrast/accessibility sanity checks"],
+      "doNotUseWhen": ["building new UI direction from scratch (use taste-skill)", "backend-only tasks", "motion strategy (use motion-anything)"],
+      "overlaps": ["taste-skill", "better-web-ui-main", "web-optimization-main"],
+      "verification": "RUNTIME VERIFIED — detect slop.html found 7 anti-patterns (side-tab, dark-glow, ai-color-palette, low-contrast x3), exit code 2. NOTE: launcher first-run auto-download was corrupted/quarantined once ('checksum mismatch'); manual download of engine-v0.1.14 succeeded. Automatic hooks NOT installed (require per-harness interactive trust approval)."
+    },
+    "awesome-design-skills": {
+      "path": "awesome-design-skills",
+      "repo": "https://github.com/bergside/awesome-design-skills",
+      "type": "discovery catalog of design-system skills (67 styles, SKILL.md + DESIGN.md each)",
+      "capabilities": {
+        "primary": ["discover reusable design-system styles (editorial, bento, brutalism, neobrutalism, minimal, glassmorphism, shadcn, riso, retro, and more)"],
+        "secondary": ["pull a single style per project via `npx typeui.sh pull <slug>` or direct copy of skills/<slug>/SKILL.md"]
+      },
+      "license": "MIT",
+      "installedSkills": ["none globally — catalog only"],
+      "installedTo": [],
+      "supportedAgents": ["any agent that reads SKILL.md files"],
+      "dependencies": ["npx/typeui.sh CLI only for online pulls; local catalog is plain markdown"],
+      "selectionRules": ["CATALOG ONLY — never copy the whole catalog into agent skills dirs", "pick at most one style per project, when the project's visual direction calls for it", "prefer taste-skill for direction unless a specific named style is requested"],
+      "useWhen": ["a project needs an explicit named visual direction (editorial, bento, neobrutalism, ...)", "comparing alternative design directions"],
+      "doNotUseWhen": ["ordinary UI work (overkill — load taste-skill instead)", "auditing (use impeccable)"],
+      "overlaps": ["taste-skill (direction-setting overlaps; taste-skill is the default)", "impeccable (the catalog contains its own 'impeccable' style entry)"],
+      "verification": "RUNTIME VERIFIED — skills/index.json parsed (67 slugs); skills/editorial/SKILL.md verified readable as a selected design reference. typeui.sh CLI dry-run PARTIAL (npx spinner output not capturable in this shell; local catalog access fully works)."
+    },
+    "img2threejs": {
+      "path": "img2threejs",
+      "repo": "https://github.com/img2threejs/img2threejs",
+      "type": "agent-skill (image-to-3D reconstruction by code, NOT mesh/photogrammetry generation)",
+      "capabilities": {
+        "primary": ["rebuild an object/character from a reference image as a code-only, procedural, animation-ready Three.js model", "ObjectSculptSpec JSON + TypeScript factory returning THREE.Group with sculptRuntime userData"],
+        "secondary": ["staged quality-gated pipeline (blockout, structural, form, material, surface, lighting, interaction, optimization)", "GLB emission targets", "character/anatomy track"]
+      },
+      "license": "Apache-2.0",
+      "installedSkills": ["img2threejs (SKILL.md router + grimoire/ + forge/ + docs/)"],
+      "installedTo": ["~/.agents/skills", "~/.cline/skills", "~/.codex/skills", "~/.config/opencode/skills", "~/.cursor/skills", "~/.gemini/config/skills"],
+      "supportedAgents": ["Claude Code, Codex, OpenCode per upstream; CONFIGURED for all five local agents via skills dirs"],
+      "dependencies": ["Python 3.10+ stdlib for forge/ scripts (on this Windows box invoke as `python`; the `python3` alias is absent)", "agent vision or a browser tool for render-vs-reference review", "no GPU and no external APIs required (sponsored generative-3D APIs are optional comparison tools only)"],
+      "useWhen": ["turning a reference image into procedural Three.js geometry", "code-only 3D assets that must stay editable and animatable", "complements existing Three.js/WebGL/globe/map resources"],
+      "doNotUseWhen": ["photogrammetry or mesh extraction is required", "data visualization charts (use tricharts)", "globe/map scenes (use existing globe/map resources)"],
+      "overlaps": ["04-3d-webgl resources (complementary: those are scenes/components; this is object reconstruction)", "Webgl-Data-Globe", "tricharts"],
+      "verification": "RUNTIME VERIFIED — forge/state.py (init/status/mark) executes from the installed skill copy under Python 3.10.11. Identity confirmed: official repo is img2threejs/img2threejs (17.9k stars); CCPR-2025/img2threejs is a stale fork and Alice-P197/img2threejs is a 1-star copy — neither installed."
+    }
+  }
+}

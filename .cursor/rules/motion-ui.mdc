@@ -1,0 +1,13 @@
+---
+description: Motion UI animated components library and design system
+globs: **/*.{tsx,jsx,ts,js,css}
+alwaysApply: false
+---
+
+# Motion UI Integration
+
+When building animated UI components, widgets, or craft surfaces:
+1. Check for latest skill version before activation: `node .agents/skills/motion-ui/bin/updater.mjs --silent`.
+2. Consult `.agents/skills/motion-ui/SKILL.md` and `.agents/skills/motion-ui/catalog.json`.
+3. Provide required component source code and shared utilities (`@/lib/styles`, `@/lib/ease`, `@/lib/utils`, `@/lib/hooks/*`).
+4. Follow the 6 style presets (minimal, origin, enterprise, glow, ios, brutalist) as defined in `lib/styles.ts`.

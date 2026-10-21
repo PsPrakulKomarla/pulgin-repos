@@ -1,0 +1,105 @@
+/* globals.css - Global styles for Fintech Dashboard
+   Following Emil Kowalski's design engineering philosophy:
+   - Beauty is leverage: good defaults differentiate
+   - Unseen details compound: small things create big impacts
+   - Taste is trained, not innate: intentional design decisions
+   - No approximations: exact values, no invented curves
+   - Extend tokens, don't fork them
+   - Reduced motion and hover gating ship with animations
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom properties for design tokens */
+:root {
+  --radius: 8px;
+  --stagger-delay: 30ms;
+}
+
+/* Focus-visible state for keyboard accessibility */
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  background: var(--accent-primary);
+  color: var(--bg);
+  padding: 8px;
+  z-index: 100;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .stagger > * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Card hover state - GPU-accelerated */
+.card-hover {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Button press feedback - per Emil Kowalski */
+.button-press {
+  transition: transform 120ms ease-out;
+}
+
+.button-press:active {
+  transform: scale(0.97);
+}
+
+/* Table row staggered animation */
+.stagger-container > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 300ms ease-out forwards;
+}
+
+.stagger-container > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-container > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-container > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-container > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-container > *:nth-child(5) { animation-delay: 160ms; }
+
+/* Reduced motion - gentler variants, not zero */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: fadeIn 0.2s ease forwards !important;
+  }
+
+  .stagger-container > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

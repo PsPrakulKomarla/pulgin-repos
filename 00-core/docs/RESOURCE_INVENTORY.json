@@ -1,0 +1,115 @@
+{
+  "$comment": "RESOURCE_INVENTORY.json — verified Phase 0 inventory of the canonical resource root. Generated 2026-10-17. Read-only discovery; nothing was moved, deleted, cloned, or reinstalled. Paths relative to resourceRoot unless absolute. repoType: GIT = has .git with remote; ZIP = unzipped archive (no .git); DIR = plain folder; ROOT-CONFIG = config artifact embedded in root.",
+  "resourceRoot": "C:\\Users\\prakul\\Desktop\\pulgin repos",
+  "generated": "2026-10-17",
+  "phase": "0-inventory",
+  "totals": {
+    "approxSizeGB": 10.11,
+    "gitReposTopLevel": 16,
+    "gitReposNested": 6,
+    "zipArchives": 13,
+    "emptyPlaceholderDirs": 50,
+    "note": "The 6 nested git repos all live inside the misclassified stable-diffusion-webui (anomalies.A1)."
+  },
+  "registries": {
+    "canonical": {
+      "path": "RESOURCE-REGISTRY.json",
+      "status": "VALID",
+      "resourceCount": 17,
+      "pathCheck": "All 14 nested category paths resolve on disk. Also embeds rich entries for taste-skill, impeccable, awesome-design-skills, img2threejs (root-relative, valid)."
+    },
+    "legacy": {
+      "path": "C:\\Users\\prakul\\.ai-global\\RESOURCE-REGISTRY.json",
+      "status": "STALE",
+      "resourceCount": 20,
+      "pathCheck": "17 of 20 flat paths MISSING (pre-reorg flat layout). Only 01-ui-ux/react-bits, 01-ui-ux/skiper-ui, 01-ui-ux/GSAP resolve.",
+      "note": "Superseded by canonical registry. Phase 6 retirement candidate; do not delete until approval."
+    }
+  },
+  "gitRepos": [
+    { "path": "00-core\\agent-infrastructure\\ponytail", "remote": "https://github.com/DietrichGebert/ponytail.git", "branch": "main", "head": "552acd5", "dirty": 0 },
+    { "path": "00-core\\codebase-intelligence\\serena", "remote": "https://github.com/oraios/serena.git", "branch": "main", "head": "3b99f8b0", "dirty": 0 },
+    { "path": "01-agent-skills\\general\\brag", "remote": "https://github.com/latent-spaces/brag.git", "branch": "main", "head": "7079945", "dirty": 0 },
+    { "path": "01-ui-ux\\GSAP", "remote": "https://github.com/greensock/GSAP", "branch": "master", "head": "13e2b79", "dirty": 0, "dupCategory": "03-ui-ux" },
+    { "path": "01-ui-ux\\react-bits", "remote": "https://github.com/DavidHDev/react-bits", "branch": "main", "head": "310fc737", "dirty": 877, "dirtyNote": "877 modified, 0 untracked; autocrlf=true, bulk is CRLF noise but public/llms.txt has a real +1 line change. DO NOT discard. See anomalies.A4", "dupCategory": "03-ui-ux" },
+    { "path": "01-ui-ux\\skiper-ui", "remote": "https://github.com/nischayhq/skiper-ui", "branch": "main", "head": "f9dfd89", "dirty": 0, "dupCategory": "03-ui-ux" },
+    { "path": "03-ui-ux\\animation\\motion-anything", "remote": "https://github.com/nexu-io/motion-anything.git", "branch": "main", "head": "b016900", "dirty": 0 },
+    { "path": "06-browser-automation\\browserbase\\browserbase-skills", "remote": "https://github.com/browserbase/skills.git", "branch": "main", "head": "6811ca3", "dirty": 0 },
+    { "path": "07-security\\penetration-testing\\strix", "remote": "https://github.com/usestrix/strix.git", "branch": "main", "head": "f1386ca", "dirty": 0 },
+    { "path": "09-data\\computer-use\\Computer-Browser-Phone-Use-Agent-Datasets", "remote": "https://github.com/Khang-9966/Computer-Browser-Phone-Use-Agent-Datasets.git", "branch": "main", "head": "614d200", "dirty": 0 },
+    { "path": "09-data\\dataset-catalogs\\awesome-public-datasets", "remote": "https://github.com/awesomedata/awesome-public-datasets.git", "branch": "master", "head": "9857210", "dirty": 0 },
+    { "path": "10-audio-voice\\skills\\assemblyai-skill", "remote": "https://github.com/AssemblyAI/assemblyai-skill.git", "branch": "main", "head": "fb831c7", "dirty": 0 },
+    { "path": "awesome-design-skills", "remote": "https://github.com/bergside/awesome-design-skills.git", "branch": "main", "head": "f631a09", "dirty": 0, "looseAtRoot": true },
+    { "path": "img2threejs", "remote": "https://github.com/img2threejs/img2threejs.git", "branch": "main", "head": "d508b59", "dirty": 0, "looseAtRoot": true },
+    { "path": "impeccable", "remote": "https://github.com/pbakaus/impeccable.git", "branch": "main", "head": "08d5b4704", "dirty": 0, "looseAtRoot": true },
+    { "path": "taste-skill", "remote": "https://github.com/Leonxlnx/taste-skill.git", "branch": "main", "head": "f624f37", "dirty": 0, "looseAtRoot": true }
+  ],
+  "nestedGitRepos": [
+    { "path": "05-visualization\\maps\\react-visgl-maplibre-master\\stable-diffusion-webui", "note": "AUTOMATIC1111 sd-webui, NOT part of MapLibre. ~5.36 GB." },
+    { "path": "05-visualization\\maps\\react-visgl-maplibre-master\\stable-diffusion-webui\\repositories\\BLIP" },
+    { "path": "05-visualization\\maps\\react-visgl-maplibre-master\\stable-diffusion-webui\\repositories\\generative-models" },
+    { "path": "05-visualization\\maps\\react-visgl-maplibre-master\\stable-diffusion-webui\\repositories\\k-diffusion" },
+    { "path": "05-visualization\\maps\\react-visgl-maplibre-master\\stable-diffusion-webui\\repositories\\stable-diffusion-stability-ai" },
+    { "path": "05-visualization\\maps\\react-visgl-maplibre-master\\stable-diffusion-webui\\repositories\\stable-diffusion-webui-assets" }
+  ],
+  "zipArchives": [
+    { "path": "00-core\\codebase-intelligence\\codebase-memory-mcp-main", "registryId": "codebase-intelligence" },
+    { "path": "00-core\\agent-memory\\memory-graph-main", "registryId": "persistent-memory" },
+    { "path": "00-core\\agent-memory\\agent-memory-main", "registryId": "neo4j-agent-memory (legacy registry only)" },
+    { "path": "01-agent-skills\\motion\\ai-ui-ux-motion-engine-main", "registryId": "ui-ux-motion" },
+    { "path": "01-agent-skills\\motion\\motion-ui-skill-main", "registryId": "animated-components" },
+    { "path": "03-ui-ux\\glassmorphism\\liquid-glass-react-master", "registryId": "glass-ui" },
+    { "path": "03-ui-ux\\references\\better-web-ui-main", "registryId": "ui-reference" },
+    { "path": "04-3d-webgl\\3d-charts\\tricharts-main", "registryId": "3d-charts" },
+    { "path": "05-visualization\\dashboards\\3danalytics-main", "registryId": "3d-analytics" },
+    { "path": "05-visualization\\globes\\Webgl-Data-Globe-main", "registryId": "3d-globe" },
+    { "path": "05-visualization\\maps\\react-visgl-maplibre-master", "registryId": "gis-mapping", "note": "Legit MapLibre/vis.gl source but contains the misclassified stable-diffusion-webui subtree (A1)." },
+    { "path": "05-visualization\\networks\\netuniverse-main", "registryId": "network-visualization" },
+    { "path": "08-performance\\webgl-performance\\web-optimization-main", "registryId": "web-performance" }
+  ],
+  "rootLooseRepos": [
+    { "path": "awesome-design-skills", "type": "GIT", "role": "Design-style catalog (67 SKILL.md slugs). CATALOG ONLY." },
+    { "path": "img2threejs", "type": "GIT", "role": "Image-to-procedural-Three.js agent skill (Python forge pipeline)." },
+    { "path": "impeccable", "type": "GIT", "role": "Design critique / audit skill + CLI. Ships per-agent plugin dirs." },
+    { "path": "taste-skill", "type": "GIT", "role": "Design-direction skill (default for UI direction)." }
+  ],
+  "rootConfigArtifacts": [
+    { "path": "CLAUDE.md", "note": "motion-ui activation block; depends on embedded .agents\\skills\\motion-ui\\SKILL.md." },
+    { "path": "GLOBAL-AGENT-POLICY.md", "note": "Canonical resource-routing policy; mirrored to ~/.gemini/GEMINI.md." },
+    { "path": "INFRASTRUCTURE-FINAL-READINESS-2026-10-11.md", "note": "Prior readiness report (76%, PARTIALLY READY)." },
+    { "path": "RESOURCE-REGISTRY.json", "note": "Canonical registry." },
+    { "path": "package.json", "note": "Single dep: liquid-glass-react ^1.1.1." },
+    { "path": "package-lock.json" },
+    { "path": "node_modules", "note": "5 entries; install artifact of root package.json, not a resource." },
+    { "path": ".agents", "note": "Embedded motion-ui skill copy." },
+    { "path": ".cursor", "note": "Embedded .cursor\\rules\\motion-ui.mdc." },
+    { "path": ".opencode", "note": "Embedded .opencode\\skills\\motion-ui copy (duplicate of .agents copy)." }
+  ],
+  "externalDependencies": [
+    { "consumer": "C:\\Users\\prakul\\.config\\opencode\\opencode.jsonc", "dependsOn": "C:\\Users\\prakul\\Desktop\\pulgin repos\\00-core\\agent-infrastructure\\ponytail\\.opencode\\plugins\\ponytail.mjs", "type": "hard absolute path", "risk": "HIGH — moving ponytail breaks OpenCode plugin load (A3)." },
+    { "consumer": "C:\\Users\\prakul\\.gemini\\GEMINI.md", "dependsOn": "resource-root category paths", "type": "policy path list", "risk": "MEDIUM — update if a referenced resource moves." },
+    { "consumer": "C:\\Users\\prakul\\Desktop\\pulgin repos\\GLOBAL-AGENT-POLICY.md", "dependsOn": "same resource paths", "type": "policy path list", "risk": "MEDIUM — source of the GEMINI.md mirror." },
+    { "consumer": "Agent MCP configs (all five)", "dependsOn": "codebase-memory-mcp.exe binaries (outside resource root)", "type": "external binary", "risk": "LOW for moves (A5)." }
+  ],
+  "anomalies": [
+    { "id": "A1", "severity": "HIGH", "title": "stable-diffusion-webui misclassified inside MapLibre repo", "detail": "05-visualization\\maps\\react-visgl-maplibre-master\\stable-diffusion-webui is AUTOMATIC1111 sd-webui (~5.36 GB, 6 nested git repos, venv, models). Unrelated to GIS. Bloats the map resource.", "action": "Relocate out of the map repo (quarantine to 99-archive or new ml-media category, or retire). Requires approval." },
+    { "id": "A2", "severity": "MEDIUM", "title": "Duplicate UI/UX categories (01-ui-ux and 03-ui-ux)", "detail": "01-ui-ux holds GSAP/react-bits/skiper-ui/animaster(empty). 03-ui-ux holds glassmorphism/references/animation + empty placeholders. Canonical registry only references 03-ui-ux for UI; 01-ui-ux appears only in the STALE registry.", "action": "Consolidate 01-ui-ux into 03-ui-ux\\component-libraries (fills a placeholder). Low risk." },
+    { "id": "A3", "severity": "HIGH", "title": "OpenCode hard-depends on ponytail path inside resource root", "detail": "opencode.jsonc plugin array references ...\\00-core\\agent-infrastructure\\ponytail\\.opencode\\plugins\\ponytail.mjs by absolute path. Verified to exist.", "action": "Do NOT move ponytail without updating opencode.jsonc in the same step and re-testing plugin load." },
+    { "id": "A4", "severity": "MEDIUM", "title": "react-bits has uncommitted changes", "detail": "877 modified, 0 untracked; autocrlf=true, most CRLF noise, but public/llms.txt has a real +1 line change. Not safe to discard.", "action": "Any git op must preserve the working tree. Commit or stash before relocation. Never blind-reset." },
+    { "id": "A5", "severity": "MEDIUM", "title": "codebase-memory-mcp.exe duplicated across two paths", "detail": "Cline/Cursor/Codex/OpenCode use C:/Users/prakul/.local/bin/codebase-memory-mcp.exe; Gemini uses C:\\Users\\prakul\\AppData\\Local\\Programs\\codebase-memory-mcp\\codebase-memory-mcp.exe. Both exist.", "action": "Out of scope for migration; confirm both current, converge later. Do not reinstall without approval." },
+    { "id": "A6", "severity": "LOW", "title": "motion-ui skill duplicated inside resource root", "detail": "Embedded .agents\\skills\\motion-ui and .opencode\\skills\\motion-ui are two copies; CLAUDE.md depends on the .agents copy. Third distribution at 01-agent-skills\\motion\\motion-ui-skill-main.", "action": "Leave intact — moving breaks CLAUDE.md. Cleanup candidate only." },
+    { "id": "A7", "severity": "LOW", "title": "50 empty placeholder subdirectories", "detail": "Empty scaffolding across most categories, including 01-ui-ux\\animaster and 00-core\\agent-orchestration.", "action": "No action required; intended skeleton. Optional Phase 6 pruning." },
+    { "id": "A8", "severity": "LOW", "title": "Legacy .ai-global registry stale; .ai-global otherwise empty", "detail": ".ai-global holds only the stale registry. No agent config references .ai-global (0 hits across all five roots).", "action": "Safe Phase 6 retirement after approval; keep until new setup proven." }
+  ],
+  "installedSkillCopies": {
+    "note": "Installed skills are self-contained COPIES (no .git; verified ZERO hard references back into the resource root across all six locations). Moving a source repo does NOT break an installed copy; only future re-installs need the new path.",
+    "locations": {
+      "~/.agents/skills": ["ai-ui-ux-motion-engine", "brag", "browserbase", "find-skills", "img2threejs", "impeccable", "motion-anything", "redesign-skill", "serena", "smart-search", "strix", "taste-skill", "webcmd-adapter-author", "webcmd-autofix", "webcmd-browser", "webcmd-browser-sitemap", "webcmd-sitemap-author", "webcmd-usage"],
+      "~/.cline/skills": ["assemblyai", "codebase-memory", "img2threejs", "impeccable", "redesign-skill", "taste-skill"],
+      "~/.codex/skills": [".system", "assemblyai", "codebase-memory", "img2threejs", "impeccable", "redesign-skill", "taste-skill"],
+      "~/.config/opencode/skills": ["assemblyai", "codebase-memory", "img2threejs", "impeccable", "redesign-skill", "taste-skill"],
+      "~/.cursor/skills": ["assemblyai", "codebase-memory", "img2threejs", "impeccable", "redesign-skill", "taste-skill"],
+      "~/.gemini/config/skills": ["ai-ui-ux-motion-engine", "assemblyai", "brag", "img2threejs", "impeccable", "motion-ui", "redesign-skill", "taste-skill"]
+    }
+  }
+}

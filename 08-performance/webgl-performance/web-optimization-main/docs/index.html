@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three.js & WebGL Performance — Reference 2026</title>
+<meta name="description" content="The definitive Three.js, WebGL, and WebGPU performance knowledge base. 48 validated topic folders. Every claim sourced against live repos and browser specs.">
+<meta property="og:title" content="Three.js & WebGL Performance — Reference 2026">
+<meta property="og:description" content="48 validated topic folders. WebGPU, GLSL, React Three Fiber, GSAP, mobile optimization. Validated 2026.">
+<meta property="og:url" content="https://zakky8.github.io/web-optimization">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:    #0d0c0b;
+  --bg2:   #131210;
+  --bg3:   #1a1816;
+  --line:  #242220;
+  --line2: #2e2b28;
+  --text:  #ede8e3;
+  --text2: #7a7570;
+  --text3: #3d3a37;
+  --acc:   #f97316;
+  --acc2:  #ea580c;
+  --ok:    #4ade80;
+  --bad:   #f87171;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Space Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── GRAIN ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px;
+  opacity: .028;
+  mix-blend-mode: overlay;
+}
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--acc);
+  overflow: hidden;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+.ticker-track {
+  display: flex;
+  animation: ticker-scroll 40s linear infinite;
+  white-space: nowrap;
+  will-change: transform;
+}
+.ticker-track:hover { animation-play-state: paused; }
+.ticker-item {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 0 2.5rem;
+  display: flex; align-items: center; gap: 2.5rem;
+}
+.ticker-sep { opacity: .4; font-size: 9px; }
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  height: 52px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.nav-left {
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.nav-mark {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: .04em;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-mark span { color: var(--acc); }
+.nav-meta {
+  font-size: 11px;
+  color: var(--text3);
+  border-left: 1px solid var(--line2);
+  padding-left: 1.5rem;
+}
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.nav-search {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .35rem .85rem;
+  border: 1px solid var(--line2);
+  background: transparent;
+  color: var(--text2);
+  font-family: var(--font-body);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+  letter-spacing: .04em;
+}
+.nav-search:hover { border-color: var(--acc); color: var(--acc); }
+.nav-search-key {
+  background: var(--bg3); border: 1px solid var(--line2);
+  padding: .05rem .3rem; font-size: 10px;
+}
+.nav-gh {
+  display: flex; align-items: center; gap: .4rem;
+  padding: .35rem .85rem;
+  background: var(--acc); color: #000;
+  font-family: var(--font-body); font-size: 11px;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none;
+  transition: background .15s;
+}
+.nav-gh:hover { background: var(--acc2); }
+
+/* ── SEARCH MODAL ── */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(13,12,11,.9);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 12vh;
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  width: 100%; max-width: 560px; margin: 0 1rem;
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  transform: translateY(-6px); transition: transform .15s;
+}
+.modal-bg.open .modal-box { transform: translateY(0); }
+.modal-row {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .875rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.modal-row svg { color: var(--text2); flex-shrink: 0; }
+#modal-in {
+  flex: 1; background: transparent; border: none; outline: none;
+  font-family: var(--font-body); font-size: .9rem; color: var(--text);
+}
+#modal-in::placeholder { color: var(--text3); }
+.modal-esc {
+  font-size: 10px; color: var(--text3); font-family: var(--font-body);
+  border: 1px solid var(--line2); padding: .1rem .4rem;
+  background: var(--bg3);
+}
+.modal-list { max-height: 380px; overflow-y: auto; }
+.modal-entry {
+  display: flex; gap: .875rem; align-items: flex-start;
+  padding: .75rem 1.25rem;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: background .1s, border-color .1s;
+}
+.modal-entry:hover, .modal-entry.on {
+  background: var(--bg3);
+  border-left-color: var(--acc);
+}
+.modal-entry-n {
+  font-size: 11px; color: var(--acc); font-family: var(--font-body);
+  width: 22px; flex-shrink: 0; padding-top: 2px;
+}
+.modal-entry-name { font-size: .8rem; color: var(--text); font-weight: 700; }
+.modal-entry-desc { font-size: .72rem; color: var(--text2); margin-top: .15rem; line-height: 1.4; }
+.modal-bar {
+  border-top: 1px solid var(--line);
+  padding: .6rem 1.25rem;
+  display: flex; gap: 1.5rem;
+}
+.modal-hint {
+  font-size: 10px; color: var(--text3); display: flex; align-items: center; gap: .3rem;
+}
+.modal-hint kbd {
+  background: var(--bg3); border: 1px solid var(--line2);
+  padding: .05rem .3rem; font-size: 9px; font-family: var(--font-body);
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 6rem 2rem 5rem;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero-ghost {
+  position: absolute;
+  right: -1rem; top: -2rem;
+  font-family: var(--font-display);
+  font-size: 32vw;
+  color: var(--acc);
+  opacity: .025;
+  line-height: .85;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -.02em;
+}
+.hero-inner { position: relative; max-width: 1060px; margin: 0 auto; }
+.hero-eyebrow {
+  font-size: 11px; color: var(--acc);
+  letter-spacing: .16em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: .75rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block; width: 32px; height: 1px;
+  background: var(--acc);
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: .92;
+  letter-spacing: .01em;
+  color: var(--text);
+  max-width: 700px;
+  margin-bottom: 2rem;
+}
+h1 em { color: var(--acc); font-style: normal; }
+.hero-desc {
+  font-size: .85rem;
+  color: var(--text2);
+  max-width: 480px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  border-left: 2px solid var(--line2);
+  padding-left: 1.25rem;
+}
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.btn-main {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.5rem;
+  background: var(--acc); color: #000;
+  font-family: var(--font-body); font-size: .8rem;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; border: none; text-decoration: none;
+  transition: background .15s;
+}
+.btn-main:hover { background: var(--acc2); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--line2);
+  color: var(--text2);
+  font-family: var(--font-body); font-size: .8rem;
+  letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none;
+  transition: all .15s;
+}
+.btn-ghost:hover { border-color: var(--acc); color: var(--acc); }
+
+/* ── STAT STRIP ── */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  margin-top: 4rem;
+}
+.stat-cell {
+  padding: 1.5rem 2rem;
+  border-right: 1px solid var(--line);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-n {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: .25rem;
+}
+.stat-n span { color: var(--acc); }
+.stat-l { font-size: 10px; color: var(--text3); letter-spacing: .1em; text-transform: uppercase; }
+
+/* ── SECTION WRAPPER ── */
+.sec { max-width: 1060px; margin: 0 auto; padding: 4rem 2rem; }
+.sec + .sec { border-top: 1px solid var(--line); }
+
+/* ── SECTION HEADER ── */
+.sec-header {
+  display: flex; align-items: baseline; gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: .04em;
+  color: var(--text);
+  line-height: 1;
+}
+.sec-num {
+  font-size: 11px; color: var(--text3);
+  font-family: var(--font-body); letter-spacing: .08em;
+}
+
+/* ── CORRECTIONS ── */
+.corrections { display: flex; flex-direction: column; }
+.correction {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.correction:last-child { border-bottom: none; }
+.correction-idx {
+  font-size: 11px; color: var(--text3);
+  font-family: var(--font-body); padding-top: 2px;
+}
+.c-wrong {
+  font-size: .78rem; color: var(--bad); line-height: 1.6;
+  display: flex; gap: .5rem;
+}
+.c-right {
+  font-size: .78rem; color: var(--ok); line-height: 1.6;
+  display: flex; gap: .5rem; font-weight: 700;
+}
+.c-mark { flex-shrink: 0; }
+
+/* ── FILTER ── */
+.filter-strip {
+  display: flex; gap: .375rem; flex-wrap: wrap;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--line);
+  max-width: 1060px; margin: 0 auto;
+}
+.ft {
+  font-size: 11px; font-family: var(--font-body);
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line2);
+  background: transparent; color: var(--text2);
+  cursor: pointer; transition: all .12s;
+}
+.ft:hover { border-color: var(--acc); color: var(--acc); }
+.ft.on { background: var(--acc); color: #000; border-color: var(--acc); font-weight: 700; }
+
+#result-count {
+  font-size: 11px; color: var(--text3);
+  padding: .75rem 2rem .25rem;
+  max-width: 1060px; margin: 0 auto;
+  min-height: 28px;
+}
+
+/* ── FOLDER ENTRIES ── */
+.folders-wrap { max-width: 1060px; margin: 0 auto; padding-bottom: 5rem; }
+.fgroup { border-bottom: 1px solid var(--line); }
+.fgroup-head {
+  padding: .875rem 2rem;
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+}
+.fgroup-head:hover .fgroup-name { color: var(--acc); }
+.fgroup-name {
+  font-family: var(--font-display);
+  font-size: 1rem; letter-spacing: .1em;
+  color: var(--text2); text-transform: uppercase;
+  transition: color .15s;
+}
+.fgroup-count {
+  font-size: 10px; color: var(--text3);
+  background: var(--bg3); border: 1px solid var(--line2);
+  padding: .1rem .5rem; font-family: var(--font-body);
+}
+.fgroup-entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.entry {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1.1rem 2rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background .12s, border-left-color .12s;
+  position: relative;
+}
+.entry:hover {
+  background: var(--bg2);
+  border-left-color: var(--acc);
+}
+.entry.hidden { display: none; }
+.entry-n {
+  font-size: 12px; color: var(--acc);
+  font-family: var(--font-body);
+  width: 26px; flex-shrink: 0; padding-top: 1px;
+  font-weight: 700;
+}
+.entry-body { flex: 1; min-width: 0; }
+.entry-name {
+  font-size: .85rem; font-weight: 700;
+  color: var(--text); margin-bottom: .25rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color .12s;
+}
+.entry:hover .entry-name { color: var(--acc); }
+.entry-desc { font-size: .72rem; color: var(--text2); line-height: 1.5; }
+.entry-arr {
+  font-size: .9rem; color: var(--text3); flex-shrink: 0;
+  opacity: 0; transform: translateX(-4px);
+  transition: opacity .15s, transform .15s, color .15s;
+  padding-top: 1px;
+}
+.entry:hover .entry-arr { opacity: 1; transform: translateX(0); color: var(--acc); }
+
+/* ── NUMBERS GRID ── */
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line);
+}
+.num-cell {
+  background: var(--bg);
+  padding: 1.75rem 2rem;
+  border-left: 3px solid transparent;
+  transition: border-left-color .15s, background .15s;
+}
+.num-cell:hover { background: var(--bg2); border-left-color: var(--acc); }
+.num-val {
+  font-family: var(--font-display);
+  font-size: 3rem; line-height: 1;
+  color: var(--text); margin-bottom: .5rem;
+}
+.num-val em { color: var(--acc); font-style: normal; }
+.num-rule { font-size: .78rem; color: var(--text); margin-bottom: .25rem; font-weight: 700; }
+.num-src { font-size: .68rem; color: var(--text3); }
+
+/* ── VERSIONS ── */
+.ver-list { border: 1px solid var(--line); }
+.ver-row {
+  display: grid; grid-template-columns: 1fr 120px 1fr;
+  align-items: center; gap: 1.5rem;
+  padding: .875rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  transition: background .1s, border-left-color .1s;
+}
+.ver-row:last-child { border-bottom: none; }
+.ver-row:hover { background: var(--bg2); border-left-color: var(--acc); }
+.ver-name { font-size: .8rem; font-weight: 700; }
+.ver-v {
+  font-size: .75rem; font-family: var(--font-body);
+  color: var(--acc); text-align: center;
+  border: 1px solid var(--acc);
+  padding: .15rem .5rem;
+  background: rgba(249,115,22,.06);
+}
+.ver-note { font-size: .72rem; color: var(--text2); text-align: right; }
+.ver-warn { color: #fbbf24; }
+.ver-ok   { color: var(--ok); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-left { display: flex; align-items: center; gap: 2rem; }
+.footer-mark {
+  font-family: var(--font-display);
+  font-size: 1.4rem; letter-spacing: .06em;
+  color: var(--text);
+}
+.footer-mark span { color: var(--acc); }
+.footer-meta { font-size: 11px; color: var(--text3); line-height: 1.8; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a {
+  font-size: 11px; color: var(--text2); text-decoration: none;
+  letter-spacing: .06em; text-transform: uppercase;
+  transition: color .15s;
+}
+.footer-links a:hover { color: var(--acc); }
+
+/* ── SCROLL REVEAL ── */
+.fade { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
+.fade.in { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  h1 { font-size: 3.8rem; }
+  .hero-ghost { font-size: 45vw; }
+  .stat-strip { grid-template-columns: 1fr 1fr; }
+  .correction { grid-template-columns: 30px 1fr; }
+  .c-right { grid-column: 2; }
+  .correction-idx { display: none; }
+  .nav-meta { display: none; }
+  nav { padding: 0 1rem; }
+  .fgroup-entries { grid-template-columns: 1fr; }
+  footer { flex-direction: column; }
+  .ver-row { grid-template-columns: 1fr 100px; }
+  .ver-note { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="Corrections ticker">
+  <div class="ticker-track" aria-hidden="true">
+    <span class="ticker-item">
+      GSAP Plugins 100% Free Since 2025 <span class="ticker-sep">◆</span>
+      SMIL Not Deprecated — Chrome Reversed 2015 Intent <span class="ticker-sep">◆</span>
+      PCFSoftShadowMap Deprecated in r168 <span class="ticker-sep">◆</span>
+      Safari Has Zero WebXR Support <span class="ticker-sep">◆</span>
+      R3F v8 Incompatible with React 19 — Use v9 <span class="ticker-sep">◆</span>
+      Astro ViewTransitions → ClientRouter in v5 <span class="ticker-sep">◆</span>
+      three.js r184 · R3F v9.6.1 · drei v10.7.7 <span class="ticker-sep">◆</span>
+    </span>
+    <span class="ticker-item" aria-hidden="true">
+      GSAP Plugins 100% Free Since 2025 <span class="ticker-sep">◆</span>
+      SMIL Not Deprecated — Chrome Reversed 2015 Intent <span class="ticker-sep">◆</span>
+      PCFSoftShadowMap Deprecated in r168 <span class="ticker-sep">◆</span>
+      Safari Has Zero WebXR Support <span class="ticker-sep">◆</span>
+      R3F v8 Incompatible with React 19 — Use v9 <span class="ticker-sep">◆</span>
+      Astro ViewTransitions → ClientRouter in v5 <span class="ticker-sep">◆</span>
+      three.js r184 · R3F v9.6.1 · drei v10.7.7 <span class="ticker-sep">◆</span>
+    </span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="#" class="nav-mark">WEB<span>.</span>OPT</a>
+    <span class="nav-meta">github.com/zakky8/web-optimization</span>
+  </div>
+  <div class="nav-right">
+    <button class="nav-search" id="open-search">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      SEARCH
+      <span class="nav-search-key">⌘K</span>
+    </button>
+    <a href="https://github.com/zakky8/web-optimization" class="nav-gh" target="_blank" rel="noopener">
+      <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      GITHUB
+    </a>
+  </div>
+</nav>
+
+<!-- SEARCH MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal-box">
+    <div class="modal-row">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="modal-in" placeholder="Search 48 folders..." autocomplete="off" spellcheck="false">
+      <span class="modal-esc">ESC</span>
+    </div>
+    <div class="modal-list" id="modal-list"></div>
+    <div class="modal-bar">
+      <span class="modal-hint"><kbd>↑↓</kbd> navigate</span>
+      <span class="modal-hint"><kbd>↵</kbd> open</span>
+      <span class="modal-hint"><kbd>esc</kbd> dismiss</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ghost" aria-hidden="true">48</div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Three.js · WebGL · WebGPU · 2026</p>
+    <h1>PERFORMANCE<br><em>REFERENCE</em></h1>
+    <p class="hero-desc">
+      48 validated topic folders covering the full 3D web stack.<br>
+      Every claim sourced against live repos and browser specs.<br>
+      No affiliates. No paraphrased rules. No stale versions.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-main" onclick="openModal()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search Folders
+      </button>
+      <a href="#folders" class="btn-ghost">Browse All ↓</a>
+      <a href="https://github.com/zakky8/web-optimization" class="btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-cell">
+        <div class="stat-n" data-count="48">0</div>
+        <div class="stat-l">Topic Folders</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n" data-count="200">0<span>+</span></div>
+        <div class="stat-l">Markdown Files</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">r<span>184</span></div>
+        <div class="stat-l">Three.js Version</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">MIT</div>
+        <div class="stat-l">Open Source License</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORRECTIONS -->
+<div class="sec fade">
+  <div class="sec-header">
+    <h2 class="sec-title">KNOWN ISSUES</h2>
+    <span class="sec-num">6 corrections — sourced from primary docs</span>
+  </div>
+  <div class="corrections">
+    <div class="correction"><span class="correction-idx">01</span><div class="c-wrong"><span class="c-mark">✗</span>GSAP DrawSVG, MorphSVG, SplitText require a paid Club membership</div><div class="c-right"><span class="c-mark">✓</span>100% free since 2025 — all plugins included, no subscription</div></div>
+    <div class="correction"><span class="correction-idx">02</span><div class="c-wrong"><span class="c-mark">✗</span>SMIL is deprecated in Chrome — avoid it</div><div class="c-right"><span class="c-mark">✓</span>Not deprecated — Chrome reversed its 2015 intent; fully supported 2026</div></div>
+    <div class="correction"><span class="correction-idx">03</span><div class="c-wrong"><span class="c-mark">✗</span>PCFSoftShadowMap is the type to use for soft shadows</div><div class="c-right"><span class="c-mark">✓</span>Deprecated in r168 — silently becomes PCFShadowMap. Use it directly</div></div>
+    <div class="correction"><span class="correction-idx">04</span><div class="c-wrong"><span class="c-mark">✗</span>Safari has partial WebXR support</div><div class="c-right"><span class="c-mark">✓</span>Zero WebXR support on macOS, iOS, iPadOS — confirmed May 2026</div></div>
+    <div class="correction"><span class="correction-idx">05</span><div class="c-wrong"><span class="c-mark">✗</span>React Three Fiber v8 is compatible with React 19</div><div class="c-right"><span class="c-mark">✓</span>Incompatible — use R3F v9.6.1 for React 19</div></div>
+    <div class="correction"><span class="correction-idx">06</span><div class="c-wrong"><span class="c-mark">✗</span>Use &lt;ViewTransitions /&gt; in Astro</div><div class="c-right"><span class="c-mark">✓</span>Renamed to &lt;ClientRouter /&gt; in Astro v5, removed in v6</div></div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-strip fade" id="filter-bar">
+  <button class="ft on" data-f="all">All</button>
+  <button class="ft" data-f="gpu">GPU</button>
+  <button class="ft" data-f="frameworks">Frameworks</button>
+  <button class="ft" data-f="performance">Performance</button>
+  <button class="ft" data-f="animation">Animation</button>
+  <button class="ft" data-f="mobile">Mobile</button>
+  <button class="ft" data-f="build">Build</button>
+  <button class="ft" data-f="xr">XR</button>
+  <button class="ft" data-f="tools">Tools</button>
+</div>
+<div id="result-count"></div>
+
+<!-- FOLDERS -->
+<div class="folders-wrap" id="folders"></div>
+
+<!-- PERFORMANCE NUMBERS -->
+<div class="sec fade">
+  <div class="sec-header">
+    <h2 class="sec-title">VALIDATED NUMBERS</h2>
+    <span class="sec-num">sourced from changelogs, specs, benchmarks</span>
+  </div>
+  <div class="num-grid">
+    <div class="num-cell"><div class="num-val">&lt;<em>100</em></div><div class="num-rule">Draw calls for 60fps mobile</div><div class="num-src">Three.js community benchmarks</div></div>
+    <div class="num-cell"><div class="num-val">≤<em>2</em>×</div><div class="num-rule">Max DPR on mobile</div><div class="num-src">renderer.setPixelRatio convention</div></div>
+    <div class="num-cell"><div class="num-val"><em>4</em>–<em>8</em>×</div><div class="num-rule">VRAM reduction via KTX2</div><div class="num-src">Khronos KTX2 spec</div></div>
+    <div class="num-cell"><div class="num-val"><em>70</em>–<em>98</em>%</div><div class="num-rule">Draco compression ratio</div><div class="num-src">Google Draco benchmarks</div></div>
+    <div class="num-cell"><div class="num-val"><em>256</em><span style="font-family:var(--font-body);font-size:1.2rem">MB</span></div><div class="num-rule">iOS WebGL memory budget</div><div class="num-src">WebKit — device-dependent</div></div>
+    <div class="num-cell"><div class="num-val">r<em>168</em></div><div class="num-rule">PCFSoftShadowMap deprecated</div><div class="num-src">Three.js CHANGELOG</div></div>
+  </div>
+</div>
+
+<!-- VERSIONS -->
+<div class="sec fade">
+  <div class="sec-header">
+    <h2 class="sec-title">LIBRARY VERSIONS</h2>
+    <span class="sec-num">last checked 2026-05-26</span>
+  </div>
+  <div class="ver-list">
+    <div class="ver-row"><span class="ver-name">three.js</span><span class="ver-v">r184</span><span class="ver-note">Current stable</span></div>
+    <div class="ver-row"><span class="ver-name">react-three-fiber</span><span class="ver-v">v9.6.1</span><span class="ver-note ver-warn">v8 breaks with React 19</span></div>
+    <div class="ver-row"><span class="ver-name">drei</span><span class="ver-v">v10.7.7</span><span class="ver-note">Active</span></div>
+    <div class="ver-row"><span class="ver-name">GSAP</span><span class="ver-v">3.x</span><span class="ver-note ver-ok">All plugins now free</span></div>
+    <div class="ver-row"><span class="ver-name">lenis</span><span class="ver-v">v1.3.23</span><span class="ver-note">darkroomengineering/lenis</span></div>
+    <div class="ver-row"><span class="ver-name">camera-controls</span><span class="ver-v">v3.1.2</span><span class="ver-note">yomotsu/camera-controls</span></div>
+    <div class="ver-row"><span class="ver-name">Astro</span><span class="ver-v">6.3.8</span><span class="ver-note ver-warn">ViewTransitions → ClientRouter v5+</span></div>
+    <div class="ver-row"><span class="ver-name">detect-gpu</span><span class="ver-v">v5.x</span><span class="ver-note">Active</span></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-mark">WEB<span>.</span>OPT</div>
+    <div class="footer-meta">
+      github.com/zakky8/web-optimization<br>
+      MIT License · Validated 2026-05-26 · three.js r184
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="https://raw.githubusercontent.com/zakky8/web-optimization/main/llms.txt" target="_blank">llms.txt</a>
+    <a href="https://raw.githubusercontent.com/zakky8/web-optimization/main/AGENTS.md" target="_blank">agents.md</a>
+    <a href="https://zakky8.github.io/web-optimization/data.json" target="_blank">data.json</a>
+    <a href="https://github.com/zakky8/web-optimization" target="_blank">GitHub ↗</a>
+  </div>
+</footer>
+
+<script>
+const BASE = "https://github.com/zakky8/web-optimization/tree/main/";
+const FOLDERS = [
+  {n:1,s:"01-3d-animation",g:"Foundations",d:"Rendering pipeline, draw calls, textures, shaders, scroll, canvas setup",t:["performance","mobile"]},
+  {n:2,s:"02-mobile",g:"Foundations",d:"iOS/Android GPU limits, thermal throttling, context loss, touch, network",t:["mobile","performance"]},
+  {n:3,s:"03-performance-metrics",g:"Foundations",d:"Core Web Vitals for 3D, real benchmark numbers, FPS targets",t:["performance"]},
+  {n:4,s:"04-resources",g:"Foundations",d:"Case studies, reading list, Awwwards analysis, primary sources",t:[]},
+  {n:5,s:"05-checklists",g:"Foundations",d:"Ship-ready checklists for desktop and mobile 3D",t:["performance","mobile"]},
+  {n:6,s:"06-webgpu",g:"GPU & Shaders",d:"WebGPURenderer, TSL node system, WGSL, render bundles, GPU-driven rendering",t:["gpu"]},
+  {n:7,s:"07-shaders",g:"GPU & Shaders",d:"GLSL noise (simplex/FBM/Worley), domain warping, lygia library, PBR injection",t:["gpu"]},
+  {n:48,s:"48-gpgpu-particles",g:"GPU & Shaders",d:"GPUComputationRenderer, ping-pong buffers, compute shaders, 262K+ particles",t:["gpu"]},
+  {n:8,s:"08-physics-interaction",g:"Build & Pipeline",d:"Rapier.js, cannon-es, raycasting, physics-aware drag",t:["build"]},
+  {n:9,s:"09-build-pipeline",g:"Build & Pipeline",d:"gltfjsx CLI, Vite 3D config, KTX2/Draco/Meshopt compression, CI/CD",t:["build"]},
+  {n:10,s:"10-frameworks",g:"Frameworks",d:"R3F fundamentals, drei helpers, Zustand, TresJS (Vue), Threlte (Svelte)",t:["frameworks"]},
+  {n:11,s:"11-page-transitions",g:"Frameworks",d:"Barba.js persistent canvas, View Transitions API, SceneManager dispose",t:["frameworks","animation"]},
+  {n:12,s:"12-accessibility-seo",g:"Frameworks",d:"ARIA for canvas, WCAG animation, Core Web Vitals for 3D",t:["performance"]},
+  {n:13,s:"13-advanced-techniques",g:"Frameworks",d:"GPGPU ping-pong, MRT G-Buffer, SSAO, post-processing chains",t:["gpu","performance"]},
+  {n:14,s:"14-caching-cdn",g:"Frameworks",d:"Cache strategies, service workers, Cloudflare, content-hashed assets",t:["build","performance"]},
+  {n:15,s:"15-animation-formats",g:"Frameworks",d:"Lottie (dotLottie), Rive state machines, Canvas 2D, SVG SMIL/MorphSVG",t:["animation"]},
+  {n:16,s:"16-workers-parallel",g:"Concurrency & Memory",d:"OffscreenCanvas Three.js, SharedArrayBuffer + Atomics, worker pool, Comlink",t:["performance"]},
+  {n:17,s:"17-memory-management",g:"Concurrency & Memory",d:"dispose() pattern, renderer.info ground truth, common leaks (r180–r183)",t:["performance"]},
+  {n:18,s:"18-css-performance",g:"Concurrency & Memory",d:"RenderingNG compositor thread, CSS Houdini, scroll-driven animations",t:["performance"]},
+  {n:19,s:"19-wasm-physics",g:"Concurrency & Memory",d:"Rapier + Vite WASM config, cannon-es, fixed timestep, physics worker",t:["build"]},
+  {n:20,s:"20-threejs-internals",g:"Three.js Deep Dive",d:"Render pipeline internals, WebGLPrograms cache, BatchedMesh, MRT deferred",t:["performance","gpu"]},
+  {n:21,s:"21-open-source-repos",g:"Three.js Deep Dive",d:"Award-winning portfolios (Bruno Simon, HamishMW), pmndrs ecosystem",t:[]},
+  {n:22,s:"22-animation-engines",g:"Animation & QA",d:"GSAP advanced (ScrollTrigger, SplitText, MotionPath), Lenis, Framer Motion",t:["animation"]},
+  {n:23,s:"23-validation-notes",g:"Animation & QA",d:"Corrected technical claims, repo status 2026, browser support tables",t:[]},
+  {n:24,s:"24-typescript-threejs",g:"Advanced Frameworks",d:"Strict TypeScript + Three.js r184, typed loaders, shader type safety",t:["frameworks"]},
+  {n:25,s:"25-nextjs-r3f",g:"Advanced Frameworks",d:"Next.js 15 + R3F v9, App Router SSR patterns, React 19 compatibility",t:["frameworks"]},
+  {n:43,s:"43-react-patterns",g:"Advanced Frameworks",d:"React 19 concurrent patterns, Suspense boundaries, useTransition for 3D",t:["frameworks"]},
+  {n:44,s:"44-astro-threejs",g:"Advanced Frameworks",d:"Astro 6 + Three.js, island architecture, ClientRouter, content collections",t:["frameworks","build"]},
+  {n:45,s:"45-r3f-performance",g:"Advanced Frameworks",d:"R3F useFrame optimization, instancing via drei, reconciler internals",t:["frameworks","performance"]},
+  {n:26,s:"26-postprocessing",g:"Visual Effects",d:"SSAO, Bloom, DOF, LUT, EffectComposer chains, postprocessing v7",t:["gpu"]},
+  {n:29,s:"29-shadows-advanced",g:"Visual Effects",d:"PCF/PCSS/CSM, baked lightmaps, Three.js r168+ shadow deprecations",t:["gpu"]},
+  {n:30,s:"30-instancing-gpu",g:"Visual Effects",d:"InstancedMesh, BatchedMesh r155+, GPU picking, frustum culling, LOD",t:["gpu","performance"]},
+  {n:42,s:"42-advanced-materials",g:"Visual Effects",d:"PBR deep-dive, ShaderMaterial, MeshPhysicalMaterial, transmission, anisotropy",t:["gpu"]},
+  {n:46,s:"46-shader-tools",g:"Visual Effects",d:"ShaderForge, glslify, lygia, vite-plugin-glsl, hot-reload GLSL workflow",t:["gpu","tools"]},
+  {n:27,s:"27-webxr",g:"XR & Media",d:"WebXR Device API, immersive-ar/vr, Safari NO support confirmed 2026",t:["xr"]},
+  {n:28,s:"28-web-audio",g:"XR & Media",d:"Web Audio API spatial audio, AudioWorklet, PositionalAudio, iOS unlock",t:["xr"]},
+  {n:34,s:"34-video-streaming",g:"XR & Media",d:"Video textures, HLS.js, adaptive bitrate, VideoFrame API, WebCodecs",t:["xr"]},
+  {n:31,s:"31-svg-animation",g:"2D & Typography",d:"GSAP MorphSVG (now free), SMIL (not deprecated), SVG filters, DrawSVG",t:["animation"]},
+  {n:32,s:"32-canvas2d-performance",g:"2D & Typography",d:"OffscreenCanvas, Canvas 2D compositing, ImageBitmap, pixel manipulation",t:["performance"]},
+  {n:33,s:"33-typography-kinetic",g:"2D & Typography",d:"Variable fonts, SplitText v3 (free), kinetic typography, scroll-driven text",t:["animation"]},
+  {n:35,s:"35-blender-pipeline",g:"Tooling",d:"glTF export settings, KTX2 baking, Blender 4.x scripts, normal map workflows",t:["build","tools"]},
+  {n:36,s:"36-scene-optimization",g:"Tooling",d:"BVH raycasting, draw call batching, occlusion culling, scene graph flattening",t:["performance"]},
+  {n:37,s:"37-webgl-debugging",g:"Tooling",d:"Spector.js, Chrome WebGL Inspector, gl.getError patterns, shader errors",t:["tools"]},
+  {n:38,s:"38-webgl-extensions",g:"Tooling",d:"EXT_color_buffer_float, OES_texture_float, WEBGL_draw_buffers, feature detection",t:["gpu","tools"]},
+  {n:39,s:"39-asset-loading",g:"Tooling",d:"GLTFLoader, KTX2Loader, DRACOLoader, progressive loading, asset caching",t:["build","performance"]},
+  {n:40,s:"40-error-recovery",g:"Tooling",d:"WebGL context loss/restore, graceful degradation, fallback pipelines",t:["performance"]},
+  {n:41,s:"41-camera-systems",g:"Interaction",d:"camera-controls v3.1.2, orbit controls, cinematic transitions, pointer events",t:["frameworks"]},
+  {n:47,s:"47-validation-round2",g:"Validation",d:"GSAP licensing, SMIL status, PCFSoftShadowMap, BVH claims, CSM repos",t:[]},
+];
+
+// Build groups
+const groups = {};
+FOLDERS.forEach(f => (groups[f.g] = groups[f.g]||[]).push(f));
+const wrap = document.getElementById('folders');
+Object.entries(groups).forEach(([name, items]) => {
+  const g = document.createElement('div');
+  g.className = 'fgroup fade';
+  g.innerHTML = `
+    <div class="fgroup-head">
+      <span class="fgroup-name">${name}</span>
+      <span class="fgroup-count">${items.length}</span>
+    </div>
+    <div class="fgroup-entries">
+      ${items.map(f=>`
+        <a href="${BASE}${f.s}" class="entry" target="_blank" rel="noopener"
+           data-t="${f.t.join(' ')}" data-q="${f.s} ${f.d}">
+          <span class="entry-n">${String(f.n).padStart(2,'0')}</span>
+          <div class="entry-body">
+            <div class="entry-name">${f.s}</div>
+            <div class="entry-desc">${f.d}</div>
+          </div>
+          <span class="entry-arr">→</span>
+        </a>`).join('')}
+    </div>`;
+  wrap.appendChild(g);
+});
+
+// Filter
+let activeF = 'all';
+document.getElementById('filter-bar').addEventListener('click', e => {
+  const b = e.target.closest('.ft'); if (!b) return;
+  document.querySelectorAll('.ft').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  activeF = b.dataset.f;
+  filter();
+});
+function filter(q='') {
+  let v = 0;
+  document.querySelectorAll('.entry').forEach(c => {
+    const show = (activeF==='all'||c.dataset.t.includes(activeF)) &&
+                 (!q||c.dataset.q.toLowerCase().includes(q));
+    c.classList.toggle('hidden',!show);
+    if(show) v++;
+  });
+  document.querySelectorAll('.fgroup').forEach(g => {
+    g.style.display = [...g.querySelectorAll('.entry')].some(c=>!c.classList.contains('hidden'))?'':'none';
+  });
+  document.getElementById('result-count').textContent =
+    (q||activeF!=='all') ? `${v} folder${v!==1?'s':''} shown` : '';
+}
+
+// Search modal
+const modal = document.getElementById('modal');
+const minput = document.getElementById('modal-in');
+const mlist  = document.getElementById('modal-list');
+let fi = -1;
+
+function openModal() {
+  modal.classList.add('open');
+  setTimeout(()=>minput.focus(),40);
+  renderModal('');
+}
+function closeModal() {
+  modal.classList.remove('open');
+  minput.value = ''; fi = -1;
+}
+function renderModal(q) {
+  const hits = q ? FOLDERS.filter(f=>(f.s+' '+f.d).toLowerCase().includes(q.toLowerCase())) : FOLDERS;
+  fi = -1;
+  mlist.innerHTML = hits.slice(0,12).map((f,i)=>`
+    <a href="${BASE}${f.s}" class="modal-entry" target="_blank" rel="noopener" data-i="${i}">
+      <span class="modal-entry-n">${String(f.n).padStart(2,'0')}</span>
+      <div>
+        <div class="modal-entry-name">${f.s}</div>
+        <div class="modal-entry-desc">${f.d}</div>
+      </div>
+    </a>`).join('');
+}
+document.getElementById('open-search').addEventListener('click', openModal);
+modal.addEventListener('click', e => { if(e.target===modal) closeModal(); });
+minput.addEventListener('input', e => renderModal(e.target.value));
+
+document.addEventListener('keydown', e => {
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openModal();return;}
+  if(e.key==='Escape'){closeModal();return;}
+  if(!modal.classList.contains('open')) return;
+  const rows = mlist.querySelectorAll('.modal-entry');
+  if(e.key==='ArrowDown'){e.preventDefault();fi=Math.min(fi+1,rows.length-1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();fi=Math.max(fi-1,0);}
+  else if(e.key==='Enter'&&fi>=0&&rows[fi]){rows[fi].click();return;}
+  rows.forEach((r,i)=>r.classList.toggle('on',i===fi));
+  if(rows[fi]) rows[fi].scrollIntoView({block:'nearest'});
+});
+
+// Counter animation
+function countUp(el, target, suffix='') {
+  const dur = 1000, start = performance.now();
+  const run = now => {
+    const p = Math.min((now-start)/dur,1);
+    const v = Math.round((p<.5?2*p*p:(1-Math.pow(-2*p+2,2)/2))*target);
+    el.textContent = v + suffix;
+    if(p<1) requestAnimationFrame(run);
+    else el.textContent = target + suffix;
+  };
+  requestAnimationFrame(run);
+}
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(el => {
+      countUp(el, +el.dataset.count);
+    });
+    io.unobserve(e.target);
+  });
+}, {threshold:.08});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+// Trigger hero stat counters on load
+const heroStat = document.querySelector('.stat-strip');
+if(heroStat) {
+  setTimeout(()=>{
+    heroStat.querySelectorAll('[data-count]').forEach(el=>{
+      countUp(el,+el.dataset.count,'');
+    });
+  },400);
+}
+</script>
+</body>
+</html>
