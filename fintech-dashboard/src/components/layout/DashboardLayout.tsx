@@ -4,7 +4,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { SPRING_GENTLE, TRANSITION_FAST, STAGGER_CHILDREN } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';

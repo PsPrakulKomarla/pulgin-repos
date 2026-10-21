@@ -4,9 +4,9 @@
 'use client';
 
 import { forwardRef, type InputHTMLAttributes, type Ref } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_PRESS, TRANSITION_FAST } from '@/lib/ease';
+import { SPRING_BOUNCE, SPRING_PRESS, TRANSITION_FAST } from '@/lib/ease';
 import { Check } from 'lucide-react';
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {

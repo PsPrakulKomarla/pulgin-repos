@@ -9,7 +9,7 @@
 */
 
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { Activity, LucideIcon } from "lucide-react";
 
 interface KpiCardProps {
   kpi: {
@@ -22,7 +22,22 @@ interface KpiCardProps {
   reduce: boolean;
 }
 
-const easing = reduce ? "ease" : "ease-out";
+const kpiIcons: Record<string, LucideIcon> = {
+  activity: Activity,
+};
+
+function KpiIcon({ icon, className }: { icon: string; className?: string }) {
+  const Icon = kpiIcons[icon] ?? Activity;
+  return <Icon className={className} aria-hidden="true" />;
+}
+
+function KpiTitle({ children, className }: { children: string; className?: string }) {
+  return <p className={className}>{children}</p>;
+}
+
+function KpiChange({ children, className }: { children: string; className?: string }) {
+  return <p className={className}>{children}</p>;
+}
 
 export function KpiCard({ kpi, reduce }: KpiCardProps) {
   const isPositive = kpi.changeType === "positive";
