@@ -6,13 +6,17 @@
 import { useState, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_PANEL, TRANSITION_FAST, STAGGER_CHILDREN } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Avatar, AvatarGroup } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/DropdownMenu';
+
+const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const SPRING_PANEL = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const STAGGER_CHILDREN = 0.06;
 import { Tooltip } from '@/components/ui/Tooltip';
 import { Search, Bell, Moon, Sun, Monitor, ChevronDown, Grid, Settings, User, LogOut, Shield, HelpCircle } from 'lucide-react';
 

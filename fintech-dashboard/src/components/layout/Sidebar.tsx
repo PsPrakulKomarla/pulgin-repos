@@ -6,13 +6,17 @@
 import { useState, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_GENTLE, SPRING_PANEL, TRANSITION_FAST, STAGGER_CHILDREN } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
 import { Button } from '@/components/ui/Button';
 import { Avatar, AvatarGroup } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { Separator } from '@/components/ui/Separator';
 import { Tooltip } from '@/components/ui/Tooltip';
+
+const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const SPRING_PANEL = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const STAGGER_CHILDREN = 0.06;
 import {
   LayoutDashboard,
   CreditCard,
@@ -40,7 +44,7 @@ import {
 interface NavItem {
   label: string;
   href: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   badge?: string;
   children?: NavItem[];
 }

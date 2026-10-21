@@ -6,7 +6,6 @@
 import { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_GENTLE, TRANSITION_FAST, STAGGER_CHILDREN } from '@/lib/ease';
 import { useDashboardStore } from '@/store/dashboard';
 import { mockTransactions, mockAccounts, mockInvestments, mockBudgets, mockKPIs, generateNetWorthData, generateMonthlyCashFlow, generateSpendingData } from '@/data/mockData';
 import { MetricCard } from '@/components/dashboard/MetricCard';
@@ -22,6 +21,10 @@ import { Tooltip } from '@/components/ui/Tooltip';
 import { ChevronDown, Plus, Filter, Download, Eye, Edit, Trash2, MoreHorizontal, ArrowUpRight, ArrowDownLeft, DollarSign, CreditCard, TrendingUp, PieChart, Wallet, AlertTriangle, CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react';
 import { formatCurrency, formatNumber, getChangeColor, getChangeIcon } from '@/lib/utils';
 import { TrendingUp as TrendingUpIcon, TrendingDown as TrendingDownIcon, Minus as MinusIcon } from 'lucide-react';
+
+const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const STAGGER_CHILDREN = 0.06;
 
 export function OverviewDashboard() {
   const {

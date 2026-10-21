@@ -5,6 +5,8 @@
    - Escape key should dismiss modals and popovers
 */
 
+import * as React from 'react';
+
 export function KeyboardShortcuts() {
   const handleKeyDown = (e: React.KeyboardEvent) => {
     // Escape key - close modals, dismiss popovers

@@ -3,11 +3,14 @@
 
 'use client';
 
+import * as React from 'react';
 import { useState, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_LAYOUT, TRANSITION_FAST } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
+
+const SPRING_LAYOUT = { type: 'spring', stiffness: 360, damping: 32, mass: 0.6 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 interface TabsProps {
   children: ReactNode;

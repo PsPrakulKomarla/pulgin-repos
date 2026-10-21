@@ -1,6 +1,7 @@
 // useMeasure Hook
 // Performant ResizeObserver measurement hook for zero-layout-shift container morphing
 
+import * as React from 'react';
 import { useEffect, useRef, useState, useCallback } from 'react';
 
 interface Rect {

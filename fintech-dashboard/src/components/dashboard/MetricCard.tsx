@@ -3,13 +3,17 @@
 
 'use client';
 
-import { forwardRef, type HTMLAttributes, type Ref } from 'react';
+import { forwardRef, type HTMLAttributes, type Ref, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_GENTLE, TRANSITION_NORMAL, STAGGER_CHILDREN } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
 import { formatCurrency, formatNumber, getChangeColor, getChangeIcon } from '@/lib/utils';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
+
+const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const SPRING_BOUNCE = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
+const TRANSITION_NORMAL = { duration: 0.25, ease: [0.16, 1, 0.3, 1] };
+const STAGGER_CHILDREN = 0.06;
 
 export interface MetricCardProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
@@ -19,7 +23,7 @@ export interface MetricCardProps extends HTMLAttributes<HTMLDivElement> {
   sparkline?: number[];
   trend?: 'up' | 'down' | 'neutral';
   format?: 'currency' | 'number' | 'percent';
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   stylePreset?: 'minimal' | 'origin' | 'enterprise' | 'glow' | 'ios' | 'brutalist';
   loading?: boolean;
 }

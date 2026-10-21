@@ -1,6 +1,7 @@
 // Motion Utilities
 // Type helpers for Motion components to avoid event handler conflicts
 
+import * as React from 'react';
 import type { ReactNode, ComponentPropsWithRef, ElementType } from 'react';
 
 // Event handler types that conflict between React and Motion

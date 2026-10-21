@@ -24,9 +24,11 @@ import {
 } from 'recharts';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_GENTLE, STAGGER_CHILDREN } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+
+const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const STAGGER_CHILDREN = 0.06;
 
 interface ChartDataPoint {
   name: string;
@@ -405,7 +407,6 @@ export function NetWorthChart({
                 align="center"
                 verticalAlign="bottom"
                 iconType="line"
-                itemHeight={20}
                 formatter={(name) => name === 'netWorth' ? 'Net Worth' : name === 'investments' ? 'Investments' : 'Cash'}
               />
             </ComposedChart>

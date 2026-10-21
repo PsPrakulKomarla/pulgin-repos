@@ -3,18 +3,20 @@
 
 'use client';
 
-import { forwardRef, type InputHTMLAttributes, type Ref, useId } from 'react';
+import { forwardRef, type InputHTMLAttributes, type Ref, useId, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { TRANSITION_FAST, SPRING_PRESS } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
+
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PRESS = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   helperText?: string;
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
   stylePreset?: 'minimal' | 'origin' | 'enterprise' | 'glow' | 'ios' | 'brutalist';
 }
 

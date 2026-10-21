@@ -3,21 +3,24 @@
 
 'use client';
 
-import { forwardRef } from 'react';
+import * as React from 'react';
+import { forwardRef, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_PRESS, TRANSITION_FAST } from '@/lib/ease';
 import { extractMotionProps } from '@/lib/motion-utils';
+
+const SPRING_PRESS = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger';
   size?: 'sm' | 'md' | 'lg' | 'icon';
   isLoading?: boolean;
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
   fullWidth?: boolean;
   disabled?: boolean;
-  children?: React.ReactNode;
+  children?: ReactNode;
   className?: string;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   type?: 'button' | 'submit' | 'reset';

@@ -3,19 +3,22 @@
 
 'use client';
 
-import { forwardRef, type HTMLAttributes } from 'react';
+import * as React from 'react';
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_GENTLE, TRANSITION_NORMAL } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
 import { extractMotionProps } from '@/lib/motion-utils';
+
+const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const TRANSITION_NORMAL = { duration: 0.25, ease: [0.16, 1, 0.3, 1] };
 
 export interface CardProps {
   variant?: 'default' | 'elevated' | 'outlined' | 'interactive';
   padding?: 'none' | 'sm' | 'md' | 'lg';
   hoverable?: boolean;
   stylePreset?: 'minimal' | 'origin' | 'enterprise' | 'glow' | 'ios' | 'brutalist';
-  children?: React.ReactNode;
+  children?: ReactNode;
   className?: string;
   onClick?: (event: React.MouseEvent<HTMLDivElement>) => void;
   role?: string;

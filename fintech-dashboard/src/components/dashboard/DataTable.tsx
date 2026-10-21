@@ -3,13 +3,10 @@
 
 'use client';
 
-import { useState, useMemo, type HTMLAttributes, type Ref, forwardRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useState, useMemo, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { SPRING_GENTLE, TRANSITION_FAST, STAGGER_CHILDREN } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
-import { formatCurrency, formatNumber } from '@/lib/utils';
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Check, CheckCheck2, Search, Filter, MoreHorizontal } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Check, CheckCheck, Search, Filter, MoreHorizontal } from 'lucide-react';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -19,7 +16,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 export interface Column<T> {
   key: string;
   header: string;
-  accessor: (row: T) => React.ReactNode;
+  accessor: (row: T) => ReactNode;
   sortable?: boolean;
   width?: string;
   align?: 'left' | 'center' | 'right';
@@ -38,7 +35,7 @@ export interface DataTableProps<T> extends HTMLAttributes<HTMLDivElement> {
   onSort?: (key: string, order: 'asc' | 'desc') => void;
   loading?: boolean;
   emptyMessage?: string;
-  rowActions?: (row: T) => React.ReactNode;
+  rowActions?: (row: T) => ReactNode;
   stylePreset?: 'minimal' | 'origin' | 'enterprise' | 'glow' | 'ios' | 'brutalist';
 }
 
@@ -48,7 +45,7 @@ function SortIcon({ order }: { order: 'asc' | 'desc' | null }) {
   return <div className="w-4 h-4 flex items-center justify-center"><ChevronUp className="w-3 h-3 opacity-30" /><ChevronDown className="w-3 h-3 opacity-30 -mt-1" /></div>;
 }
 
-function RowActionsMenu<T>({ row, actions }: { row: T; actions: React.ReactNode }) {
+function RowActionsMenu<T>({ row, actions }: { row: T; actions: ReactNode }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -86,13 +83,13 @@ export function DataTable<T extends Record<string, unknown>>({
   const sortedData = useMemo(() => {
     if (!sortBy || !onSort) return data;
     return [...data].sort((a, b) => {
-      const aVal = a[sortBy];
-      const bVal = b[sortBy];
+      const aVal = a[sortBy] as string | number | Date;
+      const bVal = b[sortBy] as string | number | Date;
       if (aVal === bVal) return 0;
       const comparison = aVal < bVal ? -1 : 1;
       return sortOrder === 'asc' ? comparison : -comparison;
     });
-  }, [data, sortBy, sortOrder]);
+  }, [data, sortBy, sortOrder, onSort]);
 
   const handleSort = (key: string) => {
     if (!onSort) return;
@@ -128,7 +125,7 @@ export function DataTable<T extends Record<string, unknown>>({
       <div className={cn(tokens.card, tokens.cardBorder, tokens.radius, tokens.shadow, className)}>
         <div className="p-6 space-y-4">
           {[...Array(5)].map((_, i) => (
-            <motion.div key={i} className="h-12 bg-zinc-200 dark:bg-zinc-700 rounded animate-pulse" />
+            <div key={i} className="h-12 bg-zinc-200 dark:bg-zinc-700 rounded animate-pulse" />
           ))}
         </div>
       </div>
@@ -147,11 +144,8 @@ export function DataTable<T extends Record<string, unknown>>({
   }
 
   return (
-    <motion.div
+    <div
       className={cn(tokens.card, tokens.cardBorder, tokens.radius, tokens.shadow, 'overflow-hidden', className)}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={TRANSITION_FAST}
       {...props}
     >
       <div className="overflow-x-auto">
@@ -170,7 +164,7 @@ export function DataTable<T extends Record<string, unknown>>({
                 </th>
               )}
               {columns.map((column, colIndex) => (
-                <motion.th
+                <th
                   key={column.key}
                   className={cn(
                     'px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400',
@@ -182,15 +176,12 @@ export function DataTable<T extends Record<string, unknown>>({
                   )}
                   style={{ width: column.width }}
                   onClick={() => column.sortable && handleSort(column.key)}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ ...TRANSITION_FAST, delay: colIndex * STAGGER_CHILDREN }}
                 >
                   <div className="flex items-center gap-2">
                     <span>{column.header}</span>
                     {column.sortable && <SortIcon order={sortBy === column.key ? sortOrder : null} />}
                   </div>
-                </motion.th>
+                </th>
               ))}
               {rowActions && (
                 <th className="w-12 px-4 py-3 text-right">
@@ -200,14 +191,13 @@ export function DataTable<T extends Record<string, unknown>>({
             </tr>
           </thead>
           <tbody>
-            <AnimatePresence mode="popLayout">
-              {sortedData.map((row, rowIndex) => {
+            {sortedData.map((row, rowIndex) => {
                 const rowKey = keyAccessor(row);
                 const isHovered = hoveredRow === rowKey;
                 const isRowSelected = isSelected(rowKey);
 
                 return (
-                  <motion.tr
+                  <tr
                     key={rowKey}
                     className={cn(
                       'border-t',
@@ -216,10 +206,6 @@ export function DataTable<T extends Record<string, unknown>>({
                       isRowSelected && 'bg-blue-50/50 dark:bg-blue-950/20',
                       isHovered && 'bg-zinc-50 dark:bg-zinc-900/50'
                     )}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ ...TRANSITION_FAST, delay: rowIndex * STAGGER_CHILDREN }}
                     onMouseEnter={() => setHoveredRow(rowKey)}
                     onMouseLeave={() => setHoveredRow(null)}
                   >
@@ -234,7 +220,7 @@ export function DataTable<T extends Record<string, unknown>>({
                       </td>
                     )}
                     {columns.map((column, colIndex) => (
-                      <motion.td
+                      <td
                         key={column.key}
                         className={cn(
                           'px-4 py-3 text-sm text-zinc-950 dark:text-zinc-100',
@@ -242,25 +228,22 @@ export function DataTable<T extends Record<string, unknown>>({
                           column.align === 'right' && 'text-right',
                           column.sticky && 'sticky left-0 z-10 bg-white dark:bg-zinc-950'
                         )}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ ...TRANSITION_FAST, delay: (rowIndex * columns.length + colIndex) * STAGGER_CHILDREN / 10 }}
                       >
                         {column.accessor(row)}
-                      </motion.td>
+                      </td>
                     ))}
                     {rowActions && (
                       <td className="px-4 py-3 text-right">
                         <RowActionsMenu row={row} actions={rowActions(row)} />
                       </td>
                     )}
-                  </motion.tr>
+                  </tr>
                 );
               })}
-            </AnimatePresence>
           </tbody>
         </table>
       </div>
-    </motion.div>
+    </div>
   );
 }
+

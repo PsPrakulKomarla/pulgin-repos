@@ -6,11 +6,14 @@
 import { useState, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_GENTLE, TRANSITION_FAST, STAGGER_CHILDREN } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { Toaster } from 'sonner';
+
+const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const STAGGER_CHILDREN = 0.06;
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -48,7 +51,7 @@ export function DashboardLayout({
   };
   const handleItemClick = (href: string) => {
     setActiveItem(href);
-    if (window.innerWidth < 1024) setSidebarOpen(false);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) setSidebarOpen(false);
   };
 
   return (
@@ -101,7 +104,7 @@ export function DashboardLayout({
       </motion.main>
 
       {/* Mobile sidebar overlay */}
-      {sidebarOpen && window.innerWidth < 1024 && (
+      {sidebarOpen && typeof window !== 'undefined' && window.innerWidth < 1024 && (
         <motion.div
           className="fixed inset-0 z-35 bg-black/50 lg:hidden"
           initial={{ opacity: 0 }}

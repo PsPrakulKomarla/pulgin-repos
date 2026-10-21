@@ -6,8 +6,11 @@
 import { forwardRef, type InputHTMLAttributes, type Ref } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_BOUNCE, SPRING_PRESS, TRANSITION_FAST } from '@/lib/ease';
 import { Check } from 'lucide-react';
+
+const SPRING_BOUNCE = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
+const SPRING_PRESS = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   label?: string;

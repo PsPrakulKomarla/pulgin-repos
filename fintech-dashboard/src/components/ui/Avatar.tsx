@@ -6,8 +6,10 @@
 import { forwardRef, type HTMLAttributes, type Ref } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { SPRING_BOUNCE, TRANSITION_FAST } from '@/lib/ease';
 import { getStylePreset } from '@/lib/styles';
+
+const SPRING_BOUNCE = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   src?: string | null;

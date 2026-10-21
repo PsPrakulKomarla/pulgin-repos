@@ -7,8 +7,10 @@ import { useState, useRef, useEffect, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
-import { SPRING_PANEL, TRANSITION_FAST } from '@/lib/ease';
 import { useDismiss } from '@/lib/hooks';
+
+const SPRING_PANEL = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export interface TooltipProps {
   content: ReactNode;

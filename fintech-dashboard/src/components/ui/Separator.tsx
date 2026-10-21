@@ -6,7 +6,8 @@
 import { forwardRef, type HTMLAttributes, type Ref } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { TRANSITION_FAST } from '@/lib/ease';
+
+const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export interface SeparatorProps extends HTMLAttributes<HTMLDivElement> {
   orientation?: 'horizontal' | 'vertical';
