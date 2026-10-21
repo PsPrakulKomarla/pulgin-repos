@@ -1,26 +1,38 @@
-"use client";
+// Main Dashboard Page
+// Entry point for the fintech dashboard (FinFlow)
 
-import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
-import { ArrowDownRight, ArrowUpRight, Download, Landmark, RefreshCw, Search, ShieldCheck } from "lucide-react";
+'use client';
 
-type Holding = { symbol: string; name: string; sector: string; value: number; change: number; allocation: number };
-const holdings: Holding[] = [{symbol:"NVDA",name:"NVIDIA Corp.",sector:"Technology",value:48620,change:4.86,allocation:28.4},{symbol:"MSFT",name:"Microsoft Corp.",sector:"Technology",value:32110,change:1.34,allocation:18.7},{symbol:"JPM",name:"JPMorgan Chase",sector:"Financials",value:19488,change:-.63,allocation:11.4},{symbol:"VTI",name:"Vanguard Total Stock",sector:"Index",value:17740,change:.41,allocation:10.3}];
-const series = [117900,119250,118720,121460,123940,123110,124652].map((value,i)=>({day:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i],value}));
-const usd=(value:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(value);
+import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { OverviewDashboard } from '@/components/dashboard/OverviewDashboard';
+import { mockTransactions, mockAccounts, mockInvestments, mockBudgets, mockKPIs, mockNotifications } from '@/data/mockData';
+import { useDashboardStore } from '@/store/dashboard';
+import { useEffect } from 'react';
 
-export default function DashboardPage(){
- const reduce=useReducedMotion();const [query,setQuery]=useState("");const [sector,setSector]=useState("All sectors");const [loading,setLoading]=useState(false);const [error,setError]=useState(false);const [notice,setNotice]=useState("");
- const shown=useMemo(()=>holdings.filter(h=>(sector==="All sectors"||h.sector===sector)&&`${h.symbol} ${h.name}`.toLowerCase().includes(query.toLowerCase())),[query,sector]);
- const refresh=()=>{setLoading(true);setTimeout(()=>{setLoading(false);setNotice("Mock portfolio refreshed just now.")},400)};
- const exportRows=()=>{const blob=new Blob(["Symbol,Company,Value,Day change\n"+shown.map(h=>`${h.symbol},${h.name},${h.value},${h.change}%`).join("\n")],{type:"text/csv"});const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="meridian-mock-holdings.csv";link.click();URL.revokeObjectURL(link.href);setNotice("Mock holdings CSV downloaded.")};
- if(error)return <main className="grid min-h-screen place-items-center bg-[#080b12] p-6 text-center text-white"><div><p className="text-2xl font-semibold">Mock data is unavailable</p><p className="mt-2 text-slate-400">This deliberate error state made no external request.</p><button onClick={()=>setError(false)} className="mt-5 rounded-lg bg-indigo-300 px-4 py-2 font-medium text-slate-950">Return to dashboard</button></div></main>;
- return <main className="min-h-screen bg-[#080b12] text-slate-100"><a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-950">Skip to content</a><div className="mx-auto max-w-7xl px-4 py-5 md:px-8">
- <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5"><div className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-indigo-300 text-slate-950"><Landmark size={19}/></span><div><b>Meridian</b><p className="text-xs text-slate-400">Intelligence Console</p></div></div><span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs text-emerald-200">Demo workspace · Mock data</span></header>
- <section id="content" className="flex flex-wrap items-end justify-between gap-4 py-8"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-indigo-300">Portfolio overview</p><h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">A clearer view of your capital.</h1><p className="mt-2 text-sm text-slate-400">Prototype data only. No accounts or prices are connected.</p></div><div className="flex gap-2"><button onClick={refresh} disabled={loading} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/5 disabled:opacity-50"><RefreshCw size={16} className={loading?"animate-spin":""}/>Refresh</button><button onClick={exportRows} className="inline-flex items-center gap-2 rounded-lg bg-indigo-300 px-3 py-2 text-sm font-semibold text-slate-950 active:scale-[.97]"><Download size={16}/>Export</button></div></section>
- {notice&&<p role="status" className="mb-5 rounded-lg border border-indigo-300/20 bg-indigo-300/10 px-3 py-2 text-sm text-indigo-100">{notice}</p>}
- <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[["Portfolio value","$124,652","+$3,781 this month"],["Today’s return","+$1,285","+1.04% since open"],["Risk exposure","Moderate","62 / 100 concentration"],["Available cash","$8,920","7.2% of portfolio"]].map(([label,value,detail],i)=><motion.article key={label} initial={reduce?false:{opacity:0,transform:"translateY(10px)"}} animate={{opacity:1,transform:"translateY(0)"}} transition={{duration:.22,delay:reduce?0:i*.05,ease:[.23,1,.32,1]}} className="rounded-2xl border border-white/10 bg-[#101520] p-5"><p className="text-sm text-slate-400">{label}</p><p className="mt-4 text-2xl font-semibold">{value}</p><p className="mt-2 text-xs text-emerald-200">{detail}</p></motion.article>)}</section>
- <section className="mt-5 grid gap-5 xl:grid-cols-[1.6fr_.85fr]"><article className="rounded-2xl border border-white/10 bg-[#101520] p-5"><div className="flex justify-between"><div><h2 className="font-semibold">Portfolio performance</h2><p className="mt-1 text-sm text-slate-400">Trailing 7 days · mock price history</p></div><b className="text-emerald-200">+5.72%</b></div><div className="mt-4 h-64"><ResponsiveContainer><AreaChart data={series}><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a5b4fc" stopOpacity=".4"/><stop offset="1" stopColor="#a5b4fc" stopOpacity="0"/></linearGradient></defs><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{fill:"#94a3b8",fontSize:12}}/><Tooltip formatter={(value:number)=>usd(value)} contentStyle={{background:"#151b28",border:"1px solid #334155",borderRadius:8}}/><Area type="monotone" dataKey="value" stroke="#a5b4fc" fill="url(#fill)" strokeWidth={2.5}/></AreaChart></ResponsiveContainer></div></article><aside className="rounded-2xl border border-white/10 bg-[#101520] p-5"><div className="flex items-center justify-between"><div><h2 className="font-semibold">Allocation guardrails</h2><p className="mt-1 text-sm text-slate-400">Mock analysis</p></div><ShieldCheck className="text-indigo-200"/></div><div className="mt-6 space-y-5">{[["Technology",56,"bg-indigo-300"],["Financials",18,"bg-sky-300"],["Index funds",15,"bg-emerald-300"],["Cash",7,"bg-slate-300"]].map(([name,value,color])=><div key={String(name)}><div className="mb-2 flex justify-between text-sm"><span>{name}</span><span className="text-slate-400">{value}%</span></div><div className="h-1.5 rounded-full bg-white/10"><div className={`h-full rounded-full ${color}`} style={{width:`${value}%`}}/></div></div>)}</div></aside></section>
- <section className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-[#101520]"><div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-5"><div><h2 className="font-semibold">Holdings</h2><p className="text-sm text-slate-400">{shown.length} of {holdings.length} instruments shown</p></div><div className="flex gap-2"><label className="relative"><Search size={16} className="pointer-events-none absolute left-3 top-2.5 text-slate-500"/><input value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search holdings" placeholder="Search holdings" className="h-9 rounded-lg border border-white/10 bg-black/10 pl-9 pr-3 text-sm"/></label><select value={sector} onChange={e=>setSector(e.target.value)} aria-label="Filter by sector" className="h-9 rounded-lg border border-white/10 bg-black/10 px-2 text-sm"><option>All sectors</option><option>Technology</option><option>Financials</option><option>Index</option></select><button onClick={()=>setError(true)} className="rounded-lg border border-white/10 px-2 text-xs text-slate-400 hover:bg-white/5">Test error</button></div></div>{loading?<div className="space-y-3 p-5" role="status">{[1,2,3].map(i=><div className="h-12 animate-pulse rounded bg-white/[.05]" key={i}/>)}</div>:shown.length===0?<div className="p-12 text-center"><p>No holdings match.</p><button onClick={()=>{setQuery("");setSector("All sectors")}} className="mt-3 text-sm text-indigo-200 underline">Clear filters</button></div>:<div className="overflow-x-auto"><table className="w-full min-w-[650px] text-left text-sm"><caption className="sr-only">Mock portfolio holdings</caption><thead className="text-xs uppercase tracking-wider text-slate-500"><tr><th className="p-4">Instrument</th><th>Sector</th><th className="text-right">Market value</th><th className="text-right">Day change</th><th className="p-4 text-right">Allocation</th></tr></thead><tbody>{shown.map(h=><tr key={h.symbol} className="border-t border-white/[.06] hover:bg-white/[.025]"><td className="p-4"><b>{h.symbol}</b><span className="ml-2 text-xs text-slate-400">{h.name}</span></td><td>{h.sector}</td><td className="text-right">{usd(h.value)}</td><td className={`text-right ${h.change>=0?"text-emerald-200":"text-rose-200"}`}>{h.change>=0?<ArrowUpRight className="mr-1 inline" size={14}/>:<ArrowDownRight className="mr-1 inline" size={14}/>} {Math.abs(h.change).toFixed(2)}%</td><td className="p-4 text-right">{h.allocation}%</td></tr>)}</tbody></table></div>}</section><footer className="py-7 text-xs text-slate-500">Mock data only. Not investment advice or a live brokerage connection.</footer></div></main>;
+export default function DashboardPage() {
+  const { setTransactions, setAccounts, setInvestments, setBudgets, setKPIs } = useDashboardStore();
+
+  // Initialize data on mount
+  useEffect(() => {
+    setTransactions(mockTransactions);
+    setAccounts(mockAccounts);
+    setInvestments(mockInvestments);
+    setBudgets(mockBudgets);
+    setKPIs(mockKPIs);
+  }, [setTransactions, setAccounts, setInvestments, setBudgets, setKPIs]);
+
+  return (
+    <DashboardLayout
+      stylePreset="minimal"
+      user={{
+        name: 'Alex Chen',
+        email: 'alex.chen@example.com',
+        avatar: undefined,
+        role: 'Premium User',
+      }}
+      notifications={mockNotifications}
+    >
+      <OverviewDashboard />
+    </DashboardLayout>
+  );
 }
