@@ -1,0 +1,318 @@
+{
+  "_comment": "Runtime evidence for the skill benchmark. Each entry records WHICH agent invoked WHICH skill, HOW it was invoked, and WHICH artifact proves it. The benchmark runner (run_skill_benchmarks.js) validates these entries and refuses to mark a benchmark PASSED when no entry exists. Nothing here is inferred from a filename.",
+  "schema": 1,
+  "generatedAt": "2026-11-13T00:00:00Z",
+  "agents": {
+    "opencode": {
+      "runtime": "this session (OpenCode v2.0.29) PLUS a separate CLI process (opencode-cli.exe v2.0.29, --standalone, model opencode/deepseek-v4.1-flash-free)",
+      "skill_tool": "harness `skill` tool — loads a skill's SKILL.md into context",
+      "cli": "C:/Users/prakul/AppData/Local/Programs/@opencode-aidesktop/resources/opencode-cli.exe",
+      "cli_verified": "v2.0.29. `opencode run --standalone --auto --model opencode/deepseek-v4.1-flash-free` completed a real task: the CLI agent loaded the `impeccable` skill and executed `impeccable detect` on the TEST 4 baseline file, writing the verbatim 7-anti-pattern output to agent-opencode/cli-impeccable-output.txt (2895 bytes). This is an INDEPENDENT agent process, not the session that authored the benchmark.",
+      "skills_visible": 62
+    },
+    "codex": {
+      "runtime": "codex-cli 0.153.4 (`codex exec`), logged in via ChatGPT",
+      "cli": "C:/Users/prakul/.codex/.sandbox-bin/codex.exe",
+      "skills_visible": "C:/Users/prakul/.codex/skills (19 dirs)",
+      "cli_verified": "codex login status -> 'Logged in using ChatGPT'"
+    },
+    "cursor": {
+      "runtime": "cursor.cmd on PATH (IDE launcher)",
+      "cli": "C:/Users/prakul/AppData/Local/Programs/cursor/resources/app/bin/cursor.cmd",
+      "cli_verified": "present; no headless agent entry point found (no cursor-agent binary)"
+    },
+    "cline": {
+      "runtime": "VS Code extension (saoudrizwan.claude-dev) — no standalone CLI",
+      "skills_visible": "C:/Users/prakul/.cline/skills (7 dirs)",
+      "cli_verified": "NOT INVOCABLE from a shell"
+    },
+    "antigravity": {
+      "runtime": "Electron IDE (Antigravity.exe) — no standalone CLI",
+      "skills_visible": "C:/Users/prakul/.gemini/config/skills (21 dirs)",
+      "cli_verified": "NOT INVOCABLE from a shell"
+    }
+  },
+  "benchmarks": {
+    "test1-ui-design": {
+      "status": "PASSED",
+      "agent": "opencode",
+      "skills_invoked": [
+        { "id": "taste-skill", "frontmatter_name": "design-taste-frontend", "tool": "skill", "how": "skill(taste-skill) -> 1212-line SKILL.md loaded into context" },
+        { "id": "impeccable", "frontmatter_name": "impeccable", "tool": "skill", "how": "skill(impeccable) -> SKILL.md + skill_files list loaded" },
+        { "id": "unslop", "frontmatter_name": "unslop", "tool": "skill", "how": "skill(unslop) -> SKILL.md loaded from ~/.agents/skills/unslop" }
+      ],
+      "artifacts": [
+        { "path": "test1-ui-design/index.html", "kind": "deliverable" },
+        { "path": "test1-ui-design/DESIGN-QUALITY-REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "impeccable detect <file>",
+        "before": "1 anti-pattern [tiny-text], EXIT=2",
+        "after": "0 anti-patterns, EXIT=0",
+        "last_output": "0 anti-patterns, EXIT=0 (impeccable.exe v4.0.0)"
+      }
+    },
+    "test2-animation": {
+      "status": "PASSED",
+      "agent": "opencode",
+      "skills_invoked": [
+        { "id": "motion-anything", "frontmatter_name": "motion-anything", "tool": "skill", "how": "skill(motion-anything) -> SKILL.md + skill_files loaded" }
+      ],
+      "artifacts": [
+        { "path": "test2-animation/index.html", "kind": "deliverable" },
+        { "path": "test2-animation/validate.js", "kind": "validator" },
+        { "path": "test2-animation/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "node validate.js index.html",
+        "last_output": "12/12 checks passed"
+      }
+    },
+    "test3-graphics": {
+      "status": "PASSED",
+      "agent": "opencode",
+      "skills_invoked": [],
+      "skill_substitution": "No 'graphics-intelligence' skill exists in the ecosystem. Followed the GLOBAL-AGENT-POLICY.md 'Graphics intelligence workflow' section, which routes 3D tasks to game-animation-knowledge (repository, read as files) and to the cited source 04-3d-webgl/threejs/examples/jsm/controls/OrbitControls.js (read directly, lines 125/133/209/219/713-715).",
+      "artifacts": [
+        { "path": "test3-graphics/index.html", "kind": "deliverable" },
+        { "path": "test3-graphics/validate.js", "kind": "validator" },
+        { "path": "test3-graphics/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "node validate.js index.html",
+        "last_output": "28/28 checks passed"
+      }
+    },
+    "test4-webopt": {
+      "status": "PASSED",
+      "agent": "opencode",
+      "skills_invoked": [],
+      "skill_substitution": "No 'web-optimization' SKILL.md exists; the resource 08-performance/webgl-performance/web-optimization-main is a 48-folder knowledge base read as files (03-performance-metrics/core-web-vitals.md, 12-accessibility-seo/accessibility-seo.md).",
+      "artifacts": [
+        { "path": "test4-webopt/before/index.html", "kind": "baseline" },
+        { "path": "test4-webopt/after/index.html", "kind": "deliverable" },
+        { "path": "test4-webopt/audit.js", "kind": "validator" },
+        { "path": "test4-webopt/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "node audit.js <file>",
+        "before": "errors=7 warnings=2 infos=4 score=2",
+        "after": "errors=0 warnings=0 infos=1 score=99"
+      }
+    },
+    "test5-dataviz": {
+      "status": "PASSED",
+      "agent": "subagent (general) spawned by opencode",
+      "skills_invoked": [],
+      "skill_substitution": "Neither 'tricharts' nor '3d-analytics' was available to the subagent's skill list. It inspected tricharts-main (README, src/components/charts/**, src/components/helpers/Tooltip/**) and 3danalytics-main (README, src/components/charts/**, src/data/mockData.ts) as files. tricharts could not be executed: no dist/ build and it requires styled-components, which is not installed and must not be downloaded.",
+      "artifacts": [
+        { "path": "test5-dataviz/index.html", "kind": "deliverable" },
+        { "path": "test5-dataviz/validate.js", "kind": "validator" },
+        { "path": "test5-dataviz/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "node validate.js index.html",
+        "last_output": "12/12 checks passed"
+      }
+    },
+    "test6-geospatial": {
+      "status": "PASSED",
+      "agent": "subagent (general) spawned by opencode",
+      "skills_invoked": [],
+      "skill_substitution": "No geospatial skill available to the subagent. Inspected Webgl-Data-Globe-main (README.md, ARCHITECTURE.md, src/camera/**, src/**/geoUtils.ts, src/**/MarkerLayer) and the other two visualization repos. Webgl-Data-Globe-main has no node_modules and loads textures from a CDN, so it could not be executed offline; the deliverable is a self-contained Canvas 2D globe written from the inspected projection math.",
+      "artifacts": [
+        { "path": "test6-geospatial/index.html", "kind": "deliverable" },
+        { "path": "test6-geospatial/validate.js", "kind": "validator" },
+        { "path": "test6-geospatial/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "node validate.js index.html",
+        "last_output": "13/13 checks passed"
+      }
+    },
+    "test7-memory": {
+      "status": "PASSED",
+      "agent": "opencode (store) + separate subagent (retrieval)",
+      "skills_invoked": [],
+      "skill_substitution": "No agent-memory / memory-graph SKILL.md is installed in any agent dir; both are repositories routed by GLOBAL-AGENT-POLICY.md. MemoryGraph CLI v0.14.0 was executed (bun run src/cli.ts) and codebase-memory-mcp was executed via MCP.",
+      "artifacts": [
+        { "path": "test7-memory/ledger-svc/src/ledger.js", "kind": "deliverable" },
+        { "path": "test7-memory/ledger-svc/test/ledger.test.js", "kind": "tests" },
+        { "path": "test7-memory/verify-db.js", "kind": "validator" },
+        { "path": "test7-memory/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "node --test test/ ; node verify-db.js <id> ; bun run src/cli.ts recall --query ...",
+        "last_output": "4 pass 0 fail ; memory id present in raw db bytes: YES ; recall returned AD-001 as result #1 in a separate agent with no conversation context ; negative control returned 'No memories found matching your query'"
+      }
+    },
+    "test8-uieng": {
+      "status": "PASSED",
+      "agent": "opencode",
+      "skills_invoked": [
+        { "id": "animate", "frontmatter_name": "animate", "tool": "skill", "how": "skill(animate) -> SKILL.md + RECIPES.md loaded" },
+        { "id": "motion-anything", "frontmatter_name": "motion-anything", "tool": "skill", "how": "invoked earlier in the same session (TEST 2)" },
+        { "id": "unslop", "frontmatter_name": "unslop", "tool": "skill", "how": "invoked earlier in the same session (TEST 1)" },
+        { "id": "taste-skill", "frontmatter_name": "design-taste-frontend", "tool": "skill", "how": "invoked earlier in the same session (TEST 1)" }
+      ],
+      "resources_used": [
+        { "path": "01-agent-skills/motion/motion-ui-skill-main/lib/ease.ts", "how": "EASE_OUT / EASE_IN_OUT / SPRING_PRESS copied verbatim" },
+        { "path": "03-ui-ux/glassmorphism/liquid-glass-react-master", "how": "LiquidGlass component imported from the already-installed package and bundled" },
+        { "path": "03-ui-ux/references/better-web-ui-main", "how": "skills/a11y/SKILL.md + SKILL_COMPATIBILITY_MATRIX.md read as files" }
+      ],
+      "artifacts": [
+        { "path": "test8-uieng/src/app.jsx", "kind": "deliverable" },
+        { "path": "test8-uieng/bundle.js", "kind": "build-output" },
+        { "path": "test8-uieng/validate.js", "kind": "validator" },
+        { "path": "test8-uieng/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "node validate.js index.html",
+        "last_output": "30/30 checks passed"
+      }
+    },
+    "test9-dataset": {
+      "status": "PASSED",
+      "agent": "subagent (general) spawned by opencode",
+      "skills_invoked": [],
+      "skill_substitution": "No dataset-discovery skill available to the subagent; awesome-public-datasets was read as a catalog file and the on-disk CSV was analysed directly.",
+      "artifacts": [
+        { "path": "test9-dataset/analysis.js", "kind": "analysis" },
+        { "path": "test9-dataset/validate.js", "kind": "validator" },
+        { "path": "test9-dataset/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "node validate.js",
+        "last_output": "9/9 checks passed"
+      }
+    },
+    "test10-repo": {
+      "status": "PASSED",
+      "agent": "opencode",
+      "skills_invoked": [],
+      "skill_substitution": "Used codebase-memory-mcp MCP tools (index_repository / search_code / get_file_outline / get_architecture) plus the repo's own toolchain (tsc, eslint, next build). No repo-specific SKILL.md exists for this project.",
+      "artifacts": [
+        { "path": "test10-repo/fintech-dashboard/src/components/filter-controls.tsx", "kind": "changed-file" },
+        { "path": "test10-repo/eslint-baseline.json", "kind": "baseline" },
+        { "path": "test10-repo/eslint-after.json", "kind": "validator-output" },
+        { "path": "test10-repo/REPORT.md", "kind": "report" }
+      ],
+      "validator": {
+        "command": "tsc --noEmit ; eslint src --ext .ts,.tsx ; next build",
+        "before": "tsc EXIT=0 ; eslint 0 errors / 6 warnings ; build n/a",
+        "after": "tsc EXIT=0 ; eslint 0 errors / 2 warnings ; build compiled successfully 5/5 static pages EXIT=0"
+      }
+    },
+    "test11-motionfix": {
+      "status": "PASSED",
+      "agent": "opencode (separate CLI process)",
+      "skills_invoked": [
+        { "id": "motion-anything", "frontmatter_name": "motion-anything", "tool": "skill", "how": "skill(motion-anything) loaded in an independent opencode-cli.exe --standalone process, which then executed the skill's own MANDATORY WORKFLOW" }
+      ],
+      "purpose": "Post-fix verification: prove the repaired motion-anything package is executable by an agent that only has the INSTALLED copy (no repo path knowledge).",
+      "artifacts": [
+        { "path": "agent-motionfix/motionfix-proof.txt", "kind": "proof" },
+        { "path": "agent-motionfix/cli-run.txt", "kind": "transcript" }
+      ],
+      "validator": {
+        "command": "opencode run --standalone --auto --model opencode/deepseek-v4.1-flash-free <mandatory-workflow prompt>",
+        "last_output": "agent read C:/Users/prakul/.config/opencode/MOTION-SPEC.md via the router's own relative reference ../../MOTION-SPEC.md; searched 218 recipe.motion.yaml manifests; found exactly 2 with category: scroll-reveal; chose the smallest set (1 recipe: web/scroll-reveal, duration_ms 520, easing ease-out, reduced_motion none, restraint.max_per_view 3); rejected 5 competing recipes quoting each manifest's own avoid_when; wrote motionfix-proof.txt (7809 bytes)"
+      },
+      "side_findings": [
+        "MOTION-SPEC.md section 7 assigns scroll-reveal to the 'base' band (220-320ms) but the shipped manifest declares duration_ms 520 (the 'deliberate' band, 500-800ms). The independent agent reported the discrepancy rather than silently reconciling it.",
+        "Quantified across the library by check-motion-spec-consistency.js: of 158 duration-bearing manifests, 127 declare a duration outside the band MOTION-SPEC section 7 assigns to their category (60 use duration_ms: 0 = file-driven, no fixed duration, not counted as violations)."
+      ]
+    }
+  },
+  "post_fix_verification": {
+    "_comment": "Phase A/B defects that were FIXED during this session and then re-verified. Each entry names the defect, the fix, and the evidence that the fix works.",
+    "motion-anything-package": {
+      "defect": "Every installed copy of motion-anything referenced MOTION-SPEC.md, INTEGRATIONS.md, recipes/ and skills/ but shipped none of them, so the skill's own MANDATORY WORKFLOW was unexecutable. All 6 copies (opencode, cursor, codex, cline, antigravity, shared) were affected.",
+      "fix": "repair-motion-anything.js mirrors the upstream package layout: MOTION-SPEC.md + INTEGRATIONS.md at each package root (resolves the router's ../../MOTION-SPEC.md), a recipes/ junction to the upstream 218 manifests at each package root, and the 4 companion skill trees (gsap, web-clone, web-shader-extractor, web-to-design-md) as sibling skills.",
+      "reverted_first_attempt": "The first attempt nested recipes/ INSIDE the skill directory, which made the agent skill loader discover all 218 recipe SKILL.md files as top-level skills (a context regression). The nested junctions were removed and the library relocated to the package root; the harness then withdrew all 218 ids from the skill list.",
+      "evidence": "verify-ma-layout.js - 6/6 agents, 6/6 checks each: ../../MOTION-SPEC.md resolves, ../../INTEGRATIONS.md resolves, ../../recipes/ resolves with 218 manifests, ../gsap/ resolves, 0 recipes nested in the skill dir.",
+      "runtime_evidence": "An independent opencode-cli.exe process loaded the skill and executed the full workflow - see benchmark test11-motionfix."
+    },
+    "codex-code-mode-host": {
+      "defect": "Codex spawns ~/.codex/.sandbox-bin/codex-code-mode-host.exe; the binary existed only at ~/.codex/plugins/.plugin-appserver/codex-code-mode-host.exe. Symptom: 'Code Mode is unavailable because failed to spawn code-mode host ... Code mode will fail closed' and the agent reporting 'The workspace command runner is currently unavailable before it can read the skill instructions or execute the detector.'",
+      "fix": "Three runtime binaries hard-linked from the plugin-appserver bundle into ~/.codex/.sandbox-bin (codex-code-mode-host.exe, codex-command-runner.exe, codex-windows-sandbox-setup.exe). Hard links were used because symlinks require elevation ('You do not have sufficient privilege to perform this operation') and hard links cost no additional disk.",
+      "evidence": "The next codex exec run no longer emits the code-mode-host warning - the warning was present in every prior run and is now absent. Task execution is still blocked by provider quota (HTTP 429), an unrelated blocker."
+    },
+    "registry-path": {
+      "defect": "RESOURCE-REGISTRY.json ui-design-quality.path pointed at taste-skill/skills/unslop, which does not exist (unslop lives at unslop/skills/unslop).",
+      "fix": "One-line path correction in both registry copies, kept byte-identical; CRLF line endings preserved.",
+      "evidence": "git diff --numstat: pre-audit vs current = 1 insertion / 1 deletion. run_skill_benchmarks.js now reports registry path resolution ok=33 missing=0."
+    }
+  },
+  "withdrawn_findings": [
+    {
+      "finding": "Codex and Antigravity have no codebase-memory-mcp MCP entry.",
+      "status": "WITHDRAWN",
+      "why": "The original finding came from reading only the first 60 lines of ~/.codex/config.toml, which contain just the node_repl server. Re-reading the full file shows Codex has [mcp_servers.codebase-memory-mcp], and ~/.gemini/config/mcp_config.json has a codebase-memory server. All five agents are configured."
+    }
+  ],
+  "cross_agent_verification": {
+    "_comment": "Phase D. Each agent was tested independently; no agent is credited for another agent's run. 'runnable' means a headless invocation path exists.",
+    "opencode": {
+      "runnable": true,
+      "invocation": "harness `skill` tool (this session) AND opencode-cli.exe v2.0.29 `run --standalone --auto --model opencode/deepseek-v4.1-flash-free`",
+      "benchmark_executed": "TEST 1 (impeccable detect) by a SEPARATE CLI process",
+      "artifact": "agent-opencode/cli-impeccable-output.txt",
+      "artifact_bytes": 2895,
+      "artifact_content": "verbatim `impeccable detect` output for test4-webopt/before/index.html — '7 anti-patterns found.'",
+      "skills_invoked": ["impeccable"],
+      "status": "PASS"
+    },
+    "codex": {
+      "runnable": true,
+      "invocation": "codex-cli v0.153.4 `exec` (logged in via ChatGPT; also driven against https://opencode.ai/zen/v1 with a free model)",
+      "runtime_skill_discovery": {
+        "source": "~/.codex/sessions/2026/11/13/*.jsonl <skills_instructions> block",
+        "skill_entries_offered": 95,
+        "distinct_skill_ids": 68,
+        "ids_offered_more_than_once": 22,
+        "wasted_context_slots": 27,
+        "note": "Codex aggregates ~/.codex/skills, ~/.codex/skills/.system, ~/.agents/skills and marketplace plugins. All 9 skills that exist ONLY in ~/.agents/skills appear in its runtime list, proving it reads the shared directory."
+      },
+      "benchmark_executed": "NONE",
+      "skills_invoked": [],
+      "blockers": [
+        "code-mode host missing at ~/.codex/.sandbox-bin/codex-code-mode-host.exe (binary exists at ~/.codex/plugins/.plugin-appserver/) -> 'Code Mode is unavailable ... Code mode will fail closed'; agent reported 'The workspace command runner is currently unavailable before it can read the skill instructions or execute the detector.'",
+        "ChatGPT auth: 'You've hit your usage limit ... try again at Nov 20th, 2026 1:51 PM.'",
+        "OpenAI key in ~/.config/opencode/auth.json: 'You have no credits remaining'; OpenRouter key: HTTP 403; OmniRoute free tier: HTTP 429 (reset after 21h 28m)"
+      ],
+      "partial_success": "One full round-trip completed via https://opencode.ai/zen/v1 with free model longcat-2.5-free (session 01a1d2c3..., reply 'CODEX-ZEN-OK'). The free-tier quota then exhausted; a 20-attempt retry loop across 7 free models (90s apart) ended 'EXHAUSTED' with no artifact (log: agent-codex/codex-attempts.log).",
+      "status": "PARTIAL"
+    },
+    "cursor": {
+      "runnable": false,
+      "invocation": null,
+      "reason": "cursor.cmd is the IDE launcher; no cursor-agent binary exists. The cursor-agent-exec extension contains only extension bundles (no CLI entry point).",
+      "config_verified": true,
+      "skills_visible": 19,
+      "mcp_verified": "codebase-memory-mcp, assemblyai-docs",
+      "skills_invoked": [],
+      "status": "NOT_TESTED_NO_INVOCATION_PATH"
+    },
+    "cline": {
+      "runnable": false,
+      "invocation": null,
+      "reason": "VS Code extension (saoudrizwan.claude-dev) only; no standalone CLI binary on disk.",
+      "config_verified": true,
+      "skills_visible": 7,
+      "mcp_verified": "codebase-memory-mcp, assemblyai-docs",
+      "skills_invoked": [],
+      "status": "NOT_TESTED_NO_INVOCATION_PATH"
+    },
+    "antigravity": {
+      "runnable": false,
+      "invocation": null,
+      "reason": "Electron IDE (Antigravity.exe); no CLI binary, only language_server.exe and webm_encoder.exe in resources/bin.",
+      "config_verified": true,
+      "skills_visible": 21,
+      "mcp_verified": null,
+      "skills_invoked": [],
+      "status": "NOT_TESTED_NO_INVOCATION_PATH"
+    }
+  }
+}

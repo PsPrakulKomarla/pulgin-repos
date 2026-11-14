@@ -60,7 +60,7 @@ function RowActionsMenu<T>({ row, actions }: { row: T; actions: ReactNode }) {
   );
 }
 
-export function DataTable<T extends Record<string, unknown>>({
+export function DataTable<T>({
   data,
   columns,
   keyAccessor,
@@ -83,8 +83,8 @@ export function DataTable<T extends Record<string, unknown>>({
   const sortedData = useMemo(() => {
     if (!sortBy || !onSort) return data;
     return [...data].sort((a, b) => {
-      const aVal = a[sortBy] as string | number | Date;
-      const bVal = b[sortBy] as string | number | Date;
+      const aVal = (a as Record<string, unknown>)[sortBy] as string | number | Date;
+      const bVal = (b as Record<string, unknown>)[sortBy] as string | number | Date;
       if (aVal === bVal) return 0;
       const comparison = aVal < bVal ? -1 : 1;
       return sortOrder === 'asc' ? comparison : -comparison;

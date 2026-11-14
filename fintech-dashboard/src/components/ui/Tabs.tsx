@@ -5,12 +5,13 @@
 
 import * as React from 'react';
 import { useState, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, type Transition, type HTMLMotionProps } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { getStylePreset } from '@/lib/styles';
 
-const SPRING_LAYOUT = { type: 'spring', stiffness: 360, damping: 32, mass: 0.6 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_LAYOUT: Transition = { type: 'spring', stiffness: 360, damping: 32, mass: 0.6 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PRESS: Transition = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
 
 interface TabsProps {
   children: ReactNode;
@@ -26,7 +27,7 @@ interface TabsListProps {
   className?: string;
 }
 
-interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface TabsTriggerProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
   value: string;
   disabled?: boolean;
   className?: string;
@@ -41,7 +42,7 @@ interface TabsContentProps {
 const TabsContext = React.createContext<{
   value: string;
   onValueChange: (value: string) => void;
-  variant: string;
+  variant: 'pills' | 'underline' | 'segments';
 } | null>(null);
 
 function useTabs() {

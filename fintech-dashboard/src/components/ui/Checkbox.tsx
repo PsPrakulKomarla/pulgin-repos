@@ -3,18 +3,19 @@
 
 'use client';
 
-import { forwardRef, type InputHTMLAttributes, type Ref } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { forwardRef, useEffect, useRef, type InputHTMLAttributes, type Ref } from 'react';
+import { motion, AnimatePresence, type Transition } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
 
-const SPRING_BOUNCE = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
-const SPRING_PRESS = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_BOUNCE: Transition = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
+const SPRING_PRESS: Transition = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   label?: string;
   indeterminate?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
@@ -26,24 +27,45 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       checked,
       disabled,
       id: providedId,
+      onCheckedChange,
+      onChange,
       ...props
     },
     ref
   ) => {
     const generatedId = `checkbox-${Math.random().toString(36).substr(2, 9)}`;
     const id = providedId || generatedId;
+    const innerRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+      if (innerRef.current) {
+        innerRef.current.indeterminate = indeterminate;
+      }
+    }, [indeterminate]);
+
+    const setInputRef = (node: HTMLInputElement | null) => {
+      innerRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    };
 
     return (
       <div className="flex items-center gap-2">
         <motion.label className="relative inline-flex cursor-pointer" htmlFor={id}>
           <input
-            ref={ref}
+            ref={setInputRef}
             type="checkbox"
             id={id}
             checked={checked}
             disabled={disabled}
-            indeterminate={indeterminate}
             className="sr-only peer"
+            onChange={(event) => {
+              onCheckedChange?.(event.target.checked);
+              onChange?.(event);
+            }}
             {...props}
           />
           <motion.div

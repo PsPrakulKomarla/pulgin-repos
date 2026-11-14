@@ -1,0 +1,323 @@
+{
+  "generatedAt": "2026-11-14T16:48:57.774Z",
+  "method": "static instruction analysis (frontmatter descriptions, registry `overlaps`, concrete numeric prescriptions) + recorded runtime benchmark evidence",
+  "note": "Overlap is measured by shared responsibility fingerprints. A CONFLICT requires the same concept to carry different concrete values in two skills. Agreement on values is recorded as `agreeing`. The global scan compares ALL installed skills, so a conflict cannot hide merely because no required combo pairs the two skills.",
+  "totals": {
+    "combos": 5,
+    "overlapsFound": 2,
+    "conflictsFound": 2,
+    "skillsScanned": 41
+  },
+  "combos": [
+    {
+      "combo": "unslop+impeccable+taste-skill",
+      "skillsRequested": [
+        "unslop",
+        "impeccable",
+        "taste-skill"
+      ],
+      "skillsFound": [
+        {
+          "id": "unslop",
+          "frontmatterName": "unslop",
+          "path": "C:\\Users\\prakul\\.agents\\skills\\unslop\\SKILL.md",
+          "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color,"
+        },
+        {
+          "id": "impeccable",
+          "frontmatterName": "impeccable",
+          "path": "C:\\Users\\prakul\\.config\\opencode\\skills\\impeccable\\SKILL.md",
+          "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or"
+        },
+        {
+          "id": "taste-skill",
+          "frontmatterName": "design-taste-frontend",
+          "path": "C:\\Users\\prakul\\.config\\opencode\\skills\\taste-skill\\SKILL.md",
+          "description": "Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right design direction, and ships interfa"
+        }
+      ],
+      "skillsMissing": [],
+      "responsibilityOverlap": [
+        {
+          "a": "unslop",
+          "b": "impeccable",
+          "shared": [
+            "polish"
+          ]
+        }
+      ],
+      "concretePrescriptionComparison": [],
+      "registryDeclaredOverlaps": [
+        {
+          "resource": "taste-skill",
+          "declaredOverlaps": [
+            "ai-ui-ux-motion-engine",
+            "impeccable",
+            "better-web-ui-main",
+            "awesome-design-skills"
+          ],
+          "matchingSkills": [
+            "impeccable"
+          ]
+        },
+        {
+          "resource": "impeccable",
+          "declaredOverlaps": [
+            "taste-skill",
+            "better-web-ui-main",
+            "web-optimization-main"
+          ],
+          "matchingSkills": [
+            "taste-skill"
+          ]
+        },
+        {
+          "resource": "awesome-design-skills",
+          "declaredOverlaps": [
+            "taste-skill (direction-setting overlaps; taste-skill is the default)",
+            "impeccable (the catalog contains its own 'impeccable' style entry)"
+          ],
+          "matchingSkills": [
+            "impeccable",
+            "taste-skill"
+          ]
+        }
+      ],
+      "verdict": "OVERLAP_BUT_COMPLEMENTARY"
+    },
+    {
+      "combo": "motion-anything+gsap",
+      "skillsRequested": [
+        "motion-anything",
+        "gsap"
+      ],
+      "skillsFound": [
+        {
+          "id": "motion-anything",
+          "frontmatterName": "motion-anything",
+          "path": "C:\\Users\\prakul\\.config\\opencode\\skills\\motion-anything\\SKILL.md",
+          "description": "|"
+        },
+        {
+          "id": "gsap",
+          "frontmatterName": "gsap-core",
+          "path": "C:\\Users\\prakul\\Desktop\\pulgin repos\\03-ui-ux\\animation\\motion-anything\\skills\\gsap\\gsap-core\\SKILL.md",
+          "description": "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduce"
+        }
+      ],
+      "skillsMissing": [],
+      "responsibilityOverlap": [],
+      "concretePrescriptionComparison": [],
+      "registryDeclaredOverlaps": [
+        {
+          "resource": "motion-intelligence",
+          "declaredOverlaps": [
+            "ai-ui-ux-motion-engine",
+            "motion-ui-skill",
+            "GSAP",
+            "react-bits"
+          ],
+          "matchingSkills": [
+            "gsap"
+          ]
+        },
+        {
+          "resource": "emil-skills",
+          "declaredOverlaps": [
+            "motion-anything (technology selection vs craft)",
+            "motion-ui (components vs guidance)",
+            "ai-ui-ux-motion-engine"
+          ],
+          "matchingSkills": [
+            "motion-anything"
+          ]
+        }
+      ],
+      "verdict": "COMPLEMENTARY"
+    },
+    {
+      "combo": "graphics-intelligence+motion-anything",
+      "skillsRequested": [
+        "game-animation-knowledge",
+        "motion-anything"
+      ],
+      "skillsFound": [
+        {
+          "id": "game-animation-knowledge",
+          "frontmatterName": null,
+          "path": "C:\\Users\\prakul\\Desktop\\pulgin repos\\game-animation-knowledge\\README.md",
+          "description": "# Game Animation Knowledge Base  Source-grounded animation techniques extracted from open-source game/engine repositories cloned into the canonical re"
+        },
+        {
+          "id": "motion-anything",
+          "frontmatterName": "motion-anything",
+          "path": "C:\\Users\\prakul\\.config\\opencode\\skills\\motion-anything\\SKILL.md",
+          "description": "|"
+        }
+      ],
+      "skillsMissing": [],
+      "responsibilityOverlap": [],
+      "concretePrescriptionComparison": [],
+      "registryDeclaredOverlaps": [
+        {
+          "resource": "emil-skills",
+          "declaredOverlaps": [
+            "motion-anything (technology selection vs craft)",
+            "motion-ui (components vs guidance)",
+            "ai-ui-ux-motion-engine"
+          ],
+          "matchingSkills": [
+            "motion-anything"
+          ]
+        }
+      ],
+      "verdict": "COMPLEMENTARY"
+    },
+    {
+      "combo": "three.js+webgl-dataviz",
+      "skillsRequested": [
+        "three.js",
+        "tricharts"
+      ],
+      "skillsFound": [
+        {
+          "id": "three.js",
+          "frontmatterName": null,
+          "path": "C:\\Users\\prakul\\Desktop\\pulgin repos\\04-3d-webgl\\threejs\\README.md",
+          "description": "# three.js  [![NPM Package][npm]][npm-url] [![Build Size][build-size]][build-size-url] [![NPM Downloads][npm-downloads]][npmtrends-url] [![jsDelivr Do"
+        },
+        {
+          "id": "tricharts",
+          "frontmatterName": null,
+          "path": "C:\\Users\\prakul\\Desktop\\pulgin repos\\04-3d-webgl\\3d-charts\\tricharts-main\\README.md",
+          "description": "# TriCharts  [![storybook](https://raw.githubusercontent.com/storybooks/brand/master/badge/badge-storybook.svg)](https://main--681bd8e0a76963348cb8ef9"
+        }
+      ],
+      "skillsMissing": [],
+      "responsibilityOverlap": [],
+      "concretePrescriptionComparison": [],
+      "registryDeclaredOverlaps": [
+        {
+          "resource": "img2threejs",
+          "declaredOverlaps": [
+            "04-3d-webgl resources (complementary: those are scenes/components; this is object reconstruction)",
+            "Webgl-Data-Globe",
+            "tricharts"
+          ],
+          "matchingSkills": [
+            "tricharts"
+          ]
+        },
+        {
+          "resource": "game-animation-knowledge",
+          "declaredOverlaps": [
+            "motion-intelligence (2D/UX motion tech selection)",
+            "ai-ui-ux-motion-engine (landing/cinematic web motion)",
+            "web-performance (Three.js/WebGL optimization)",
+            "img2threejs (model building, not animation)"
+          ],
+          "matchingSkills": [
+            "three.js"
+          ]
+        }
+      ],
+      "verdict": "COMPLEMENTARY"
+    },
+    {
+      "combo": "codebase-memory+agent-memory+memory-graph",
+      "skillsRequested": [
+        "codebase-memory",
+        "agent-memory",
+        "memory-graph"
+      ],
+      "skillsFound": [
+        {
+          "id": "codebase-memory",
+          "frontmatterName": "codebase-memory",
+          "path": "C:\\Users\\prakul\\.config\\opencode\\skills\\codebase-memory\\SKILL.md",
+          "description": "\"Use the codebase knowledge graph for structural code queries. Triggers on: explore the codebase, understand the architecture, what functions exist, s"
+        },
+        {
+          "id": "agent-memory",
+          "frontmatterName": "neo4j-styleguide",
+          "path": "C:\\Users\\prakul\\Desktop\\pulgin repos\\00-core\\agent-memory\\agent-memory-main\\.claude\\skills\\docs-branding\\SKILL.md",
+          "description": "Ensure consistency with Neo4j brand guidelines, Needle design system, and Cypher code style conventions. Use when creating Neo4j documentation, diagra"
+        },
+        {
+          "id": "memory-graph",
+          "frontmatterName": null,
+          "path": "C:\\Users\\prakul\\Desktop\\pulgin repos\\00-core\\agent-memory\\memory-graph-main\\README.md",
+          "description": "<p align=\"center\">   <img src=\"docs/html/logo-220.png\" alt=\"MemoryGraph Logo\" width=\"220\"> </p>  <h1 align=\"center\">MemoryGraph</h1>  <p align=\"center"
+        }
+      ],
+      "skillsMissing": [],
+      "responsibilityOverlap": [
+        {
+          "a": "agent-memory",
+          "b": "memory-graph",
+          "shared": [
+            "recall"
+          ]
+        }
+      ],
+      "concretePrescriptionComparison": [],
+      "registryDeclaredOverlaps": [
+        {
+          "resource": "code-intelligence",
+          "declaredOverlaps": [
+            "codebase-memory-mcp search_graph"
+          ],
+          "matchingSkills": [
+            "codebase-memory"
+          ]
+        }
+      ],
+      "verdict": "OVERLAP_BUT_COMPLEMENTARY"
+    }
+  ],
+  "globalPrescriptionScan": [
+    {
+      "concept": "ease-out curve",
+      "conflicting": true,
+      "perSkill": [
+        "animate = cubic-bezier(0.23,1,0.32,1)",
+        "emil-design-eng = cubic-bezier(0.23,1,0.32,1)",
+        "find-animation-opportunities = cubic-bezier(0.23,1,0.32,1)",
+        "taste-skill = cubic-bezier(0.16,1,0.3,1)"
+      ],
+      "distinctValues": [
+        "cubic-bezier(0.23,1,0.32,1)",
+        "cubic-bezier(0.16,1,0.3,1)"
+      ],
+      "note": "Same concept, different concrete values. Resolvable by declaring one authoritative token layer (see TEST 8, where motion-ui-skill-main/lib/ease.ts was made authoritative)."
+    },
+    {
+      "concept": "drawer curve",
+      "conflicting": false,
+      "perSkill": [
+        "animate = cubic-bezier(0.32,0.72,0,1)",
+        "emil-design-eng = cubic-bezier(0.32,0.72,0,1)",
+        "find-animation-opportunities = cubic-bezier(0.32,0.72,0,1)",
+        "gestures = cubic-bezier(0.32,0.72,0,1)"
+      ],
+      "distinctValues": [
+        "cubic-bezier(0.32,0.72,0,1)"
+      ]
+    },
+    {
+      "concept": "spring stiffness",
+      "conflicting": true,
+      "perSkill": [
+        "animate = 100",
+        "emil-design-eng = 100",
+        "motion-ui = 500",
+        "taste-skill = 100"
+      ],
+      "distinctValues": [
+        "100",
+        "500"
+      ],
+      "note": "Same concept, different concrete values. Resolvable by declaring one authoritative token layer (see TEST 8, where motion-ui-skill-main/lib/ease.ts was made authoritative)."
+    }
+  ]
+}

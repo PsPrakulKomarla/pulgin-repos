@@ -5,15 +5,16 @@
 
 import * as React from 'react';
 import { useState, useRef, useEffect, useId, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, type Transition, type HTMLMotionProps } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { getStylePreset } from '@/lib/styles';
 import { useDismiss } from '@/lib/hooks';
 import { ChevronDown, ChevronUp, Check } from 'lucide-react';
 
-const SPRING_PANEL = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PANEL: Transition = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PRESS: Transition = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
 
 interface SelectProps {
   value: string;
@@ -39,7 +40,7 @@ interface SelectContentProps {
   className?: string;
 }
 
-interface SelectItemProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SelectItemProps extends Omit<HTMLMotionProps<'div'>, 'ref'> {
   value: string;
   disabled?: boolean;
   children: ReactNode;
@@ -49,8 +50,9 @@ const SelectContext = React.createContext<{
   value: string;
   onValueChange: (value: string) => void;
   disabled?: boolean;
-  triggerRef: React.RefObject<HTMLButtonElement>;
-  contentRef: React.RefObject<HTMLDivElement>;
+  placeholder?: string;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+  contentRef: React.RefObject<HTMLDivElement | null>;
   open: boolean;
   setOpen: (open: boolean) => void;
 } | null>(null);
@@ -88,6 +90,7 @@ export function Select({
         value,
         onValueChange: handleItemClick,
         disabled,
+        placeholder,
         triggerRef,
         contentRef,
         open,
@@ -236,9 +239,4 @@ export function SelectItem({ value, disabled = false, children, className, ...pr
       </div>
     </motion.div>
   );
-}
-
-function useState<T>(initial: T): [T, (value: T) => void] {
-  const [state, setState] = React.useState(initial);
-  return [state, setState];
 }

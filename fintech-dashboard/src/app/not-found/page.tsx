@@ -3,15 +3,15 @@
 
 'use client';
 
-import { motion } from 'motion/react';
+import { motion, type Transition } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { getStylePreset } from '@/lib/styles';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Home, Search, RefreshCw } from 'lucide-react';
 
-const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_GENTLE: Transition = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export default function NotFound() {
   const tokens = getStylePreset('minimal');

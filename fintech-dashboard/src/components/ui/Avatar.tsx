@@ -3,15 +3,15 @@
 
 'use client';
 
-import { forwardRef, type HTMLAttributes, type Ref } from 'react';
-import { motion } from 'motion/react';
+import { forwardRef, type Ref } from 'react';
+import { motion, type Transition, type HTMLMotionProps } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { getStylePreset } from '@/lib/styles';
 
-const SPRING_BOUNCE = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_BOUNCE: Transition = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
-export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
+export interface AvatarProps extends Omit<HTMLMotionProps<'div'>, 'ref'> {
   src?: string | null;
   alt?: string;
   name?: string;
@@ -124,7 +124,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
 
 Avatar.displayName = 'Avatar';
 
-export const AvatarGroup = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { max?: number; size?: AvatarProps['size']; }>(
+export const AvatarGroup = forwardRef<HTMLDivElement, Omit<HTMLMotionProps<'div'>, 'ref'> & { max?: number; size?: AvatarProps['size']; }>(
   ({ className, max = 5, size = 'md', children, ...props }, ref) => {
     const childrenArray = Array.isArray(children) ? children : [children];
     const visibleChildren = childrenArray.slice(0, max);

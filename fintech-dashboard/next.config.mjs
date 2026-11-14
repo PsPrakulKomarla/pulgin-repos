@@ -4,9 +4,6 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'motion'],
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   eslint: {
     ignoreDuringBuilds: true,
   },

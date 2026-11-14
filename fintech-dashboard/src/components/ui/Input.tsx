@@ -3,15 +3,15 @@
 
 'use client';
 
-import { forwardRef, type InputHTMLAttributes, type Ref, useId, type ReactNode } from 'react';
-import { motion } from 'motion/react';
+import { forwardRef, type Ref, useId, type ReactNode } from 'react';
+import { motion, type Transition, type HTMLMotionProps } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { getStylePreset } from '@/lib/styles';
 
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
-const SPRING_PRESS = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PRESS: Transition = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends Omit<HTMLMotionProps<'input'>, 'ref'> {
   label?: string;
   error?: string;
   helperText?: string;

@@ -5,14 +5,15 @@
 
 import * as React from 'react';
 import { useState, useRef, useEffect, useCallback, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, type Transition, type HTMLMotionProps } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { useDismiss } from '@/lib/hooks';
 import { ChevronRight } from 'lucide-react';
 
-const SPRING_PANEL = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PANEL: Transition = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PRESS: Transition = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
 
 export interface DropdownMenuProps {
   children: ReactNode;
@@ -31,19 +32,20 @@ export interface DropdownMenuContentProps {
   className?: string;
 }
 
-export interface DropdownMenuItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface DropdownMenuItemProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
   inset?: boolean;
   shortcut?: string;
   icon?: ReactNode;
   destructive?: boolean;
+  children?: ReactNode;
 }
 
-export interface DropdownMenuSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {}
+export interface DropdownMenuSeparatorProps extends Omit<HTMLMotionProps<'div'>, 'ref'> {}
 
 const DropdownMenuContext = React.createContext<{
   open: boolean;
   setOpen: (open: boolean) => void;
-  triggerRef: React.RefObject<HTMLButtonElement>;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
 } | null>(null);
 
 function useDropdownMenu() {
@@ -69,15 +71,23 @@ export function DropdownMenuTrigger({ asChild = false, children }: DropdownMenuT
   const { open, setOpen, triggerRef } = useDropdownMenu();
 
   if (asChild) {
-    return React.cloneElement(children as React.ReactElement, {
-      ref: triggerRef,
-      onClick: (e: React.MouseEvent) => {
-        e.stopPropagation();
-        setOpen(!open);
-      },
-      'aria-haspopup': 'menu',
-      'aria-expanded': open,
-    });
+    return React.cloneElement(
+      children as React.ReactElement<{
+        ref?: React.Ref<HTMLButtonElement>;
+        onClick?: (event: React.MouseEvent) => void;
+        'aria-haspopup'?: string;
+        'aria-expanded'?: boolean;
+      }>,
+      {
+        ref: triggerRef,
+        onClick: (e: React.MouseEvent) => {
+          e.stopPropagation();
+          setOpen(!open);
+        },
+        'aria-haspopup': 'menu',
+        'aria-expanded': open,
+      }
+    );
   }
 
   return (
@@ -159,7 +169,7 @@ export function DropdownMenuContent({
     <motion.div
       ref={(el) => {
         contentRef.current = el;
-        if (dismissRef.current) dismissRef.current(el);
+        dismissRef.current = el;
       }}
       className={cn(
         'fixed z-50 min-w-[160px] max-w-[320px]',
@@ -193,9 +203,9 @@ export function DropdownMenuItem({
 }: DropdownMenuItemProps) {
   const { setOpen } = useDropdownMenu();
 
-  const handleClick = () => {
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setOpen(false);
-    onClick?.();
+    onClick?.(event);
   };
 
   return (

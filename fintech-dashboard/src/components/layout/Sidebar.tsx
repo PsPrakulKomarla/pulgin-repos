@@ -4,7 +4,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, type Transition } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { getStylePreset } from '@/lib/styles';
 import { Button } from '@/components/ui/Button';
@@ -13,9 +13,9 @@ import { Badge } from '@/components/ui/Badge';
 import { Separator } from '@/components/ui/Separator';
 import { Tooltip } from '@/components/ui/Tooltip';
 
-const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
-const SPRING_PANEL = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_GENTLE: Transition = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const SPRING_PANEL: Transition = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 const STAGGER_CHILDREN = 0.06;
 import {
   LayoutDashboard,

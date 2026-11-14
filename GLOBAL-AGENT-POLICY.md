@@ -34,6 +34,9 @@ Use these resources only when relevant:
 - Reusable animated React/Next.js components:
   01-agent-skills\motion\motion-ui-skill-main
 
+- Motion strategy, intent classification, animation technology selection:
+  03-ui-ux\animation\motion-anything
+
 - 3D charts:
   04-3d-webgl\3d-charts\tricharts-main
 
@@ -58,6 +61,9 @@ Use these resources only when relevant:
 - Three.js/WebGL/R3F/performance knowledge:
   08-performance\webgl-performance\web-optimization-main
 
+- Game animation, 3D graphics techniques, engine shaders, camera rigs, GPU profiling:
+  game-animation-knowledge
+
 - Dataset discovery:
   09-data\dataset-catalogs\awesome-public-datasets
 
@@ -69,6 +75,8 @@ Use these resources only when relevant:
 
 - Design critique, UI audits, anti-pattern detection, visual polish:
   impeccable (skill + `npx impeccable detect <path|url>` CLI)
+- UI design quality and anti-slop refinement:
+  unslop (skill + `/unslop` trigger)
 
 - Named design-system styles as optional references (editorial, bento, brutalist, ...):
   awesome-design-skills (CATALOG ONLY — pull at most one style per project, never the whole catalog)
@@ -76,10 +84,100 @@ Use these resources only when relevant:
 - Image-to-3D: rebuild a reference image as procedural, animation-ready Three.js code:
   img2threejs (agent skill; Python forge pipeline)
 
-Division of responsibility: taste-skill = design direction and implementation quality;
+Division of responsibility: game-animation-knowledge = source-grounded game/3D graphics techniques and web-adaptation recipes;
+taste-skill = design direction and implementation quality;
 impeccable = critique/audit/polish; awesome-design-skills = optional style catalog;
 motion-anything = motion strategy; browserbase = rendered UI testing; web-optimization =
 performance/accessibility rendering guidance; img2threejs = image-to-3D only.
+
+## Animation workflow (mandatory for all motion tasks)
+
+When a task involves UI animation, motion design, or animation technology selection:
+
+1. **Classify intent** using `motion-intent` — map the natural-language request to a motion category (entrance, scroll-reveal, hover-press, feedback-delight, emphasis, attention, loading, text-kinetic, ambient, page-transition, video-transition, etc.).
+2. **Consult the decision skill** (`animation-strategy`) — select the appropriate animation stack (CSS/Motion, GSAP, R3F+Drei, React Spring, Theatre.js, Lenis+GSAP ScrollTrigger, React Postprocessing, etc.) based on intent, project framework, and complexity.
+3. **Select recipe and stack** — pick the smallest set of recipes from `motion-anything/recipes/` that satisfy the request, matching on `category`/`intent`, `canvas`/`surfaces`, `target`, `runtime`, and respecting `restraint` + `avoid_when`.
+4. **Inspect source and existing dependencies** — before implementing, check the project's `package.json`, existing animation libraries, and any motion-anything recipes already in use. Do not introduce a competing animation engine for the same property.
+5. **Produce with the chosen recipe** — apply the recipe's implementation files (CSS/JS/TSX) into the project, keeping durations/easings from the recipe (already MOTION-SPEC-aligned). Wire markup hooks as documented.
+6. **Test and visually verify** — run the project (dev server, build, or preview.html) and verify the motion works, respects `prefers-reduced-motion`, and stays within the restraint budget. If a browser/rendering environment is available, visually confirm.
+
+## Graphics intelligence workflow (for game/3D/shader tasks)
+
+When a task involves game cameras, movement, 3D/WebGL rendering, shaders, materials, particles, procedural terrain, or rendering performance:
+
+1. **Identify stack** — Determine the project engine, language, and rendering environment (Three.js/R3F, WebGL/WebGPU, Bevy, Godot, HTML5 Canvas, etc.).
+2. **Discover via registry** — Route through `RESOURCE-REGISTRY.json` -> `game-animation-knowledge` (inspect `metadata.json` and `techniques/`).
+3. **Inspect cited sources** — Read the cited source files and symbol implementations in `04-3d-webgl/` or `external-games/` before writing code.
+4. **Verify licenses** — Confirm upstream license compatibility (MIT, Apache-2.0, GPL-3.0) and required attributions.
+5. **Adapt conservatively** — Translate the underlying mathematical technique (using `recipes/` or `adaptation/godot-to-webgl.md`) to the target project architecture without copying unrelated engine bloat.
+6. **Test and visually verify** — Run runnable unit checks for numerical/timing invariants; visually verify rendering in a browser or preview canvas when available.
+7. **Record verified facts** — Store new architectural solutions or failure modes in MemoryGraph; do NOT claim unverified engine support or hallucinate missing files.
+
+Boundary: Do NOT force game-engine techniques into ordinary UI animation tasks (button hover, modal reveal, page transition -> use motion-anything / motion-ui). Preserve Motion-Anything role.
+
+## Skill routing (deterministic — check before acting)
+
+Skills are NOT preloaded. Only a one-line description of each is visible. When a trigger
+below matches, load that skill by exact ID (`@skill-id` or the `skill` tool) BEFORE producing
+output. Do not load a skill "just in case".
+
+### Always-on token savers (use by default, no trigger needed)
+
+- **Ponytail** — simplest solution that works; never write speculative code.
+- **Codebase Memory (MCP)** — for any question about structure, callers, dependencies, or
+  impact, query the graph FIRST. Read a file only for the exact body of one symbol.
+  Never grep-scan or read a whole repo.
+- **MemoryGraph (CLI: `memorygraph`)** — before re-solving anything, recall:
+  `memorygraph recall --query "<topic>" --limit 10`. After a non-obvious fix or decision:
+  `memorygraph store --type solution --title "<t>" --content "<c>" --tags "<tags>"`.
+
+### Trigger -> skill ID
+
+| Task is about... | Load |
+|---|---|
+| Writing or editing ANY `.md` file | `unslop` |
+| Design/UI docs or a visual design system | `unslop` + `impeccable` |
+| Auditing or critiquing an existing UI | `impeccable` |
+| UI that looks AI-generated / needs polishing | `unslop` |
+| New UI from a brief | `taste-skill`, then `impeccable` |
+| Redesigning an existing site/app | `redesign-skill` |
+| Choosing an animation stack | `motion-anything` -> `decision` + `motion-intent` |
+| A specific animation effect | `motion-anything` recipes |
+| Drag/swipe/sheet gestures | `gestures` |
+| Multi-element animation sequencing | `choreograph` |
+| Expo / React Native motion | `animate-expo` |
+| Web animation fundamentals | `animate` |
+| Jank / frame budget / FPS | `animation-performance` |
+| Naming a motion effect | `animation-vocabulary` |
+| Apple-style fluid interface | `apple-design` |
+| React/Next animated components | `motion-ui` |
+| 3D model from an image | `img2threejs` |
+| Game/3D/shader/graphics techniques | see "Graphics intelligence workflow" (resource, not a skill) |
+| GSAP core / easing / tweens | `gsap-core` |
+| GSAP in React | `gsap-react` |
+| GSAP in Vue/Svelte | `gsap-frameworks` |
+| GSAP scroll / pin / scrub | `gsap-scrolltrigger` |
+| GSAP timelines / sequencing | `gsap-timeline` |
+| GSAP plugins | `gsap-plugins` |
+| GSAP utils | `gsap-utils` |
+| GSAP performance | `gsap-performance` |
+| Security pentest / OWASP | `strix` (router, 9 sub-skills) |
+| Symbol search / rename / refactor | `serena` (router) |
+| Browser / rendered UI testing | `browserbase` (router) |
+| Site scraping / adapters | `webcmd-*` |
+| Cloning a website | `web-clone` |
+| Extracting a shader / WebGL effect | `web-shader-extractor` |
+| Website -> design.md tokens | `web-to-design-md` |
+| Worst-case data / break a UI | `break-ui` |
+| Finding an uninstalled skill | `find-skills` |
+
+### Routing rules
+
+1. Load the matching skill before writing the output, not after.
+2. Two overlapping skills -> load both; never guess between them.
+3. No match -> proceed without a skill, and say so if it looks like a gap.
+4. Never preload; at most 3 skills per task.
+5. State which skill you loaded in one line, so the choice is auditable.
 
 ## Resource usage rule
 
@@ -100,6 +198,11 @@ Examples:
 - "Optimize Three.js/R3F" -> Web Optimization
 - "Find a dataset" -> Awesome Public Datasets
 - "Evaluate computer-use agent" -> Computer/Browser/Phone dataset repository
+- "Choose animation stack" -> motion-anything (animation-strategy + motion-intent)
+- "Add page transition / hover effect / ambient background" -> motion-anything recipes
+- "Game camera / deadzone follow / camera shake" -> game-animation-knowledge
+- "3D shaders / procedural wind / dissolve / water" -> game-animation-knowledge
+- "GPU timestamp profiling / R3F frame loop optimization" -> game-animation-knowledge
 
 Load only the relevant documentation/source needed for the task.
 

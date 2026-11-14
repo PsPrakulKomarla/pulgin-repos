@@ -1,0 +1,335 @@
+{
+  "$schema_note": "Machine-readable index for game-animation-knowledge. Keys are stable; agents may grep this file first.",
+  "name": "game-animation-knowledge",
+  "path": "game-animation-knowledge",
+  "resourceRoot": "C:\\Users\\prakul\\Desktop\\pulgin repos",
+  "purpose": "Source-grounded, web-adaptable animation techniques from open-source game/engine repos",
+  "confidenceValues": ["DIRECTLY_INSPECTED", "PARTIALLY_INSPECTED", "INFERRED", "ADAPTATION"],
+  "sources": [
+    {
+      "id": "threejs",
+      "localPath": "04-3d-webgl/threejs",
+      "upstream": "https://github.com/mrdoob/three.js",
+      "license": "MIT",
+      "cloneMode": "shallow + sparse (src/, examples/jsm/)",
+      "onDiskMB": 18.1,
+      "status": "INSPECTED"
+    },
+    {
+      "id": "react-three-fiber",
+      "localPath": "04-3d-webgl/react-three-fiber",
+      "upstream": "https://github.com/pmndrs/react-three-fiber",
+      "license": "MIT",
+      "cloneMode": "shallow",
+      "onDiskMB": 3.9,
+      "status": "INSPECTED"
+    },
+    {
+      "id": "drei",
+      "localPath": "04-3d-webgl/drei",
+      "upstream": "https://github.com/pmndrs/drei",
+      "license": "MIT",
+      "cloneMode": "shallow",
+      "onDiskMB": 27.5,
+      "status": "INSPECTED"
+    },
+    {
+      "id": "godot-shaders",
+      "localPath": "04-3d-webgl/godot-shaders",
+      "upstream": "https://github.com/gdquest-demos/godot-shaders",
+      "license": "MIT (source/shaders) + CC-BY-NC-SA-4.0 (art assets)",
+      "cloneMode": "shallow",
+      "onDiskMB": 26.9,
+      "status": "INSPECTED"
+    },
+    {
+      "id": "punchy",
+      "localPath": "external-games/punchy",
+      "upstream": "https://github.com/fishfolk/punchy",
+      "license": "MIT OR Apache-2.0",
+      "cloneMode": "shallow",
+      "onDiskMB": 1.2,
+      "status": "INSPECTED"
+    },
+    {
+      "id": "3d.city",
+      "localPath": "external-games/3d.city",
+      "upstream": "https://github.com/lo-th/3d.city",
+      "license": "GPL-3.0",
+      "cloneMode": "shallow",
+      "onDiskMB": 3.8,
+      "status": "INSPECTED"
+    }
+  ],
+  "skipped": [
+    {
+      "id": "godot-demo-projects",
+      "upstream": "https://github.com/godotengine/godot-demo-projects",
+      "license": "MIT",
+      "sizeMB": 554.4,
+      "reason": "Full GDScript demo collection; too large relative to web-adaptation value. gdquest godot-shaders (24 MB) covers the shader-translation need."
+    },
+    {
+      "id": "bevy",
+      "upstream": "https://github.com/bevyengine/bevy",
+      "license": "Apache-2.0",
+      "sizeMB": 176.4,
+      "reason": "Full Rust engine source; ECS animation patterns are conceptual-only for React/Three.js. Task rule: avoid unnecessary full-engine downloads."
+    },
+    {
+      "id": "o3de-multiplayersample",
+      "upstream": "https://github.com/o3de/o3de-multiplayersample",
+      "license": "NOASSERTION",
+      "sizeMB": 333.9,
+      "reason": "Multiplayer/networking sample, not animation or visual motion. Lowest relevance to the goal."
+    }
+  ],
+  "techniques": [
+    {
+      "id": "camera-orbit-damping",
+      "name": "Orbital camera with damping/inertia",
+      "category": "camera-systems",
+      "source": "threejs",
+      "sourcePath": "04-3d-webgl/threejs/examples/jsm/controls/OrbitControls.js",
+      "symbol": "OrbitControls",
+      "params": ["enableDamping", "dampingFactor (default 0.05)", "rotateSpeed", "zoomSpeed", "panSpeed", "minDistance", "maxDistance", "autoRotateSpeed"],
+      "frameworks": ["three.js", "react-three-fiber", "drei OrbitControls"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "smooth-camera-orbit"
+    },
+    {
+      "id": "camera-follow-damping",
+      "name": "Camera follow with exponential damping",
+      "category": "camera-systems",
+      "source": "threejs",
+      "sourcePath": "04-3d-webgl/threejs/examples/jsm/controls/OrbitControls.js",
+      "symbol": "OrbitControls.update() damping step",
+      "params": ["dampingFactor", "must call update() each frame"],
+      "frameworks": ["three.js", "react-three-fiber", "vanilla JS"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "cinematic-camera-follow",
+      "note": "The follow-target application is an ADAPTATION of the same lerp principle; the damping core is directly inspected."
+    },
+    {
+      "id": "camera-shake-noise",
+      "name": "Camera shake driven by simplex noise",
+      "category": "camera-systems",
+      "source": "drei",
+      "sourcePath": "04-3d-webgl/drei/src/core/CameraShake.tsx",
+      "symbol": "CameraShake",
+      "params": ["maxYaw", "maxPitch", "maxRoll", "yawFrequency", "pitchFrequency", "rollFrequency", "decay", "SimplexNoise (three-stdlib)"],
+      "frameworks": ["react-three-fiber", "drei"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "camera-shake"
+    },
+    {
+      "id": "camera-motion-path",
+      "name": "Camera moving along a curve with damped offset",
+      "category": "camera-systems",
+      "source": "drei",
+      "sourcePath": "04-3d-webgl/drei/src/core/MotionPathControls.tsx",
+      "symbol": "MotionPathControls / useMotion",
+      "params": ["curves", "offset", "dampingFactor (default 0.1)", "smooth"],
+      "frameworks": ["react-three-fiber", "drei"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "cinematic-camera-follow"
+    },
+    {
+      "id": "state-crossfade",
+      "name": "Animation state crossfade/blending",
+      "category": "character-animation",
+      "source": "threejs",
+      "sourcePath": "04-3d-webgl/threejs/src/animation/AnimationAction.js",
+      "symbol": "AnimationAction.crossFadeFrom / crossFadeTo / fadeIn / fadeOut / setDuration",
+      "params": ["duration", "warp", "LoopRepeat|LoopOnce|LoopPingPong", "timeScale", "paused", "clampWhenFinished"],
+      "frameworks": ["three.js", "react-three-fiber", "vanilla JS"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "state-based-transition"
+    },
+    {
+      "id": "keyframe-interpolation",
+      "name": "Keyframe interpolation family",
+      "category": "character-animation",
+      "source": "threejs",
+      "sourcePath": "04-3d-webgl/threejs/src/math/interpolants/",
+      "symbol": "LinearInterpolant, CubicInterpolant, QuaternionLinearInterpolant, BezierInterpolant, DiscreteInterpolant",
+      "params": ["sample(t)", "result buffer", "ZeroCurvatureEnding|ZeroSlopeEnding|WrapAroundEnding"],
+      "frameworks": ["three.js", "any JS animation system"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "animation-timing-interpolation"
+    },
+    {
+      "id": "r3f-frame-loop",
+      "name": "Frame loop with subscribers, delta, and invalidate/advance",
+      "category": "rendering-performance",
+      "source": "react-three-fiber",
+      "sourcePath": "04-3d-webgl/react-three-fiber/packages/fiber/src/core/loop.ts",
+      "symbol": "loop, flushGlobalEffects, invalidate, advance",
+      "params": ["requestAnimationFrame", "delta = clock.getDelta()", "frameloop: always|demand|never", "priority"],
+      "frameworks": ["react-three-fiber"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "frame-driven-r3f-loop"
+    },
+    {
+      "id": "no-allocation-in-loop",
+      "name": "No object allocation inside frame loop (lint-enforced)",
+      "category": "rendering-performance",
+      "source": "react-three-fiber",
+      "sourcePath": "04-3d-webgl/react-three-fiber/packages/eslint-plugin/src/rules/no-new-in-loop.ts",
+      "symbol": "eslint-plugin no-new-in-loop / no-clone-in-loop",
+      "params": ["bans `new` and `.clone()` in loops"],
+      "frameworks": ["react-three-fiber", "any JS"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "frame-driven-r3f-loop"
+    },
+    {
+      "id": "vertex-wind",
+      "name": "Vertex-shader procedural wind (environmental motion)",
+      "category": "environmental-animation",
+      "source": "godot-shaders",
+      "sourcePath": "04-3d-webgl/godot-shaders/godot/Demos/WindTrees/foliage_wind_tree_leaves.gdshader",
+      "symbol": "void vertex()",
+      "params": ["wind_angle", "wind_strength", "wind_frequency", "wind_speed", "height_mask", "texture_wind_noise", "TIME"],
+      "frameworks": ["GLSL/three.js ShaderMaterial", "web"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "procedural-environmental-motion",
+      "translation": "GDShader → GLSL: TIME→uTime, VERTEX→transformed, MODEL_MATRIX→modelMatrix, COLOR→color attribute"
+    },
+    {
+      "id": "shader-dissolve",
+      "name": "Dissolve transition shader",
+      "category": "shaders-and-effects",
+      "source": "godot-shaders",
+      "sourcePath": "04-3d-webgl/godot-shaders/godot/Shaders/dissolve.gdshader",
+      "symbol": "dissolve / dissolve2D / dissolve2D_mask",
+      "params": ["noise texture", "progress threshold", "edge glow"],
+      "frameworks": ["GLSL/three.js ShaderMaterial"],
+      "confidence": "PARTIALLY_INSPECTED",
+      "recipe": "shader-dissolve"
+    },
+    {
+      "id": "scene-transition-blend",
+      "name": "Scene-to-scene transition blend via mixRatio",
+      "category": "cinematic-sequencing",
+      "source": "threejs",
+      "sourcePath": "04-3d-webgl/threejs/examples/jsm/postprocessing/RenderTransitionPass.js",
+      "symbol": "RenderTransitionPass",
+      "params": ["mixRatio", "threshold", "tMixTexture", "setTransition"],
+      "frameworks": ["three.js", "postprocessing"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "scene-transition"
+    },
+    {
+      "id": "post-bloom",
+      "name": "Unreal Bloom postprocessing",
+      "category": "shaders-and-effects",
+      "source": "threejs",
+      "sourcePath": "04-3d-webgl/threejs/examples/jsm/postprocessing/UnrealBloomPass.js",
+      "symbol": "UnrealBloomPass",
+      "params": ["strength", "radius", "threshold"],
+      "frameworks": ["three.js", "postprocessing (react postprocessing)"],
+      "confidence": "PARTIALLY_INSPECTED",
+      "recipe": "shader-driven-effects"
+    },
+    {
+      "id": "idle-float",
+      "name": "Idle float / bob motion",
+      "category": "physics-and-motion",
+      "source": "drei",
+      "sourcePath": "04-3d-webgl/drei/src/core/Float.tsx",
+      "symbol": "Float",
+      "params": ["speed", "rotationIntensity", "floatIntensity", "floatingRange"],
+      "frameworks": ["react-three-fiber", "drei"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "spring-ui-feedback",
+      "note": "Pure trigonometric bob, NOT a spring — labelled accurately."
+    },
+    {
+      "id": "motion-trail",
+      "name": "Motion trail with decay",
+      "category": "cinematic-sequencing",
+      "source": "drei",
+      "sourcePath": "04-3d-webgl/drei/src/core/Trail.tsx",
+      "symbol": "Trail / useTrail",
+      "params": ["width", "length", "decay", "stride", "interval", "attenuation"],
+      "frameworks": ["react-three-fiber", "drei"],
+      "confidence": "PARTIALLY_INSPECTED",
+      "recipe": "particle-based-transition"
+    },
+    {
+      "id": "physics-adapter",
+      "name": "Physics engine adapter pattern",
+      "category": "physics-and-motion",
+      "source": "threejs",
+      "sourcePath": "04-3d-webgl/threejs/examples/jsm/physics/RapierPhysics.js",
+      "symbol": "RapierPhysics / AmmoPhysics / JoltPhysics",
+      "params": ["step()", "sync() from rapier"],
+      "frameworks": ["three.js", "rapier (WASM)"],
+      "confidence": "PARTIALLY_INSPECTED",
+      "recipe": "momentum-based-movement"
+    },
+    {
+      "id": "shader-water",
+      "name": "Procedural water surface",
+      "category": "environmental-animation",
+      "source": "godot-shaders",
+      "sourcePath": "04-3d-webgl/godot-shaders/godot/Shaders/water_3d.gdshader",
+      "symbol": "water_2d / water_3d / stylized_waterfall",
+      "params": ["noise", "time-based UV scroll", "fresnel"],
+      "frameworks": ["GLSL/three.js ShaderMaterial"],
+      "confidence": "PARTIALLY_INSPECTED",
+      "recipe": "procedural-environmental-motion"
+    },
+    {
+      "id": "bevy-parallax-camera-follow",
+      "name": "Deadzone camera follow with parallax event dispatch",
+      "category": "camera-systems",
+      "source": "punchy",
+      "sourcePath": "external-games/punchy/src/camera.rs",
+      "symbol": "camera_follow_player / y_sort / YSort",
+      "params": ["camera_move_right_boundary", "CAMERA_SPEED", "YSort depth sorting"],
+      "frameworks": ["bevy", "web canvas", "R3F 2.5D"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "cinematic-camera-follow"
+    },
+    {
+      "id": "bevy-sprite-animation-cycling",
+      "name": "Sprite sheet frame cycling with delta-driven timer & facing flip",
+      "category": "character-animation",
+      "source": "punchy",
+      "sourcePath": "external-games/punchy/src/animation.rs",
+      "symbol": "Animation / Clip / Facing / animation_cycling",
+      "params": ["fps", "Range<usize>", "TimerMode", "Facing"],
+      "frameworks": ["bevy", "2D canvas", "web sprite systems"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "state-based-transition"
+    },
+    {
+      "id": "threejs-gpu-timestamp-profiling",
+      "name": "GPU/CPU Timestamp Query and RenderStats Profiling",
+      "category": "rendering-performance",
+      "source": "3d.city",
+      "sourcePath": "external-games/3d.city/src/jsm/inspector/RendererInspector.js",
+      "symbol": "RenderStats / ComputeStats / TimestampQuery",
+      "params": ["uid", "timestamp", "cpu", "gpu", "fps"],
+      "frameworks": ["three.js", "WebGPU", "profiling"],
+      "confidence": "DIRECTLY_INSPECTED",
+      "recipe": "frame-driven-r3f-loop"
+    }
+  ],
+  "recipes": [
+    { "id": "smooth-camera-orbit", "path": "recipes/smooth-camera-orbit.md", "from": ["camera-orbit-damping"], "confidence": "DIRECTLY_INSPECTED" },
+    { "id": "cinematic-camera-follow", "path": "recipes/cinematic-camera-follow.md", "from": ["camera-follow-damping", "camera-motion-path"], "confidence": "DIRECTLY_INSPECTED" },
+    { "id": "camera-shake", "path": "recipes/camera-shake.md", "from": ["camera-shake-noise"], "confidence": "DIRECTLY_INSPECTED" },
+    { "id": "state-based-transition", "path": "recipes/state-based-transition.md", "from": ["state-crossfade"], "confidence": "DIRECTLY_INSPECTED" },
+    { "id": "animation-timing-interpolation", "path": "recipes/animation-timing-interpolation.md", "from": ["keyframe-interpolation"], "confidence": "DIRECTLY_INSPECTED" },
+    { "id": "frame-driven-r3f-loop", "path": "recipes/frame-driven-r3f-loop.md", "from": ["r3f-frame-loop", "no-allocation-in-loop"], "confidence": "DIRECTLY_INSPECTED" },
+    { "id": "procedural-environmental-motion", "path": "recipes/procedural-environmental-motion.md", "from": ["vertex-wind", "shader-water"], "confidence": "DIRECTLY_INSPECTED" },
+    { "id": "scene-transition", "path": "recipes/scene-transition.md", "from": ["scene-transition-blend"], "confidence": "DIRECTLY_INSPECTED" },
+    { "id": "shader-dissolve", "path": "recipes/shader-dissolve.md", "from": ["shader-dissolve"], "confidence": "PARTIALLY_INSPECTED" },
+    { "id": "shader-driven-effects", "path": "recipes/shader-driven-effects.md", "from": ["post-bloom"], "confidence": "PARTIALLY_INSPECTED" },
+    { "id": "spring-ui-feedback", "path": "recipes/spring-ui-feedback.md", "from": ["idle-float"], "confidence": "ADAPTATION" },
+    { "id": "momentum-based-movement", "path": "recipes/momentum-based-movement.md", "from": ["physics-adapter"], "confidence": "ADAPTATION" },
+    { "id": "particle-based-transition", "path": "recipes/particle-based-transition.md", "from": ["motion-trail"], "confidence": "PARTIALLY_INSPECTED" }
+  ]
+}

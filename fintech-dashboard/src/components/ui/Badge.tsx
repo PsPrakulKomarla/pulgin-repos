@@ -3,19 +3,20 @@
 
 'use client';
 
-import { forwardRef, type HTMLAttributes, type Ref } from 'react';
-import { motion } from 'motion/react';
+import { forwardRef, type ReactNode, type Ref } from 'react';
+import { motion, type Transition, type HTMLMotionProps } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { getStylePreset } from '@/lib/styles';
 
-const SPRING_BOUNCE = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_BOUNCE: Transition = { type: 'spring', stiffness: 300, damping: 18, mass: 0.8 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+export interface BadgeProps extends Omit<HTMLMotionProps<'span'>, 'ref'> {
   variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'outline';
   size?: 'sm' | 'md' | 'lg';
   dot?: boolean;
   stylePreset?: 'minimal' | 'origin' | 'enterprise' | 'glow' | 'ios' | 'brutalist';
+  children?: ReactNode;
 }
 
 const variantStyles = (tokens: ReturnType<typeof getStylePreset>) => ({

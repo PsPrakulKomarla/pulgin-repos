@@ -4,7 +4,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion, type Transition } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { useDashboardStore } from '@/store/dashboard';
 import { mockTransactions, mockAccounts, mockInvestments, mockBudgets, mockKPIs, generateNetWorthData, generateMonthlyCashFlow, generateSpendingData } from '@/data/mockData';
@@ -15,15 +15,15 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/Tabs';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/Select';
+import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/Select';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/DropdownMenu';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { ChevronDown, Plus, Filter, Download, Eye, Edit, Trash2, MoreHorizontal, ArrowUpRight, ArrowDownLeft, DollarSign, CreditCard, TrendingUp, PieChart, Wallet, AlertTriangle, CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react';
 import { formatCurrency, formatNumber, getChangeColor, getChangeIcon } from '@/lib/utils';
 import { TrendingUp as TrendingUpIcon, TrendingDown as TrendingDownIcon, Minus as MinusIcon } from 'lucide-react';
 
-const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_GENTLE: Transition = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 const STAGGER_CHILDREN = 0.06;
 
 export function OverviewDashboard() {
@@ -104,7 +104,7 @@ export function OverviewDashboard() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
       >
-        {mockKPIs.map((kpi, index) => (
+        {mockKPIs.map((kpi) => (
           <MetricCard
             key={kpi.id}
             title={kpi.label}
@@ -114,7 +114,6 @@ export function OverviewDashboard() {
             sparkline={kpi.sparkline}
             trend={kpi.trend}
             format={kpi.format}
-            index={index}
           />
         ))}
       </motion.div>

@@ -5,12 +5,12 @@
 
 import * as React from 'react';
 import { forwardRef, type ReactNode } from 'react';
-import { motion } from 'motion/react';
+import { motion, type Transition } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { extractMotionProps } from '@/lib/motion-utils';
 
-const SPRING_PRESS = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PRESS: Transition = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger';

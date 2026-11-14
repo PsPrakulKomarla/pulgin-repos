@@ -1,0 +1,331 @@
+{
+  "generatedAt": "2026-11-14T16:48:55.704Z",
+  "sections": {
+    "Registry": {
+      "checks": [
+        {
+          "label": "local RESOURCE-REGISTRY.json parses",
+          "status": "PASS",
+          "detail": "35 resources"
+        },
+        {
+          "label": "global RESOURCE-REGISTRY.json parses",
+          "status": "PASS",
+          "detail": "35 resources"
+        },
+        {
+          "label": "local and global registries are identical",
+          "status": "PASS",
+          "detail": "byte-equal JSON"
+        },
+        {
+          "label": "registry path intentionally absent: pretrained-models",
+          "status": "PASS",
+          "detail": "MODEL-HUB (absent - see useWhen)"
+        },
+        {
+          "label": "registry path resolution summary",
+          "status": "PASS",
+          "detail": "ok=33 missing=0 external=1 declared-absent=1"
+        }
+      ],
+      "passed": 5,
+      "failed": 0
+    },
+    "Skill installation": {
+      "checks": [
+        {
+          "label": "installed skills with SKILL.md",
+          "status": "PASS",
+          "detail": "63 skills across 7 agent dirs"
+        },
+        {
+          "label": "repo SKILL.md files discovered",
+          "status": "PASS",
+          "detail": "660 files, 390 distinct frontmatter names"
+        }
+      ],
+      "passed": 2,
+      "failed": 0
+    },
+    "Dependencies": {
+      "checks": [
+        {
+          "label": "dependency present: codebase-memory-mcp binary",
+          "status": "PASS",
+          "detail": "C:\\Users\\prakul\\.local\\bin\\codebase-memory-mcp.exe"
+        },
+        {
+          "label": "dependency present: impeccable engine",
+          "status": "PASS",
+          "detail": "C:\\Users\\prakul\\.impeccable\\bin\\impeccable.exe"
+        },
+        {
+          "label": "dependency present: memorygraph database",
+          "status": "PASS",
+          "detail": "C:\\Users\\prakul\\.memorygraph\\memory.db"
+        },
+        {
+          "label": "dependency present: bun runtime",
+          "status": "PASS",
+          "detail": "C:\\Users\\prakul\\.bun\\bin\\bun.exe"
+        },
+        {
+          "label": "dependency present: node runtime",
+          "status": "PASS",
+          "detail": "C:\\Program Files\\nodejs\\node.exe"
+        },
+        {
+          "label": "agent CLI present: opencode",
+          "status": "PASS",
+          "detail": "C:\\Users\\prakul\\AppData\\Local\\Programs\\@opencode-aidesktop\\resources\\opencode-cli.exe"
+        },
+        {
+          "label": "agent CLI present: codex",
+          "status": "PASS",
+          "detail": "C:\\Users\\prakul\\.codex\\.sandbox-bin\\codex.exe"
+        },
+        {
+          "label": "agent CLI present: cursor",
+          "status": "PASS",
+          "detail": "C:\\Users\\prakul\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin\\cursor.cmd"
+        },
+        {
+          "label": "agent CLI present: cline",
+          "status": "SKIP",
+          "detail": "no CLI on disk — agent not invocable from a shell"
+        },
+        {
+          "label": "agent CLI present: antigravity",
+          "status": "SKIP",
+          "detail": "no CLI on disk — agent not invocable from a shell"
+        }
+      ],
+      "passed": 8,
+      "failed": 0
+    },
+    "Benchmark evidence": {
+      "checks": [
+        {
+          "label": "evidence file present",
+          "status": "PASS",
+          "detail": "11 benchmark records"
+        },
+        {
+          "label": "benchmark test1-ui-design",
+          "status": "PASS",
+          "detail": "PASSED — skills: taste-skill, impeccable, unslop"
+        },
+        {
+          "label": "benchmark test2-animation",
+          "status": "PASS",
+          "detail": "PASSED — skills: motion-anything"
+        },
+        {
+          "label": "benchmark test3-graphics",
+          "status": "PASS",
+          "detail": "PASSED — NO SKILL INVOKED (substitution: No 'graphics-intelligence' skill exists in the ecosystem. Followed the GLOBAL-AG...)"
+        },
+        {
+          "label": "benchmark test4-webopt",
+          "status": "PASS",
+          "detail": "PASSED — NO SKILL INVOKED (substitution: No 'web-optimization' SKILL.md exists; the resource 08-performance/webgl-perform...)"
+        },
+        {
+          "label": "benchmark test5-dataviz",
+          "status": "PASS",
+          "detail": "PASSED — NO SKILL INVOKED (substitution: Neither 'tricharts' nor '3d-analytics' was available to the subagent's skill lis...)"
+        },
+        {
+          "label": "benchmark test6-geospatial",
+          "status": "PASS",
+          "detail": "PASSED — NO SKILL INVOKED (substitution: No geospatial skill available to the subagent. Inspected Webgl-Data-Globe-main (...)"
+        },
+        {
+          "label": "benchmark test7-memory",
+          "status": "PASS",
+          "detail": "PASSED — NO SKILL INVOKED (substitution: No agent-memory / memory-graph SKILL.md is installed in any agent dir; both are ...)"
+        },
+        {
+          "label": "benchmark test8-uieng",
+          "status": "PASS",
+          "detail": "PASSED — skills: animate, motion-anything, unslop, taste-skill"
+        },
+        {
+          "label": "benchmark test9-dataset",
+          "status": "PASS",
+          "detail": "PASSED — NO SKILL INVOKED (substitution: No dataset-discovery skill available to the subagent; awesome-public-datasets wa...)"
+        },
+        {
+          "label": "benchmark test10-repo",
+          "status": "PASS",
+          "detail": "PASSED — NO SKILL INVOKED (substitution: Used codebase-memory-mcp MCP tools (index_repository / search_code / get_file_ou...)"
+        },
+        {
+          "label": "benchmark test11-motionfix",
+          "status": "PASS",
+          "detail": "PASSED — skills: motion-anything"
+        }
+      ],
+      "passed": 12,
+      "failed": 0
+    },
+    "Skill package integrity": {
+      "checks": [
+        {
+          "label": "skill ships its references: create-skill [cursor-skills-cursor]",
+          "status": "FAIL",
+          "detail": "missing reference.md -> C:\\Users\\prakul\\.cursor\\skills-cursor\\create-skill\\reference.md",
+          "severity": "error"
+        },
+        {
+          "label": "skill ships its references: create-skill [cursor-skills-cursor]",
+          "status": "FAIL",
+          "detail": "missing examples.md -> C:\\Users\\prakul\\.cursor\\skills-cursor\\create-skill\\examples.md",
+          "severity": "error"
+        },
+        {
+          "label": "skill ships its references: create-skill [cursor-skills-cursor]",
+          "status": "FAIL",
+          "detail": "missing STANDARDS.md -> C:\\Users\\prakul\\.cursor\\skills-cursor\\create-skill\\STANDARDS.md",
+          "severity": "error"
+        },
+        {
+          "label": "skill ships its references: skill-creator [agent]",
+          "status": "FAIL",
+          "detail": "missing references/redlining.md -> C:\\Users\\prakul\\.codex\\skills\\.system\\skill-creator\\references\\redlining.md",
+          "severity": "error"
+        },
+        {
+          "label": "skill ships its references: skill-creator [agent]",
+          "status": "FAIL",
+          "detail": "missing references/ooxml.md -> C:\\Users\\prakul\\.codex\\skills\\.system\\skill-creator\\references\\ooxml.md",
+          "severity": "error"
+        },
+        {
+          "label": "skill package reference scan",
+          "status": "PASS",
+          "detail": "145 skills scanned, 1028 relative references resolved, 5 missing"
+        }
+      ],
+      "passed": 1,
+      "failed": 5
+    },
+    "Regression detection": {
+      "checks": [
+        {
+          "label": "no regressions vs previous run",
+          "status": "PASS",
+          "detail": "all previously-passing checks still pass"
+        }
+      ],
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "failures": [
+    {
+      "section": "Skill package integrity",
+      "label": "skill ships its references: create-skill [cursor-skills-cursor]",
+      "detail": "missing reference.md -> C:\\Users\\prakul\\.cursor\\skills-cursor\\create-skill\\reference.md",
+      "severity": "error"
+    },
+    {
+      "section": "Skill package integrity",
+      "label": "skill ships its references: create-skill [cursor-skills-cursor]",
+      "detail": "missing examples.md -> C:\\Users\\prakul\\.cursor\\skills-cursor\\create-skill\\examples.md",
+      "severity": "error"
+    },
+    {
+      "section": "Skill package integrity",
+      "label": "skill ships its references: create-skill [cursor-skills-cursor]",
+      "detail": "missing STANDARDS.md -> C:\\Users\\prakul\\.cursor\\skills-cursor\\create-skill\\STANDARDS.md",
+      "severity": "error"
+    },
+    {
+      "section": "Skill package integrity",
+      "label": "skill ships its references: skill-creator [agent]",
+      "detail": "missing references/redlining.md -> C:\\Users\\prakul\\.codex\\skills\\.system\\skill-creator\\references\\redlining.md",
+      "severity": "error"
+    },
+    {
+      "section": "Skill package integrity",
+      "label": "skill ships its references: skill-creator [agent]",
+      "detail": "missing references/ooxml.md -> C:\\Users\\prakul\\.codex\\skills\\.system\\skill-creator\\references\\ooxml.md",
+      "severity": "error"
+    }
+  ],
+  "regressions": [],
+  "summary": {
+    "passed": 29,
+    "failed": 5,
+    "skillsDiscoveredInAgentDirs": 63,
+    "skillsWithSkillMd": 63,
+    "repoSkillFiles": 660,
+    "registryResources": 35,
+    "benchmarksRecorded": 11,
+    "benchmarkStatusCounts": {
+      "PASSED": 11
+    },
+    "skillsInvoked": 9,
+    "distinctSkillsInvoked": 5,
+    "agentsRunnable": 2,
+    "agentsPassed": 1,
+    "agentsNotTestable": 3
+  },
+  "crossAgent": {
+    "opencode": {
+      "status": "PASS",
+      "runnable": true,
+      "skillsInvoked": 1,
+      "benchmarkExecuted": "TEST 1 (impeccable detect) by a SEPARATE CLI process",
+      "blockers": [],
+      "runtimeSkillDiscovery": null
+    },
+    "codex": {
+      "status": "PARTIAL",
+      "runnable": true,
+      "skillsInvoked": 0,
+      "benchmarkExecuted": "NONE",
+      "blockers": [
+        "code-mode host missing at ~/.codex/.sandbox-bin/codex-code-mode-host.exe (binary exists at ~/.codex/plugins/.plugin-appserver/) -> 'Code Mode is unavailable ... Code mode will fail closed'; agent reported 'The workspace command runner is currently unavailable before it can read the skill instructions or execute the detector.'",
+        "ChatGPT auth: 'You've hit your usage limit ... try again at Nov 20th, 2026 1:51 PM.'",
+        "OpenAI key in ~/.config/opencode/auth.json: 'You have no credits remaining'; OpenRouter key: HTTP 403; OmniRoute free tier: HTTP 429 (reset after 21h 28m)"
+      ],
+      "runtimeSkillDiscovery": {
+        "source": "~/.codex/sessions/2026/11/13/*.jsonl <skills_instructions> block",
+        "skill_entries_offered": 95,
+        "distinct_skill_ids": 68,
+        "ids_offered_more_than_once": 22,
+        "wasted_context_slots": 27,
+        "note": "Codex aggregates ~/.codex/skills, ~/.codex/skills/.system, ~/.agents/skills and marketplace plugins. All 9 skills that exist ONLY in ~/.agents/skills appear in its runtime list, proving it reads the shared directory."
+      }
+    },
+    "cursor": {
+      "status": "NOT_TESTED_NO_INVOCATION_PATH",
+      "runnable": false,
+      "skillsInvoked": 0,
+      "benchmarkExecuted": null,
+      "blockers": [],
+      "runtimeSkillDiscovery": null
+    },
+    "cline": {
+      "status": "NOT_TESTED_NO_INVOCATION_PATH",
+      "runnable": false,
+      "skillsInvoked": 0,
+      "benchmarkExecuted": null,
+      "blockers": [],
+      "runtimeSkillDiscovery": null
+    },
+    "antigravity": {
+      "status": "NOT_TESTED_NO_INVOCATION_PATH",
+      "runnable": false,
+      "skillsInvoked": 0,
+      "benchmarkExecuted": null,
+      "blockers": [],
+      "runtimeSkillDiscovery": null
+    }
+  },
+  "evidenceSource": "C:\\Users\\prakul\\Desktop\\pulgin repos\\skill-benchmark-evidence.json",
+  "disclaimer": "Static/configuration checks plus replay of externally-recorded runtime evidence. This runner does not itself invoke skills; INVOKED/TASK_EXECUTED/OUTPUT_VALIDATED statuses come only from evidence entries that name the agent, tool and artifact."
+}

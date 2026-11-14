@@ -4,13 +4,13 @@
 'use client';
 
 import { useState, useRef, useEffect, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, type Transition } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { useDismiss } from '@/lib/hooks';
 
-const SPRING_PANEL = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const SPRING_PANEL: Transition = { type: 'spring', stiffness: 420, damping: 40, mass: 0.5 };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
 export interface TooltipProps {
   content: ReactNode;
@@ -46,7 +46,7 @@ export function Tooltip({
   const [position, setPosition] = useState({ top: 0, left: 0 });
   const triggerRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const updatePosition = () => {
     if (!triggerRef.current || !tooltipRef.current) return;
@@ -106,7 +106,7 @@ export function Tooltip({
     <motion.div
       ref={(el) => {
         tooltipRef.current = el;
-        if (dismissRef.current) dismissRef.current(el);
+        dismissRef.current = el;
       }}
       className={cn(
         'fixed z-50 px-3 py-2 text-sm font-medium text-zinc-950 dark:text-zinc-50',

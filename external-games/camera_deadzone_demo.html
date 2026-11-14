@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Deadzone Camera Following with Parallax</title>
+  <style>
+    body { margin: 0; background: #111; color: #eee; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+    canvas { border: 1px solid #444; background: #1a1a24; }
+    .instructions { margin-top: 10px; font-size: 14px; color: #888; }
+  </style>
+</head>
+<body>
+  <h2>Deadzone Camera Follow with Parallax</h2>
+  <canvas id="gameCanvas" width="800" height="400"></canvas>
+  <div class="instructions">Use Left/Right arrow keys or [A] / [D] to move player. Green box = camera deadzone.</div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const player = { x: 400, y: 300, vx: 0, speed: 300, radius: 14 };
+    const camera = { x: 400, deadzoneWidth: 160, speed: 4.0 };
+    const keys = {};
+
+    window.addEventListener('keydown', e => keys[e.key] = true);
+    window.addEventListener('keyup', e => keys[e.key] = false);
+
+    let lastTime = performance.now();
+
+    function loop(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      // Player input
+      player.vx = 0;
+      if (keys['ArrowLeft'] || keys['a'] || keys['A']) player.vx = -player.speed;
+      if (keys['ArrowRight'] || keys['d'] || keys['D']) player.vx = player.speed;
+      player.x += player.vx * dt;
+
+      // Deadzone camera update (Punchy logic)
+      const halfDeadzone = camera.deadzoneWidth / 2;
+      let diff = 0;
+      if (player.x > camera.x + halfDeadzone) {
+        diff = player.x - (camera.x + halfDeadzone);
+      } else if (player.x < camera.x - halfDeadzone) {
+        diff = player.x - (camera.x - halfDeadzone);
+      }
+      camera.x += diff * camera.speed * dt;
+
+      // Render
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const viewOffset = canvas.width / 2 - camera.x;
+
+      // 1. Far background parallax (mountains/stars, speed 0.2)
+      ctx.fillStyle = '#252538';
+      for (let i = -10; i < 20; i++) {
+        const bgX = i * 200 + (viewOffset * 0.2);
+        ctx.fillRect(bgX, 180, 160, 220);
+      }
+
+      // 2. Midground parallax (trees/hills, speed 0.5)
+      ctx.fillStyle = '#3a3a54';
+      for (let i = -10; i < 20; i++) {
+        const mgX = i * 120 + (viewOffset * 0.5);
+        ctx.fillRect(mgX, 240, 90, 160);
+      }
+
+      // 3. Foreground ground plane (speed 1.0)
+      ctx.fillStyle = '#4f5073';
+      ctx.fillRect(0, 314, canvas.width, 86);
+
+      // 4. Deadzone Box (Screen space around center)
+      const screenCenterX = canvas.width / 2;
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.strokeRect(screenCenterX - halfDeadzone, 100, camera.deadzoneWidth, 214);
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(74, 222, 128, 0.8)';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Camera Deadzone (No movement inside)', screenCenterX - halfDeadzone + 5, 120);
+
+      // 5. Player in world space
+      const playerScreenX = player.x + viewOffset;
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath();
+      ctx.arc(playerScreenX, player.y, player.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Diagnostics
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(`Player X: ${player.x.toFixed(1)} | Camera X: ${camera.x.toFixed(1)} | Diff: ${diff.toFixed(1)}`, 20, 30);
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

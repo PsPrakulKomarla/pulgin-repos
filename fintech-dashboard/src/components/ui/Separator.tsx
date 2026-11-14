@@ -3,13 +3,13 @@
 
 'use client';
 
-import { forwardRef, type HTMLAttributes, type Ref } from 'react';
-import { motion } from 'motion/react';
+import { forwardRef, type Ref } from 'react';
+import { motion, type Transition, type HTMLMotionProps } from 'motion/react';
 import { cn } from '@/lib/utils';
 
-const TRANSITION_FAST = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
+const TRANSITION_FAST: Transition = { duration: 0.15, ease: [0.16, 1, 0.3, 1] };
 
-export interface SeparatorProps extends HTMLAttributes<HTMLDivElement> {
+export interface SeparatorProps extends Omit<HTMLMotionProps<'div'>, 'ref'> {
   orientation?: 'horizontal' | 'vertical';
   decorative?: boolean;
   variant?: 'default' | 'dashed' | 'dotted' | 'gradient';

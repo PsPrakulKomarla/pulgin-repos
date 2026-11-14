@@ -1,0 +1,4 @@
+Audit generated 2026-11-10T06:23:04.404Z
+Root: C:\Users\prakul\Desktop\pulgin repos
+Repositories discovered: 5288
+Skill manifests found: 1339

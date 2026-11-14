@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delta-Time Sprite Animation & Facing Flip</title>
+  <style>
+    body { margin: 0; background: #111; color: #eee; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+    canvas { border: 1px solid #444; background: #1a1a24; }
+    .controls { margin-top: 15px; display: flex; gap: 10px; }
+    button { background: #333; color: #fff; border: 1px solid #666; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #444; }
+  </style>
+</head>
+<body>
+  <h2>Delta-Time Sprite Animation & Facing Flip</h2>
+  <canvas id="animCanvas" width="400" height="300"></canvas>
+  <div class="controls">
+    <button id="btnWalk">Play Walk (Loop)</button>
+    <button id="btnAttack">Play Attack (Once)</button>
+    <button id="btnFlip">Flip Facing (Left/Right)</button>
+  </div>
+  <div style="margin-top: 10px; font-size: 13px; color: #888;">Direct port of Bevy `animation_cycling` and `Facing` flip systems.</div>
+
+  <script>
+    const canvas = document.getElementById('animCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const clips = {
+      walk: { start: 0, end: 4, repeat: true, duration: 0.15 },
+      attack: { start: 4, end: 8, repeat: false, duration: 0.10 }
+    };
+
+    let currentClip = 'walk';
+    let currentFrame = 0;
+    let timer = 0;
+    let facing = 'Right'; // 'Left' | 'Right'
+    let playedOnce = false;
+
+    document.getElementById('btnWalk').onclick = () => { currentClip = 'walk'; currentFrame = 0; timer = 0; playedOnce = false; };
+    document.getElementById('btnAttack').onclick = () => { currentClip = 'attack'; currentFrame = 0; timer = 0; playedOnce = false; };
+    document.getElementById('btnFlip').onclick = () => { facing = facing === 'Right' ? 'Left' : 'Right'; };
+
+    let lastTime = performance.now();
+
+    function update(dt) {
+      const clip = clips[currentClip];
+      if (playedOnce && !clip.repeat) return;
+
+      const frameDuration = clip.duration;
+      timer += dt;
+      const EPSILON = 1e-7;
+      while (timer >= frameDuration - EPSILON) {
+        timer = Math.max(0, timer - frameDuration);
+        const total = clip.end - clip.start;
+        if (currentFrame >= total - 1) {
+          playedOnce = true;
+          if (clip.repeat) currentFrame = 0;
+          else {
+            currentFrame = total - 1;
+            timer = 0;
+            break;
+          }
+        } else {
+          currentFrame++;
+        }
+      }
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const clip = clips[currentClip];
+      const atlasIndex = clip.start + currentFrame;
+
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2 + 30);
+
+      // Facing flip: flip horizontally via scale(-1, 1) when facing Left
+      if (facing === 'Left') {
+        ctx.scale(-1, 1);
+      }
+
+      // Procedural character drawing representing the sprite frame
+      ctx.fillStyle = '#60a5fa'; // Torso
+      ctx.fillRect(-15, -40, 30, 40);
+
+      ctx.fillStyle = '#fde047'; // Head
+      ctx.beginPath();
+      ctx.arc(0, -55, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye
+      ctx.fillStyle = '#000';
+      ctx.fillRect(4, -58, 4, 4);
+
+      // Limbs based on frame
+      ctx.fillStyle = '#f87171';
+      if (currentClip === 'walk') {
+        const legOffsets = [-12, -4, 4, 12];
+        const off = legOffsets[currentFrame];
+        ctx.fillRect(-10 + off, 0, 8, 26);
+        ctx.fillRect(4 - off, 0, 8, 26);
+      } else {
+        // Attack pose
+        const armExtensions = [10, 25, 42, 30];
+        const armX = armExtensions[currentFrame];
+        ctx.fillRect(5, -30, armX, 10); // Punch fist
+        ctx.fillRect(-8, 0, 10, 26);
+        ctx.fillRect(2, 0, 10, 26);
+      }
+
+      ctx.restore();
+
+      // HUD info
+      ctx.fillStyle = '#fff';
+      ctx.font = '13px monospace';
+      ctx.fillText(`Clip: ${currentClip} | Frame: ${currentFrame} | Atlas Index: ${atlasIndex}`, 15, 25);
+      ctx.fillText(`Facing: ${facing} (flip_x = ${facing === 'Left'}) | Finished: ${playedOnce}`, 15, 45);
+    }
+
+    function loop(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

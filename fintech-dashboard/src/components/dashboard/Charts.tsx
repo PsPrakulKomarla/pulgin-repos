@@ -23,12 +23,11 @@ import {
   ComposedChart,
 } from 'recharts';
 import { motion } from 'motion/react';
+import { SPRING_GENTLE, STAGGER_CHILDREN } from '@/lib/motion-constants';
 import { cn } from '@/lib/utils';
 import { getStylePreset } from '@/lib/styles';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 
-const SPRING_GENTLE = { type: 'spring', stiffness: 180, damping: 24, mass: 1.0 };
-const STAGGER_CHILDREN = 0.06;
 
 interface ChartDataPoint {
   name: string;
