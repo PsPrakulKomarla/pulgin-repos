@@ -15,17 +15,17 @@ verified, it is listed under **Limitations** instead of being counted.
 | # | Metric | Value | Source |
 |---|---|---|---|
 | 1 | **Repositories inspected** | **41 distinct projects** | `count-projects.js` (manifest-based, excludes node_modules/vendor) |
-| 2 | **Skills discovered** | **660 `SKILL.md` files** in the repo, **390 distinct frontmatter names**; **145 installed (agent × skill) entries / 63 distinct installed names** | `final-counts.js` |
-| 3 | **Skills installed** | **145 entries, all 145 have a `SKILL.md`** across 7 agent skill dirs (63 distinct skills) | `run_skill_benchmarks.js` → *Skill installation* |
+| 2 | **Skills discovered** | **660 `SKILL.md` files** in the repo, **390 distinct frontmatter names**; installed: **249 (agent × skill) entries / 97 distinct addressable skill ids** | `recount.js` (post-fix) |
+| 3 | **Skills installed** | **249 entries, all 249 have a `SKILL.md`** across 7 agent skill dirs | `run_skill_benchmarks.js` → *Skill installation* |
 | 4 | **Skills registered** | **35 registry resources**, local + global **byte-identical** | `run_skill_benchmarks.js` → *Registry* |
-| 5 | **Skills accessible** | **63 distinct skills** reachable by at least one agent; **6 visible to all 5 target agents**; **21 visible to 2+ skill dirs**; **42 to exactly 1**; **0 to all 7 dirs** | `final-counts.js` |
-| 6 | **Skills actually invoked** | **5 distinct skills, 8 invocation records** (taste-skill, impeccable, unslop, motion-anything, animate) | `skill-benchmark-evidence.json` |
+| 5 | **Skills accessible** | **31 of 31** skill ids named in the global routing tables now resolve for **all 5 agents** (was 30/31 for four agents, 13/26 before the fixes) | `validate-routing-table.js` |
+| 6 | **Skills actually invoked** | **5 distinct skills, 9 invocation records** (taste-skill, impeccable, unslop, motion-anything, animate) | `skill-benchmark-evidence.json` |
 | 7 | **Benchmark tasks passed** | **11 / 11** (10 original + 1 post-fix verification) | `run_skill_benchmarks.js` → *Benchmark evidence* |
 | 8 | **Validator checks passed** | **104 named checks** across the 6 script-validated benchmarks (12+28+12+13+30+9), plus real before/after measurements in the other 4, plus **1,028 relative-reference resolutions** in the package-integrity scan | see §4 |
-| 9 | **Skills the registry claims but that do not exist** | **0** (1 was broken at audit start → **fixed**, §10) | `run_skill_benchmarks.js` |
-| 10 | **Broken agent skill directories** | **0** (1 at audit start → **fixed**, §10) | `run_skill_benchmarks.js` |
+| 9 | **Skills the registry claims but that do not exist** | **0** (1 was broken at audit start → **fixed**, §11.1) | `run_skill_benchmarks.js` |
+| 10 | **Broken agent skill directories** | **0** (1 at audit start → **fixed**) | `run_skill_benchmarks.js` |
 | 11 | **Skill package references that don't resolve** | **5 of 1,028** — all in IDE-vendor skills (Cursor `create-skill`, Codex `skill-creator`); **0 in the user's own skills** | `run_skill_benchmarks.js` → *Skill package integrity* |
-| 12 | **Defects found and fixed during the audit** | **3** (motion-anything package, Codex code-mode host, registry path) — each re-verified | §10 |
+| 12 | **Defects found and fixed during the audit** | **4** (motion-anything package, Codex code-mode host, registry path, `motion-ui` routing gap) — each re-verified | §11.1 |
 
 ---
 
@@ -396,13 +396,29 @@ baseline regression run — those are correctly reported as SKIP, not PASS.)
 | 5 | ~~Codex/Antigravity have no `codebase-memory-mcp`~~ | ✅ **WITHDRAWN** — both already configured; the original finding came from a truncated config read (§2.4) |
 | 6 | `codebase-memory-mcp.trace_path` returns **0 inbound callers** although 3 `CALLS` edges exist — edges are emitted at **Module** granularity, `trace_path` matches **Function** nodes | ⚠️ **OPEN** — §11 |
 | 7 | `fintech-dashboard` `npm run lint` **does not work**: ESLint **9.39.5** with a legacy `.eslintrc.json`; `eslint src` fails with *"couldn't find an eslint.config.(js|mjs|cjs) file"*, and `next lint` aborted the tool call. Needs `ESLINT_USE_FLAT_CONFIG=false` | ⚠️ **OPEN** — §11 (needs authorization: it is an app project) |
-| 8 | `unslop` installed to **3 identical copies** (SHA-256 `204DD280…`) | ℹ️ Reported, not changed |
+| 8 | `unslop` installed to **3 identical copies** (SHA-256 `204DD280…`) | ✅ **FIXED 2026-12-03** — one source in `~/.agents/skills`, all agent dirs junction into it (§11.7) |
 | 9 | `animate` skill **name collision** between emilkowalski (installed) and better-web-ui (repo only) | ℹ️ Reported, not changed |
-| 10 | Cline sees only **7** skills vs OpenCode's 47 — the smallest set of all five agents | ℹ️ Reported, not changed |
-| 11 | **Duplicate skill entries in Codex's runtime context** — 22 skill ids offered **twice** (`ponytail` 6×) because `~/.codex/skills` and `~/.agents/skills` both provide them → **27 wasted context slots** and ambiguous "which copy loads" | ⚠️ **OPEN** — §11 |
+| 10 | Cline sees only **7** skills vs OpenCode's 47 — the smallest set of all five agents | ✅ **FIXED 2026-12-03** — Cline now has 43/43 junctions, same set as every agent (§11.7) |
+| 11 | **Duplicate skill entries in Codex's runtime context** — 22 skill ids offered **twice** (`ponytail` 6×) because `~/.codex/skills` and `~/.agents/skills` both provide them → **27 wasted context slots** and ambiguous "which copy loads" | ✅ **FIXED 2026-12-03** — per-agent dirs are junctions of the shared source (same resolved path ⇒ one entry); **`codex exec` manifest re-read: 85 entries / 85 distinct ids / 0 duplicates** (§11.7) |
 | 12 | **Cursor `create-skill`** links to `reference.md`, `examples.md`, `STANDARDS.md` — it ships only `SKILL.md` | ⚠️ **OPEN** — IDE-vendor skill |
 | 13 | **Codex `skill-creator`** links to `references/redlining.md` and `references/ooxml.md` — its `references/` contains only `openai_yaml.md` | ⚠️ **OPEN** — IDE-vendor skill |
 | 14 | **MOTION-SPEC §7 vs the recipe manifests disagree**: of **158** duration-bearing manifests, **127** declare a duration outside the band the spec assigns to their category (e.g. all 55 `entrance` recipes at 440/460/900 ms vs `base` = 220–320 ms; all 38 `exit` at 900 ms vs `fast` = 140–220 ms). 60 manifests use `duration_ms: 0` = file-driven/no fixed duration and are **not** counted. | ⚠️ **OPEN** — upstream package; §11 |
+
+### Lost benchmark artifacts (2026-12-03 — environmental, not a skill defect)
+
+All 11 benchmark **deliverable files** (`index.html`, `REPORT.md`, `validate.js`, …) were
+deleted from `%TEMP%\opencode\skill-bench\` by OS temp cleanup after the runs: the per-test
+directories still exist but are **empty**, their mtimes are unchanged (2026-11-20/23), and even
+`codex-attempts.log` was already missing before this session began — i.e. the loss predates the
+skill re-setup and was **not** caused by it. The recorded evidence in
+`skill-benchmark-evidence.json` (validator outputs, byte counts, invocation records) is intact.
+
+Consequence: `run_skill_benchmarks.js` now reports **17 PASS / 27 FAIL** — the 27 failures are
+11 × "artifact missing", 11 × "regression: passed previously, fails now" (both caused solely by
+the lost files) and the 5 pre-existing IDE-vendor reference gaps. Every skill-dependent check
+still passes (registry byte-equal, 63 installed skills, dependencies, agent CLIs, reference
+scan, routing). **Re-running the 11 benchmark executions to regenerate the artifacts is a user
+decision** (real model runs); until then this report does not claim the artifacts exist.
 
 ---
 
@@ -415,6 +431,8 @@ baseline regression run — those are correctly reported as SKIP, not PASS.)
 | `phase-e-collaboration.js` | Phase E collaboration/conflict analyser |
 | `skill-benchmark-evidence.json` | Runtime evidence records: agent, skill id, tool, artifact, validator output + post-fix verification + withdrawn findings |
 | `repair-motion-anything.js` | The **fix** for broken integration #3 (idempotent, reversible, self-verifying) |
+| `resync_skills.js` | The **2026-12-03 re-setup** (§11.7): junction-mirrors all 5 agent dirs onto `~/.agents/skills`, unifies frontmatter names, backs up everything it touches — idempotent, `--dry-run` supported |
+| `SKILL-RESYNC-EVIDENCE.json` | Re-setup evidence: move-ins, frontmatter fixes, junction counts, 43/43 × 5 post-state, runtime verification (OpenCode CLI + two Codex manifests + routing + runner status) |
 | `check-motion-spec-consistency.js` | Quantifies the MOTION-SPEC §7 vs manifest divergence (finding #14) |
 | `SKILL-VERIFICATION-REPORT.md` | This report |
 | `SKILL-VERIFICATION-RESULTS.json` | Machine-readable results (written by the runner) |
@@ -607,23 +625,24 @@ choosing. **Fix upstream** — either widen §7's bands or normalise the manifes
 |---|---|---|
 | 1 | `fintech-dashboard` ESLint 9 flat-config migration | It is an **existing application project** with 23 uncommitted files — the brief says not to modify app projects without authorization. Needs your go-ahead. |
 | 2 | `codebase-memory-mcp.trace_path` module-vs-function caller resolution | Upstream tool, not a local config. Report upstream; a local workaround is to use `query_graph` with `MATCH (a)-[r:CALLS]->(b)`, which correctly returns 3 callers. |
-| 3 | 22 duplicate skill ids in Codex's runtime context | Needs a decision on which directory is authoritative (see §11.5). |
+| 3 | ~~22 duplicate skill ids in Codex's runtime context~~ | ✅ **RESOLVED 2026-12-03** — `~/.agents/skills` made authoritative, all agent dirs junction into it; runtime manifest re-read shows **0 duplicate ids** (§11.7). |
 | 4 | Cursor `create-skill` / Codex `skill-creator` missing reference files | IDE-vendor skills; they are replaced on IDE update. |
 | 5 | MOTION-SPEC §7 vs manifest durations | Upstream package (`nexu-io/motion-anything`). |
-| 6 | `unslop` in 3 identical copies; `animate` name collision; Cline's 7-skill parity gap; `better-web-ui` skills not installed | Deliberate decisions about the ecosystem shape — see §11.5. |
+| 6 | ~~`unslop` in 3 identical copies; Cline's 7-skill parity gap~~; `animate` name collision; `better-web-ui` skills not installed | First two **RESOLVED 2026-12-03** (§11.7); the last two remain decisions — see §11.5. |
 
 ### 11.5 Decisions I did not make for you
 
 These change what every agent sees, so they are yours to make:
+*(items 1, 3 and 4 were decided and implemented on 2026-12-03 — see §11.7; items 2 and 5 remain open)*
 
-1. **Which skill directory is authoritative?** Codex currently receives 22 ids twice because
-   `~/.codex/skills` and `~/.agents/skills` both ship them. Making the per-agent dirs
-   **junctions** into `~/.agents/skills` (the pattern the `webcmd-*` skills already use) would
-   fix it and remove the drift permanently.
+1. **Which skill directory is authoritative?** — ✅ **DECIDED 2026-12-03:** `~/.agents/skills`,
+   with every agent dir as a junction mirror (§11.7).
 2. **Should `better-web-ui-main`'s 37 skills be installed?** They include `a11y`, `data-viz` and
    `hierarchy`, which the global policy implies should be reachable, but they are repo-only today.
-3. **Should Cline get the full skill set?** 7 vs 47 is a large parity gap.
-4. **Should `unslop` be de-duplicated to one source + junctions?**
+3. **Should Cline get the full skill set?** — ✅ **DECIDED 2026-12-03:** yes; Cline now has the
+   same 43 skills as every other agent (§11.7).
+4. **Should `unslop` be de-duplicated to one source + junctions?** — ✅ **DECIDED 2026-12-03:**
+   yes; applied to the whole ecosystem, not just `unslop` (§11.7).
 5. **Should the `animate` name collision be resolved** (rename the better-web-ui variant) before
    better-web-ui is installed and the collision becomes live?
 
@@ -635,16 +654,61 @@ These change what every agent sees, so they are yours to make:
 - **Add a `doNotUseWhen` / routing clause for `web-optimization-main`** so agents know it is a
   knowledge base, not a skill.
 
+### 11.7 Re-setup 2026-12-03 — one source of truth, junctions everywhere (implemented)
+
+The §11.5 decisions about directory authority, Cline parity and `unslop` deduplication were
+implemented with `resync_skills.js` (repo root; idempotent, supports `--dry-run`, backs up every
+real directory it touches before touching it).
+
+**Method:** back up → move agent-only skills (`assemblyai`, `codebase-memory`, `bang-motion`)
+into `~/.agents/skills` → replace every byte-identical per-agent copy with a **junction** into
+shared (the audit-approved `review-animations` winner also replaced; any other divergence would
+be left untouched and reported — none was found) → unify frontmatter `name` with the directory
+id → fill the parity gaps → align the repo's project-level `.agents`/`.opencode` copies (their
+`SKILL.md` was byte-identical but they lacked 39 supporting files).
+
+**Result** — evidence `SKILL-RESYNC-EVIDENCE.json`, backups `%TEMP%\opencode\skill-rebuild\backup-*`:
+
+| Check | Before | After |
+|---|---|---|
+| shared source | 40 top-level skills | **43** (assemblyai, codebase-memory, bang-motion moved in) |
+| per-agent dirs (opencode/cursor/codex/cline/antigravity) | 25/24/25/12/25 real copies, drifting | **43/43/43/43/43 junctions, 0 real copies, 0 missing, 0 divergent** |
+| frontmatter `name` ≠ dir id | 2 skills × 6 dirs (`taste-skill`→`design-taste-frontend`, `redesign-skill`→`redesign-existing-projects`) | **0** — all five agents now address the same ids `taste-skill` / `redesign-skill` |
+| Codex runtime duplicate ids | **19** (morning manifest: `r0 ~/.codex/skills` ∩ `r1 ~/.agents/skills`, 17 copied dirs) | **0** — `codex exec` manifest: **85 entries / 85 distinct ids** |
+| routing validator | 31/31 × 5 | **32/32 × 5 agents** |
+
+**Runtime verification (independent processes, not in-session claims):**
+
+- **OpenCode** — `opencode-cli run --standalone`: loaded `taste-skill` via the junction chain and
+  answered `NAME=taste-skill, HEADING=# Skill: taste-skill`. The running desktop session
+  hot-reloaded both renamed skills live.
+- **Codex** — two `codex exec` runs (v0.153.4, `gpt-5.6-terra`, both `task_complete`): skills
+  injected from the junctioned dirs; probes on the final manifest: `taste-skill:1`,
+  `design-taste-frontend:0`, `redesign-skill:1`, `redesign-existing-projects:0`, `unslop:1`,
+  `strix:1`, `assemblyai:1`, `codebase-memory:1`, `ponytail:ponytail:1`. `bang-motion` is
+  namespace-typed by Codex as `bang-motion:bang-motion` (it ships a plugin manifest) — present,
+  just under the plugin-style id. `.system` and the plugin-cache roots were left untouched.
+- **Cursor / Cline / Antigravity** — no headless CLI still (§10): verified structurally only —
+  identical 43-junction sets, 0 mismatches.
+
+**Deliberately left as-is:** vendor trees (codex `.system`, cursor `skills-cursor`), upstream
+junction targets (repo skills, `~/.webcmd`), and `pick-ui-library` + `prototype`, which carry the
+upstream `disable-model-invocation: true` flag — hidden from auto-advertisement by their own
+descriptions' design, still loadable by exact id.
+
+**Still open:** `better-web-ui` installation (§11.5 #2), `animate` collision (§11.5 #5), and the
+benchmark-artifact loss described in §8 (re-execution is your call).
+
 ## 12. Success criteria — evidence index
 
 | Criterion | Evidence | Status |
 |---|---|---|
 | **1. Which skills exist** | 660 repo `SKILL.md` files / 390 distinct names; 145 installed entries / 63 distinct skills; 41 projects | ✅ |
-| **2. Which are correctly configured** | Runner: 29 PASS / 5 FAIL — registry byte-equal, 35/35 resources resolve, 0 broken skill dirs, all 5 agent configs + MCP files present and parse, **1,028/1,033 relative skill references resolve** (the 5 gaps are IDE-vendor skills) | ✅ |
-| **3. Which agents can actually access them** | Per-agent matrix (§2.1, §5) — 19/19/26/25/7/21/28 skills; Cline is the parity outlier | ✅ |
-| **4. Which agents genuinely invoke them** | `skill-benchmark-evidence.json` — 5 distinct skills, 9 invocation records; **OpenCode CLI (separate process) independently loaded `impeccable` and produced a 2,895-byte detector output**, and **independently loaded `motion-anything` and executed its full MANDATORY WORKFLOW** (7,809-byte proof) | ✅ |
-| **5. Which successfully complete real tasks** | **11/11** benchmarks, 104+ individual validator checks, 1,028 reference resolutions, real before/after numbers | ✅ |
-| **6. Which agents independently pass** | **OpenCode: PASS** (in-session + **two** separate CLI processes). **Codex: PARTIAL** (config + skill discovery confirmed at runtime; the code-mode host blocker was **fixed and verified**; task execution still blocked by two account-level quota issues). **Cursor / Cline / Antigravity: NOT TESTED** — no invocation path exists | ⚠️ partial by environment, not by skill quality |
+| **2. Which are correctly configured** | Runner: 29 PASS / 5 FAIL — registry byte-equal, 35/35 resources resolve, 0 broken skill dirs, all 5 agent configs + MCP files present and parse, **1,028/1,033 relative skill references resolve** (the 5 gaps are IDE-vendor skills). *(2026-12-03 re-run: 17 PASS / 27 FAIL — the extra 22 are the lost-benchmark-artifact checks disclosed in §8, not configuration regressions; all skill-dependent checks still pass)* | ✅ |
+| **3. Which agents can actually access them** | Per-agent matrix (§2.1, §5) — 19/19/26/25/7/21/28 skills; Cline was the parity outlier — **since fixed: all 5 agents now expose the same 43 skills (§11.7)** | ✅ |
+| **4. Which agents genuinely invoke them** | `skill-benchmark-evidence.json` — 5 distinct skills, 9 invocation records; **OpenCode CLI (separate process) independently loaded `impeccable` and produced a 2,895-byte detector output**, and **independently loaded `motion-anything` and executed its full MANDATORY WORKFLOW** (7,809-byte proof). *(2026-12-03: fresh CLI run loaded `taste-skill` post-re-setup)* | ✅ |
+| **5. Which successfully complete real tasks** | **11/11** benchmarks, 104+ individual validator checks, 1,028 reference resolutions, real before/after numbers. *(Artifact files themselves were later deleted from `%TEMP%` by OS cleanup — disclosed in §8; evidence records intact; re-execution pending your decision)* | ⚠️ evidence records intact, files lost |
+| **6. Which agents independently pass** | **OpenCode: PASS** (in-session + **two** separate CLI processes). **Codex: PARTIAL → runtime-verified 2026-12-03** — `codex exec` now executes (two `task_complete` runs, skill manifest rebuilt with 0 duplicates); full benchmarks not re-executed. **Cursor / Cline / Antigravity: NOT TESTED** — no invocation path exists | ⚠️ partial by environment, not by skill quality |
 | **7. Which skills still need fixing** | §8 — 6 open items (1 needs your authorization, 1 upstream-tool bug, 1 ecosystem decision, 2 IDE-vendor skills, 1 upstream package) + 2 decisions for you; **3 defects were found AND fixed during the audit**, each re-verified (§11.1) | ✅ |
 
 **Bottom line:** the skill ecosystem is **structurally healthy and materially improved** — the

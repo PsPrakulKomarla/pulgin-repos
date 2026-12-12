@@ -176,8 +176,8 @@
       },
       "license": "MIT",
       "installedSkills": [
-        "taste-skill (skill name: design-taste-frontend)",
-        "redesign-skill (skill name: redesign-existing-projects)"
+        "taste-skill (frontmatter name unified with dir id on 2026-12-03; previously design-taste-frontend)",
+        "redesign-skill (frontmatter name unified with dir id on 2026-12-03; previously redesign-existing-projects)"
       ],
       "installedTo": [
         "~/.agents/skills",
@@ -808,6 +808,101 @@
         "audit": "game-animation-knowledge/CATALOGUE-AUDIT.md"
       },
       "verification": "VERIFIED 2026-10-24: cross-catalogue audit completed; 8 slots audited with forensic evidence; shallow clones in external-games (3d.city, punchy) verified on disk; licenses and symbols directly inspected."
+    },
+    "bang-motion": {
+      "path": "bang-motion",
+      "repo": "https://github.com/bangtutorial/bang-motion",
+      "type": "agent-skill (cinematic motion graphics in the browser — HTML + CSS + GSAP + Three.js)",
+      "version": "1.19.0",
+      "capabilities": {
+        "primary": [
+          "cinematic openers, promotional videos, product launch animations",
+          "kinetic typography, brand bumpers/idents, animated explainers (16:9 or 9:16)",
+          "browser-based video experiences rendered to MP4"
+        ],
+        "workflow": [
+          "approval-gated: approved style brief + user-approved rundown required before any code",
+          "rhythm-first reference mapping (shot timing/transitions, not surface styling)"
+        ]
+      },
+      "license": "MIT — Copyright (c) 2026 Bang Tutorial (upstream attribution preserved in SKILL.md frontmatter: author, author_url, homepage, version)",
+      "dependencies": [
+        "runtime: browser only (GSAP/fonts via CDN)",
+        "optional tooling: python (scripts/serve.py), node (scripts/export-frames.mjs snapshot/MP4), ffmpeg",
+        "no npm packages installed; no provider/MCP/API-key changes"
+      ],
+      "skill": {
+        "id": "bang-motion",
+        "entryPoint": "C:\\Users\\prakul\\.config\\opencode\\skills\\bang-motion\\SKILL.md",
+        "installedTo": "C:\\Users\\prakul\\.config\\opencode\\skills\\bang-motion",
+        "supportedAgents": [
+          "opencode"
+        ],
+        "discovery": "built-in default source ~/.config/opencode/skills (no 'skills' key required in opencode.jsonc)",
+        "files": "45 files (SKILL.md + 22 referenced refs/scripts/assets — all relative paths verified)",
+        "localModification": "description-only augmentation (English ACTIVATE / DO-NOT-ACTIVATE criteria added; workflow body byte-identical to upstream)"
+      },
+      "useWhen": [
+        "cinematic openers, promotional/product videos, brand bumpers and channel idents",
+        "kinetic typography and animated text-heavy explainers (16:9 or 9:16)",
+        "SaaS/product launch animations and continuous camera-driven motion graphics",
+        "browser-based video experiences, or rendering a web animation to MP4",
+        "user complains an animation looks \"like a PPT\" and wants it more cinematic",
+        "Indonesian triggers: \"video promo\", \"opener\", \"intro animasi\", \"motion graphic\", \"bumper\", \"explainer\""
+      ],
+      "doNotUseWhen": [
+        "ordinary React/component transitions or simple hover animations (use motion-anything)",
+        "basic UI micro-interactions (use motion-ui / animate / choreograph)",
+        "backend-only tasks",
+        "static graphics with no motion objective",
+        "pure 3D modelling with no video or motion-graphics objective (see img2threejs / game-animation-knowledge)"
+      ],
+      "overlaps": [
+        "motion-anything (interface animation stack selection — preferred for ordinary UI animation)",
+        "ai-ui-ux-motion-engine (cinematic landing-page motion, not standalone video deliverables)",
+        "game-animation-knowledge (game/3D/shader rendering architecture, not video production)",
+        "unslop / taste-skill / impeccable (visual refinement of UI, not video production)"
+      ],
+      "verification": "VERIFIED 2026-11-19: cloned at c1aa65e (main, clean); installed copy 45/45 files SHA-256 identical to upstream; TEST A discovery PASSED (live system-update listed bang-motion); TEST B loading PASSED (full SKILL.md body loaded from installed path). Static checks only beyond that — see validate_opencode_bang_motion.js and BANG-MOTION-OPENCODE-INTEGRATION.md for test-by-test status."
+    },
+    "skill-intelligence": {
+      "path": "skill-intelligence-plugin.mjs",
+      "type": "local OpenCode plugin + protocol docs (evidence-based skill memory: recall prior tasks, record observed skill-use evidence, tier skills by outcome)",
+      "capabilities": {
+        "primary": [
+          "append one JSONL line per completed whitelisted tool execution to ~/.config/opencode/skill-intelligence/evidence.jsonl (observed channel)",
+          "AGENTS.md protocol section: recall-before-execution, tier-adjusted selection, post-task reflection (reflected channel, tagged separately)"
+        ],
+        "secondary": [
+          "SKILL_INTELLIGENCE_HOME env var redirects the evidence log (test isolation)",
+          "V1 server() fallback export alongside the V2 id+setup default export"
+        ]
+      },
+      "installedTo": [
+        "~/.config/opencode/plugins/skill-intelligence.ts (auto-discovered copy of the .mjs source)",
+        "~/.config/opencode/AGENTS.md (Skill Intelligence section, backup AGENTS.md.bak-20261120-063158)"
+      ],
+      "supportedAgents": [
+        "OpenCode only (V2 plugin API, verified against @opencode-ai/plugin 1.18.15 + live server)"
+      ],
+      "dependencies": [
+        "MemoryGraph CLI (~/.bun/bin/memorygraph.exe) + ~/.memorygraph/memory.db — existing, unchanged",
+        "no npm packages, no new DB, no config line (plugin array rejects file paths; plugins dir is auto-discovered)"
+      ],
+      "useWhen": [
+        "recalling prior tasks before a non-trivial task",
+        "reasoning about skill selection with evidence tiers",
+        "recording actual skill-use evidence and learning from success/failure"
+      ],
+      "doNotUseWhen": [
+        "general memory queries (use persistent-memory / memory-graph directly)",
+        "codebase structure questions (use codebase-memory-mcp)"
+      ],
+      "overlaps": [
+        "persistent-memory (MemoryGraph is the store; this adds the evidence channel + protocols)",
+        "codebase-memory-mcp (different domain: code graph, not skill memory)"
+      ],
+      "verification": "PHASE 8-9 VERIFIED 2026-11-20: smoke test 16/16 assertions (whitelist, no-secret-leak, error outcomes, V1+V2 paths, garbage events do not throw); live runtime — plugin loaded by the running server (log: loading plugin, no failure), real observed events recorded including sessionID ses_e9b35822bffe0yU8qkGJTGX6ft; AGENTS.md section landed with BOM+CRLF preserved (195 words); opencode.jsonc NOT modified."
     }
   }
 }

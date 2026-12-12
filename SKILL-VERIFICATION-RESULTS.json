@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-14T16:48:55.704Z",
+  "generatedAt": "2026-12-03T05:54:48.831Z",
   "sections": {
     "Registry": {
       "checks": [
         {
           "label": "local RESOURCE-REGISTRY.json parses",
           "status": "PASS",
-          "detail": "35 resources"
+          "detail": "37 resources"
         },
         {
           "label": "global RESOURCE-REGISTRY.json parses",
           "status": "PASS",
-          "detail": "35 resources"
+          "detail": "37 resources"
         },
         {
           "label": "local and global registries are identical",
@@ -26,7 +26,7 @@
         {
           "label": "registry path resolution summary",
           "status": "PASS",
-          "detail": "ok=33 missing=0 external=1 declared-absent=1"
+          "detail": "ok=35 missing=0 external=1 declared-absent=1"
         }
       ],
       "passed": 5,
@@ -42,7 +42,7 @@
         {
           "label": "repo SKILL.md files discovered",
           "status": "PASS",
-          "detail": "660 files, 390 distinct frontmatter names"
+          "detail": "665 files, 394 distinct frontmatter names"
         }
       ],
       "passed": 2,
@@ -113,62 +113,73 @@
         },
         {
           "label": "benchmark test1-ui-design",
-          "status": "PASS",
-          "detail": "PASSED — skills: taste-skill, impeccable, unslop"
+          "status": "FAIL",
+          "detail": "artifact missing: test1-ui-design/index.html; artifact missing: test1-ui-design/DESIGN-QUALITY-REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test2-animation",
-          "status": "PASS",
-          "detail": "PASSED — skills: motion-anything"
+          "status": "FAIL",
+          "detail": "artifact missing: test2-animation/index.html; artifact missing: test2-animation/validate.js; artifact missing: test2-animation/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test3-graphics",
-          "status": "PASS",
-          "detail": "PASSED — NO SKILL INVOKED (substitution: No 'graphics-intelligence' skill exists in the ecosystem. Followed the GLOBAL-AG...)"
+          "status": "FAIL",
+          "detail": "artifact missing: test3-graphics/index.html; artifact missing: test3-graphics/validate.js; artifact missing: test3-graphics/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test4-webopt",
-          "status": "PASS",
-          "detail": "PASSED — NO SKILL INVOKED (substitution: No 'web-optimization' SKILL.md exists; the resource 08-performance/webgl-perform...)"
+          "status": "FAIL",
+          "detail": "artifact missing: test4-webopt/before/index.html; artifact missing: test4-webopt/after/index.html; artifact missing: test4-webopt/audit.js; artifact missing: test4-webopt/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test5-dataviz",
-          "status": "PASS",
-          "detail": "PASSED — NO SKILL INVOKED (substitution: Neither 'tricharts' nor '3d-analytics' was available to the subagent's skill lis...)"
+          "status": "FAIL",
+          "detail": "artifact missing: test5-dataviz/index.html; artifact missing: test5-dataviz/validate.js; artifact missing: test5-dataviz/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test6-geospatial",
-          "status": "PASS",
-          "detail": "PASSED — NO SKILL INVOKED (substitution: No geospatial skill available to the subagent. Inspected Webgl-Data-Globe-main (...)"
+          "status": "FAIL",
+          "detail": "artifact missing: test6-geospatial/index.html; artifact missing: test6-geospatial/validate.js; artifact missing: test6-geospatial/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test7-memory",
-          "status": "PASS",
-          "detail": "PASSED — NO SKILL INVOKED (substitution: No agent-memory / memory-graph SKILL.md is installed in any agent dir; both are ...)"
+          "status": "FAIL",
+          "detail": "artifact missing: test7-memory/ledger-svc/src/ledger.js; artifact missing: test7-memory/ledger-svc/test/ledger.test.js; artifact missing: test7-memory/verify-db.js; artifact missing: test7-memory/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test8-uieng",
-          "status": "PASS",
-          "detail": "PASSED — skills: animate, motion-anything, unslop, taste-skill"
+          "status": "FAIL",
+          "detail": "artifact missing: test8-uieng/src/app.jsx; artifact missing: test8-uieng/bundle.js; artifact missing: test8-uieng/validate.js; artifact missing: test8-uieng/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test9-dataset",
-          "status": "PASS",
-          "detail": "PASSED — NO SKILL INVOKED (substitution: No dataset-discovery skill available to the subagent; awesome-public-datasets wa...)"
+          "status": "FAIL",
+          "detail": "artifact missing: test9-dataset/analysis.js; artifact missing: test9-dataset/validate.js; artifact missing: test9-dataset/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test10-repo",
-          "status": "PASS",
-          "detail": "PASSED — NO SKILL INVOKED (substitution: Used codebase-memory-mcp MCP tools (index_repository / search_code / get_file_ou...)"
+          "status": "FAIL",
+          "detail": "artifact missing: test10-repo/fintech-dashboard/src/components/filter-controls.tsx; artifact missing: test10-repo/eslint-baseline.json; artifact missing: test10-repo/eslint-after.json; artifact missing: test10-repo/REPORT.md",
+          "severity": "error"
         },
         {
           "label": "benchmark test11-motionfix",
-          "status": "PASS",
-          "detail": "PASSED — skills: motion-anything"
+          "status": "FAIL",
+          "detail": "artifact missing: agent-motionfix/motionfix-proof.txt; artifact missing: agent-motionfix/cli-run.txt",
+          "severity": "error"
         }
       ],
-      "passed": 12,
-      "failed": 0
+      "passed": 1,
+      "failed": 11
     },
     "Skill package integrity": {
       "checks": [
@@ -205,7 +216,7 @@
         {
           "label": "skill package reference scan",
           "status": "PASS",
-          "detail": "145 skills scanned, 1028 relative references resolved, 5 missing"
+          "detail": "63 skills scanned, 94 relative references resolved, 5 missing"
         }
       ],
       "passed": 1,
@@ -214,16 +225,143 @@
     "Regression detection": {
       "checks": [
         {
-          "label": "no regressions vs previous run",
-          "status": "PASS",
-          "detail": "all previously-passing checks still pass"
+          "label": "no regression: Benchmark evidence / benchmark test1-ui-design",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test2-animation",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test3-graphics",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test4-webopt",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test5-dataviz",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test6-geospatial",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test7-memory",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test8-uieng",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test9-dataset",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test10-repo",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
+        },
+        {
+          "label": "no regression: Benchmark evidence / benchmark test11-motionfix",
+          "status": "FAIL",
+          "detail": "passed previously, fails now",
+          "severity": "error"
         }
       ],
-      "passed": 1,
-      "failed": 0
+      "passed": 0,
+      "failed": 11
     }
   },
   "failures": [
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test1-ui-design",
+      "detail": "artifact missing: test1-ui-design/index.html; artifact missing: test1-ui-design/DESIGN-QUALITY-REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test2-animation",
+      "detail": "artifact missing: test2-animation/index.html; artifact missing: test2-animation/validate.js; artifact missing: test2-animation/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test3-graphics",
+      "detail": "artifact missing: test3-graphics/index.html; artifact missing: test3-graphics/validate.js; artifact missing: test3-graphics/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test4-webopt",
+      "detail": "artifact missing: test4-webopt/before/index.html; artifact missing: test4-webopt/after/index.html; artifact missing: test4-webopt/audit.js; artifact missing: test4-webopt/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test5-dataviz",
+      "detail": "artifact missing: test5-dataviz/index.html; artifact missing: test5-dataviz/validate.js; artifact missing: test5-dataviz/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test6-geospatial",
+      "detail": "artifact missing: test6-geospatial/index.html; artifact missing: test6-geospatial/validate.js; artifact missing: test6-geospatial/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test7-memory",
+      "detail": "artifact missing: test7-memory/ledger-svc/src/ledger.js; artifact missing: test7-memory/ledger-svc/test/ledger.test.js; artifact missing: test7-memory/verify-db.js; artifact missing: test7-memory/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test8-uieng",
+      "detail": "artifact missing: test8-uieng/src/app.jsx; artifact missing: test8-uieng/bundle.js; artifact missing: test8-uieng/validate.js; artifact missing: test8-uieng/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test9-dataset",
+      "detail": "artifact missing: test9-dataset/analysis.js; artifact missing: test9-dataset/validate.js; artifact missing: test9-dataset/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test10-repo",
+      "detail": "artifact missing: test10-repo/fintech-dashboard/src/components/filter-controls.tsx; artifact missing: test10-repo/eslint-baseline.json; artifact missing: test10-repo/eslint-after.json; artifact missing: test10-repo/REPORT.md",
+      "severity": "error"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test11-motionfix",
+      "detail": "artifact missing: agent-motionfix/motionfix-proof.txt; artifact missing: agent-motionfix/cli-run.txt",
+      "severity": "error"
+    },
     {
       "section": "Skill package integrity",
       "label": "skill ships its references: create-skill [cursor-skills-cursor]",
@@ -253,16 +391,127 @@
       "label": "skill ships its references: skill-creator [agent]",
       "detail": "missing references/ooxml.md -> C:\\Users\\prakul\\.codex\\skills\\.system\\skill-creator\\references\\ooxml.md",
       "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test1-ui-design",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test2-animation",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test3-graphics",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test4-webopt",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test5-dataviz",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test6-geospatial",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test7-memory",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test8-uieng",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test9-dataset",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test10-repo",
+      "detail": "passed previously, fails now",
+      "severity": "error"
+    },
+    {
+      "section": "Regression detection",
+      "label": "no regression: Benchmark evidence / benchmark test11-motionfix",
+      "detail": "passed previously, fails now",
+      "severity": "error"
     }
   ],
-  "regressions": [],
+  "regressions": [
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test1-ui-design"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test2-animation"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test3-graphics"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test4-webopt"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test5-dataviz"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test6-geospatial"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test7-memory"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test8-uieng"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test9-dataset"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test10-repo"
+    },
+    {
+      "section": "Benchmark evidence",
+      "label": "benchmark test11-motionfix"
+    }
+  ],
   "summary": {
-    "passed": 29,
-    "failed": 5,
+    "passed": 17,
+    "failed": 27,
     "skillsDiscoveredInAgentDirs": 63,
     "skillsWithSkillMd": 63,
-    "repoSkillFiles": 660,
-    "registryResources": 35,
+    "repoSkillFiles": 665,
+    "registryResources": 37,
     "benchmarksRecorded": 11,
     "benchmarkStatusCounts": {
       "PASSED": 11

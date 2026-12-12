@@ -1,0 +1,140 @@
+{
+  "startedAt": "2026-12-03T06:00:02.626Z",
+  "dryRun": false,
+  "backup": "C:\\Users\\prakul\\AppData\\Local\\Temp\\opencode\\skill-rebuild\\backup-20261203T060002",
+  "moveIns": [
+    {
+      "name": "assemblyai",
+      "status": "already in shared"
+    },
+    {
+      "name": "codebase-memory",
+      "status": "already in shared"
+    },
+    {
+      "name": "bang-motion",
+      "status": "already in shared"
+    }
+  ],
+  "frontmatterFixes": [],
+  "junctionsCreated": [],
+  "junctionsFixed": [],
+  "replacedByJunction": [
+    {
+      "where": "project:.opencode/motion-ui",
+      "content": "SKILL.md byte-identical; project copy lacked supporting files"
+    }
+  ],
+  "preserved": [
+    "codex/.system"
+  ],
+  "warnings": [],
+  "final": {
+    "sharedTopLevel": 43,
+    "perAgent": {
+      "opencode": {
+        "total": 43,
+        "junctions": 43,
+        "realDirs": 0,
+        "missingFromShared": []
+      },
+      "cursor": {
+        "total": 43,
+        "junctions": 43,
+        "realDirs": 0,
+        "missingFromShared": []
+      },
+      "codex": {
+        "total": 43,
+        "junctions": 43,
+        "realDirs": 0,
+        "missingFromShared": []
+      },
+      "cline": {
+        "total": 43,
+        "junctions": 43,
+        "realDirs": 0,
+        "missingFromShared": []
+      },
+      "antigravity": {
+        "total": 43,
+        "junctions": 43,
+        "realDirs": 0,
+        "missingFromShared": []
+      }
+    },
+    "missingDescriptions": [],
+    "invocationFlags": [
+      "pick-ui-library",
+      "prototype"
+    ],
+    "frontmatterMismatches": []
+  },
+  "endedAt": "2026-12-03T06:00:03.432Z",
+  "runtimeVerification": {
+    "at": "2026-12-03T06:02:25.459Z",
+    "opencodeCli": {
+      "command": "opencode-cli run --standalone --auto -m opencode/mimo-v2.6-flash-free",
+      "skillRequested": "taste-skill",
+      "observed": "Skill \"taste-skill\" loaded -> NAME=taste-skill, HEADING=# Skill: taste-skill",
+      "verdict": "PASS (separate CLI process, junction chain readable, frontmatter name unified)"
+    },
+    "codexCli": {
+      "command": "codex exec --skip-git-repo-check (v0.153.4, gpt-5.6-terra)",
+      "sessions": [
+        {
+          "id": "01a23a7b-1002-7652-90ca-6aaf43abffa0",
+          "result": "task_complete / OK",
+          "manifest": {
+            "entries": 91,
+            "distinct": 89,
+            "duplicates": 2,
+            "note": "motion-ui x2 (project copy, since junctioned), visualize:visualize x2 (vendor plugin cache)"
+          }
+        },
+        {
+          "id": "01a23a7d-3a65-7020-9852-b29962a8ac42",
+          "result": "task_complete / OK",
+          "manifest": {
+            "entries": 85,
+            "distinct": 85,
+            "duplicates": 0,
+            "probes": {
+              "taste-skill": 1,
+              "design-taste-frontend": 0,
+              "redesign-skill": 1,
+              "redesign-existing-projects": 0,
+              "assemblyai": 1,
+              "codebase-memory": 1,
+              "unslop": 1,
+              "strix": 1,
+              "webcmd-usage": 1,
+              "ponytail:ponytail": 1,
+              "bang-motion:bang-motion": "present (plugin-style id)"
+            }
+          }
+        }
+      ],
+      "preRebuildBaseline": {
+        "entries": 106,
+        "distinct": 87,
+        "duplicates": 19
+      },
+      "verdict": "PASS (19 duplicate ids -> 0; unified skill names; .system and plugin roots untouched)"
+    },
+    "routingValidator": {
+      "result": "32/32 routed ids resolvable for opencode, cursor, codex, cline, antigravity"
+    },
+    "benchmarkRunner": {
+      "result": "17 PASS / 27 FAIL",
+      "breakdown": "11 artifact-missing + 11 regression-from-missing-artifacts + 5 known IDE-vendor reference gaps",
+      "cause": "benchmark deliverable files deleted from %TEMP%\\opencode\\skill-bench by OS temp cleanup (pre-dates this re-setup; dirs empty with 2026-11-20/23 mtimes)",
+      "note": "all skill-dependent checks pass; artifact re-execution is a pending user decision"
+    },
+    "notTested": [
+      "cursor (no CLI)",
+      "cline (no CLI)",
+      "antigravity (no CLI) — structurally verified only"
+    ]
+  }
+}
