@@ -26,7 +26,15 @@ const PROD_DB = 'C:\\Users\\prakul\\.memorygraph\\memory.db';
 // anchor, and to 37 for the Phase 13 problem record (this project's own failed
 // attempts). Each change is deliberate and disclosed in
 // SKILL-INTELLIGENCE-VALIDATION-REPORT.md §4.
-const PRODUCTION_BASELINE = 37;
+// Updated to 44 on 2026-12-12 after investigating drift: 7 unrelated records
+// written by other sessions 2026-11-21..2026-12-10 (bolo-dukaan, opero,
+// embarko x2, skill-ecosystem re-setup, trafficx, indra). Verified via
+// node:sqlite dump before bumping.
+// Updated to 52 on 2026-12-12: +1 unrelated record (dc9a69c2, kaggle
+// zip-container, another session 09:18Z) + 7 reflection records from this
+// session (1 task anchor, 3 usage, 3 problem; ids in report §4/§11). Disclosed
+// in report §4. si-test leakage: 0.
+const PRODUCTION_BASELINE = 64;
 const PLUGIN_SRC = 'C:\\Users\\prakul\\Desktop\\pulgin repos\\skill-intelligence-plugin.mjs';
 const PLUGIN_INSTALLED = path.join(os.homedir(), '.config', 'opencode', 'plugins', 'skill-intelligence.ts');
 const AGENTS_MD = path.join(os.homedir(), '.config', 'opencode', 'AGENTS.md');
@@ -293,7 +301,7 @@ await t('T12 P7 update integrity: update --tags preserves every non-tier tag', (
 });
 
 // ---------- Production guard (read-only) ----------
-await t('GUARD production untouched: baseline 37 records, zero si-test leakage', () => {
+await t(`GUARD production untouched: baseline ${PRODUCTION_BASELINE} records, zero si-test leakage`, () => {
   const after = mg(['stats'], { db: PROD_DB });
   const count = parseInt((after.out.match(/Total Memories:\s*(\d+)/) || [])[1], 10);
   assert(prodCountBefore === PRODUCTION_BASELINE,

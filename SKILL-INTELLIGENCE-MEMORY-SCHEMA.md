@@ -24,6 +24,25 @@ The `MemoryType` enum (source: `memory-graph-main` `models.ts`): `task, code_pat
 | Failed attempt / pitfall | `problem` (and `fix` if a fix follows) | failure is a first-class outcome, not hidden inside a success record |
 | One-off outcome summary | `solution` | only when the whole task produced a reusable fix |
 
+### Memory categories A–E (additive mapping — derived 2026-12-13)
+
+The self-improving-agent integration prompt referenced memory categories **A–E**; the
+original definitions were not present in retained context or on disk, so this mapping is
+**derived from the record types above** (user-approved 2026-12-13). It is additive only:
+no new record types, no new tags, no change to §3's vocabulary, no test change.
+
+| Category | Meaning | Where it lives |
+|---|---|---|
+| **A — Task anchors** | what was asked, class, trigger, outcome | `type:task` records (template §4) |
+| **B — Workflow / skill usage** | how a skill actually performed, deviations from its SKILL.md | `type:workflow` records |
+| **C — Problems / failed attempts** | failures first-class; the fix when one follows | `type:problem`, `type:fix` |
+| **D — Solutions / decisions** | reusable fixes and architectural decisions from a task | `type:solution` |
+| **E — Reference / design facts** | extracted design tokens, layout/interaction facts, reference-analysis specs | **file-first**: `docs/references/<slug>/` (reference-analysis skill); optionally a `type:file_context` pointer record. Project memory, never a global rule |
+
+Category E is deliberately file-first: specs are large, structured, and project-scoped —
+memory records point at them instead of duplicating them. Recall for E-type needs runs
+against the spec directory (and `memorygraph recall` for any pointer record).
+
 ## 3. Tag vocabulary (closed list — tests assert against it)
 
 | Tag | Written by | Meaning |
