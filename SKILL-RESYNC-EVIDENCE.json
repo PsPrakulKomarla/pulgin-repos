@@ -1,7 +1,7 @@
 {
-  "startedAt": "2026-12-31T16:03:14.195Z",
+  "startedAt": "2026-12-31T16:24:31.480Z",
   "dryRun": false,
-  "backup": "C:\\Users\\prakul\\AppData\\Local\\Temp\\opencode\\skill-rebuild\\backup-20261231T160314",
+  "backup": "C:\\Users\\prakul\\AppData\\Local\\Temp\\opencode\\skill-rebuild\\backup-20261231T162431",
   "moveIns": [
     {
       "name": "assemblyai",
@@ -18,14 +18,36 @@
   ],
   "frontmatterFixes": [],
   "junctionsCreated": [
-    "cursor/ponytail",
-    "cursor/reference-analysis",
-    "codex/ponytail",
-    "codex/reference-analysis",
-    "cline/ponytail",
-    "cline/reference-analysis",
-    "antigravity/ponytail",
-    "antigravity/reference-analysis"
+    "opencode/adaptive-skill-memory",
+    "opencode/agent-evolution",
+    "opencode/mcp-reverse-engineering",
+    "opencode/social-publisher",
+    "opencode/video-editing",
+    "opencode/video-production",
+    "cursor/adaptive-skill-memory",
+    "cursor/agent-evolution",
+    "cursor/mcp-reverse-engineering",
+    "cursor/social-publisher",
+    "cursor/video-editing",
+    "cursor/video-production",
+    "codex/adaptive-skill-memory",
+    "codex/agent-evolution",
+    "codex/mcp-reverse-engineering",
+    "codex/social-publisher",
+    "codex/video-editing",
+    "codex/video-production",
+    "cline/adaptive-skill-memory",
+    "cline/agent-evolution",
+    "cline/mcp-reverse-engineering",
+    "cline/social-publisher",
+    "cline/video-editing",
+    "cline/video-production",
+    "antigravity/adaptive-skill-memory",
+    "antigravity/agent-evolution",
+    "antigravity/mcp-reverse-engineering",
+    "antigravity/social-publisher",
+    "antigravity/video-editing",
+    "antigravity/video-production"
   ],
   "junctionsFixed": [],
   "replacedByJunction": [],
@@ -34,35 +56,35 @@
   ],
   "warnings": [],
   "final": {
-    "sharedTopLevel": 45,
+    "sharedTopLevel": 51,
     "perAgent": {
       "opencode": {
-        "total": 45,
-        "junctions": 45,
+        "total": 51,
+        "junctions": 51,
         "realDirs": 0,
         "missingFromShared": []
       },
       "cursor": {
-        "total": 45,
-        "junctions": 45,
+        "total": 51,
+        "junctions": 51,
         "realDirs": 0,
         "missingFromShared": []
       },
       "codex": {
-        "total": 45,
-        "junctions": 45,
+        "total": 51,
+        "junctions": 51,
         "realDirs": 0,
         "missingFromShared": []
       },
       "cline": {
-        "total": 45,
-        "junctions": 45,
+        "total": 51,
+        "junctions": 51,
         "realDirs": 0,
         "missingFromShared": []
       },
       "antigravity": {
-        "total": 45,
-        "junctions": 45,
+        "total": 51,
+        "junctions": 51,
         "realDirs": 0,
         "missingFromShared": []
       }
@@ -74,5 +96,5 @@
     ],
     "frontmatterMismatches": []
   },
-  "endedAt": "2026-12-31T16:03:15.698Z"
+  "endedAt": "2026-12-31T16:24:31.672Z"
 }

@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "suite": "Skill Router 2.0 Routing & Chaining Benchmarks",
+  "cases": [
+    {
+      "id": "bm-video-publish",
+      "prompt": "Create a cinematic 60-second promotional video for my AI startup and upload it to Instagram and YouTube",
+      "expectAnySkill": ["taste-skill", "video-production", "video-editing", "social-publisher"],
+      "expectMinChain": 4
+    },
+    {
+      "id": "bm-mcp-reverse",
+      "prompt": "Inspect this local stdio MCP server tool schema and build a compatible Rust implementation",
+      "expectAnySkill": ["mcp-reverse-engineering"]
+    },
+    {
+      "id": "bm-agent-evolution",
+      "prompt": "Audit agent routing accuracy across all five agents and propose an instruction improvement",
+      "expectAnySkill": ["agent-evolution"]
+    },
+    {
+      "id": "bm-adaptive-memory",
+      "prompt": "Record which skill combinations succeeded and learn my workflow preferences",
+      "expectAnySkill": ["adaptive-skill-memory"]
+    }
+  ]
+}

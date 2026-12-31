@@ -1,0 +1,7 @@
+{
+  "preferredSystemsLanguage": "rust",
+  "fallbackSystemsLanguage": "blood",
+  "requireApprovalBeforePublicPost": true,
+  "requireApprovalBeforePolicyChange": true,
+  "maxSkillsPerTask": 5
+}

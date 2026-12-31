@@ -171,6 +171,12 @@ output. Do not load a skill "just in case".
 | Extracting a shader / WebGL effect | `web-shader-extractor` |
 | Website -> design.md tokens | `web-to-design-md` |
 | Reference analysis / visual reverse engineering (URL, screenshot, mockup, repo) | `reference-analysis` |
+| Promotional/product video production (Remotion, Three.js, AI video) | `video-production` |
+| Video editing, FFmpeg, subtitles, audio mixing, rendering | `video-editing` |
+| Publishing to YouTube or Instagram Reels (approval-gated) | `social-publisher` |
+| Inspecting/re-implementing authorized MCP servers & schemas | `mcp-reverse-engineering` |
+| Agent audits, routing benchmarks, approval-gated evolution | `agent-evolution` |
+| Recording & learning from skill usage history | `adaptive-skill-memory` |
 | Worst-case data / break a UI | `break-ui` |
 | Finding an uninstalled skill | `find-skills` |
 

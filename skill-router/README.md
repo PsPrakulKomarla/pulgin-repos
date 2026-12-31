@@ -1,36 +1,40 @@
-# skill-router
+# Skill Router 2.0
 
-Zero-dependency Rust CLI that tells coding agents which skill(s) and registry resources to load for a task, enforces the max-3-skills rule, detects unsupported game-engine gaps, and validates the five-agent skill mirrors.
+Adaptive, zero-dependency Rust skill & resource router, workflow planner, ecosystem validator, and learning loop CLI.
 
-## Usage
+## Commands
 
 ```powershell
-# Route a task (human-readable or JSON)
-skill-router route "Build a landing page hero with GSAP text entrance and Three.js floating object"
-skill-router "Check my UI for generic AI-generated patterns" --json
+# Semantic routing + skill chaining + execution plan
+skill-router route "Create a cinematic 60-second promotional video for my AI startup and upload it to Instagram and YouTube" --agent antigravity
 
-# List all installed skills (including nested sub-skills) and registry resources
+# List all 74 skills (51 top-level + nested) and 45 registry resources
 skill-router list
 
-# Validate registry parity, skill frontmatter, 5-agent junctions, and routing tables
+# Validate registry parity, frontmatter, 5-agent junctions, and routing tables
 skill-router validate
 
-# Run the built-in 16-case routing benchmark
+# Run the 20-case routing & chaining benchmark
 skill-router benchmark
+
+# Detect overlapping skills and missing capability areas
+skill-router duplicates
+skill-router gaps
+
+# Adaptive learning loop (Observe -> Evaluate -> Learn)
+skill-router record --task "Promo video" --skills "taste-skill,video-production,video-editing,social-publisher" --agent antigravity --outcome success --duration-ms 4200
+skill-router learn
+
+# Approval-gated evolution
+skill-router evolve propose --title "Boost ffmpeg pipeline" --rationale "Observed 3 successes" --change "Increase video-editing weight"
+skill-router evolve list
+skill-router evolve approve <proposal-file>
 ```
 
-## Build & test
+## Build & Test
 
 ```powershell
-cargo +stable test --target x86_64-pc-windows-gnu
-cargo +stable build --release --target x86_64-pc-windows-gnu
+cargo +stable test
+cargo +stable build --release
 Copy-Item -Force target\x86_64-pc-windows-gnu\release\skill-router.exe "$env:USERPROFILE\.local\bin\skill-router.exe"
 ```
-
-## Live data sources
-
-- `RESOURCE-REGISTRY.json` (workspace root; checked for parity with `~/.ai-global/RESOURCE-REGISTRY.json`)
-- `GLOBAL-AGENT-POLICY.md` (`Trigger -> skill ID` table)
-- `game-animation-knowledge/metadata.json` (verified engine/technique list for gap detection)
-- `~/.agents/skills/*/SKILL.md` (including nested sub-skills)
-- Agent skill mirrors: OpenCode, Cursor, Codex, Cline, Antigravity

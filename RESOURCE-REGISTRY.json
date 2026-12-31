@@ -960,6 +960,42 @@
         "running the skill instructions themselves (router selects; agent loads SKILL.md)"
       ],
       "verification": "BUILT 2026-12-31 with Rust 1.101.0 (x86_64-pc-windows-gnu + WinLibs gcc); unit tests, validate, and benchmark executed."
+    },
+    "video-production": {
+      "path": "C:/Users/prakul/.agents/skills/video-production",
+      "type": "agent-skill (end-to-end video production orchestrator)",
+      "useWhen": ["promotional videos", "product demos", "Remotion/Three.js/GSAP video scenes", "configurable AI video providers"],
+      "doNotUseWhen": ["ordinary UI micro-interactions (use motion-anything)", "pure post-production cutting (use video-editing)"]
+    },
+    "video-editing": {
+      "path": "C:/Users/prakul/.agents/skills/video-editing",
+      "type": "agent-skill (deterministic FFmpeg/FFprobe post-production pipeline)",
+      "useWhen": ["cutting, merging, transcoding video", "loudness normalization", "burning subtitles", "ffprobe quality checks"],
+      "doNotUseWhen": ["scene generation or storyboarding (use video-production)"]
+    },
+    "social-publisher": {
+      "path": "C:/Users/prakul/.agents/skills/social-publisher",
+      "type": "agent-skill (approval-gated YouTube & Instagram Reels publishing)",
+      "useWhen": ["YouTube uploads, thumbnails, titles, scheduling", "Instagram Reels publishing", "captions & hashtags"],
+      "doNotUseWhen": ["public posting without explicit user approval"]
+    },
+    "mcp-reverse-engineering": {
+      "path": "C:/Users/prakul/.agents/skills/mcp-reverse-engineering",
+      "type": "agent-skill (authorized MCP server & tool schema analysis)",
+      "useWhen": ["inspecting local/authorized MCP servers", "JSON-RPC / stdio / Streamable HTTP schema analysis", "compatible MCP server implementation"],
+      "doNotUseWhen": ["unauthorized endpoints or bypassing access controls"]
+    },
+    "agent-evolution": {
+      "path": "C:/Users/prakul/.agents/skills/agent-evolution",
+      "type": "agent-skill (agent audits & approval-gated instruction evolution)",
+      "useWhen": ["auditing agent routing across 5 agents", "benchmarking evolution proposals", "managing rollback history"],
+      "doNotUseWhen": ["auto-editing global policies without pattern evidence and approval"]
+    },
+    "adaptive-skill-memory": {
+      "path": "C:/Users/prakul/.agents/skills/adaptive-skill-memory",
+      "type": "agent-skill (persistent skill usage history & outcome learning)",
+      "useWhen": ["recording skill execution outcomes", "learning preferred workflows", "tracking per-agent performance"],
+      "doNotUseWhen": ["general codebase structure queries (use codebase-memory)"]
     }
   }
 }
