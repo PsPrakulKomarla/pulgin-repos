@@ -183,6 +183,12 @@ output. Do not load a skill "just in case".
 5. State which skill you loaded in one line, so the choice is auditable.
 6. Optional CLI router: `C:\Users\prakul\.local\bin\skill-router.exe route "<task>"` (source in `skill-router/`, pure Rust) ranks skills/resources, checks engine gaps, and validates all 5 agent mirrors (`skill-router validate`).
 
+### Systems & native tooling language policy (Rust / Blood)
+
+- **Prefer Rust (or Blood when installed and appropriate)** automatically whenever a project needs a native CLI, high-throughput parser/indexer, validator, systems daemon, performance-critical module, or WebAssembly/native backend where interpreted scripts would be slow or fragile.
+- **Respect existing project stacks**: do not rewrite an existing JS/TS/Python app in Rust unless native performance or a standalone CLI/tool is needed; if the project is already in Rust/Blood or needs a new systems/CLI component, default to Rust (`~/.cargo/bin/cargo.exe`, configured for `x86_64-pc-windows-gnu`).
+- **Keep dependencies minimal** (Ponytail rule): prefer pure Rust stdlib before adding external crates.
+
 ## Resource usage rule
 
 Do not automatically read every resource.
