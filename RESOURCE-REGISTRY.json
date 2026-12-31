@@ -903,6 +903,63 @@
         "codebase-memory-mcp (different domain: code graph, not skill memory)"
       ],
       "verification": "PHASE 8-9 VERIFIED 2026-11-20: smoke test 16/16 assertions (whitelist, no-secret-leak, error outcomes, V1+V2 paths, garbage events do not throw); live runtime — plugin loaded by the running server (log: loading plugin, no failure), real observed events recorded including sessionID ses_e9b35822bffe0yU8qkGJTGX6ft; AGENTS.md section landed with BOM+CRLF preserved (195 words); opencode.jsonc NOT modified."
+    },
+    "reference-analysis": {
+      "path": "reference-analysis/skills/reference-analysis",
+      "type": "agent-skill (visual and application reverse engineering)",
+      "capabilities": {
+        "primary": [
+          "inspect a supplied URL, screenshot, mockup, existing web app, or repository before implementing from it",
+          "produce implementation-ready specs under docs/references/<slug>/"
+        ]
+      },
+      "installedTo": [
+        "~/.agents/skills/reference-analysis (junction -> repo)",
+        "~/.config/opencode/skills/reference-analysis",
+        "~/.cursor/skills/reference-analysis",
+        "~/.codex/skills/reference-analysis",
+        "~/.cline/skills/reference-analysis",
+        "~/.gemini/config/skills/reference-analysis"
+      ],
+      "dependencies": [
+        "none — instruction-file skill (picassoweb MCP optional for live inspection)"
+      ],
+      "useWhen": [
+        "reverse engineering a supplied reference (URL, screenshot, mockup, repo)",
+        "user says 'make it look like X' or supplies a design reference to match"
+      ],
+      "doNotUseWhen": [
+        "cloning a whole site with content replacement (use web-clone)",
+        "extracting only CSS tokens into design.md (use web-to-design-md)",
+        "extracting only shader effects (use web-shader-extractor)"
+      ],
+      "verification": "JUNCTIONED 2026-12-31 into ~/.agents/skills and all 5 agent skill dirs via resync_skills.js; validated by validate-routing-table.js (34/34 routed ids resolvable across all 5 agents)."
+    },
+    "skill-router": {
+      "path": "skill-router",
+      "type": "native Rust CLI (zero-dependency skill & resource router + ecosystem validator)",
+      "capabilities": {
+        "primary": [
+          "deterministic task -> skill (max 3) and registry resource routing with reasons, paths, and exclusions",
+          "unsupported-engine gap detection grounded in game-animation-knowledge/metadata.json",
+          "fast native validation of registry parity, skill frontmatter, 5-agent junction mirrors, and instruction routing tables"
+        ]
+      },
+      "license": "MIT",
+      "installedTo": [
+        "~/.local/bin/skill-router.exe (release binary built with Rust x86_64-pc-windows-gnu)"
+      ],
+      "dependencies": [
+        "none at runtime (pure Rust stdlib static binary; zero Cargo crates)"
+      ],
+      "useWhen": [
+        "deciding which skill(s) or registry resource to load for any coding, UI, motion, 3D, or security task",
+        "validating skill mirror parity and routing tables across all 5 coding agents"
+      ],
+      "doNotUseWhen": [
+        "running the skill instructions themselves (router selects; agent loads SKILL.md)"
+      ],
+      "verification": "BUILT 2026-12-31 with Rust 1.101.0 (x86_64-pc-windows-gnu + WinLibs gcc); unit tests, validate, and benchmark executed."
     }
   }
 }

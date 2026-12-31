@@ -146,15 +146,18 @@ function collectSkillIds() {
       if (!e.isDirectory() && !e.isSymbolicLink()) continue;
       const p = path.join(dir, e.name);
       if (exists(path.join(p, "SKILL.md"))) {
-        if (!byId.has(e.name)) byId.set(e.name, []);
-        byId.get(e.name).push(p);
+        let canonical = p;
+        try { canonical = fs.realpathSync(p); } catch { /* leave as-is */ }
+        if (!byId.has(e.name)) byId.set(e.name, new Set());
+        byId.get(e.name).add(canonical);
         // still recurse: nested skills (e.g. motion-anything/decision)
       }
       walk(p, depth + 1);
     }
   }
   for (const r of roots) walk(r, 0);
-  return byId;
+  // Convert Sets back to Arrays so callers see distinct realpath targets only.
+  return new Map([...byId.entries()].map(([k, set]) => [k, [...set]]));
 }
 
 /* =========================================================== STATIC CHECKS */
@@ -305,7 +308,7 @@ check("3. duplicates", "no duplicate 'bang-motion' skill ID across sources", () 
 
 check("4. opencode config", "opencode.jsonc exists and is parseable (JSONC)", () => {
   assert(exists(PATHS.opencodeConfig), "opencode.jsonc missing");
-  const raw = readText(PATHS.opencodeConfig);
+  const raw = readText(PATHS.opencodeConfig).replace(/^\uFEFF/, "");
   // strip // and /* */ comments (JSONC) without disturbing strings
   const stripped = raw
     .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -317,7 +320,7 @@ check("4. opencode config", "opencode.jsonc exists and is parseable (JSONC)", ()
 });
 
 check("4. opencode config", "skill source: built-in default OR explicit 'skills' key", () => {
-  const raw = readText(PATHS.opencodeConfig);
+  const raw = readText(PATHS.opencodeConfig).replace(/^\uFEFF/, "");
   const j = JSON.parse(
     raw.replace(/\/\*[\s\S]*?\*\//g, "").split(/\r?\n/).map((l) => l.replace(/(^|[^:])\/\/.*$/, "$1")).join("\n")
   );
@@ -329,7 +332,7 @@ check("4. opencode config", "skill source: built-in default OR explicit 'skills'
   // no key: rely on built-in default discovery of ~/.config/opencode/skills
   const parent = path.dirname(PATHS.skillDir);
   assert(exists(parent), `default skill source dir missing: ${parent}`);
-  const siblings = fs.readdirSync(parent, { withFileTypes: true }).filter((e) => e.isDirectory());
+  const siblings = fs.readdirSync(parent, { withFileTypes: true }).filter((e) => e.isDirectory() || e.isSymbolicLink());
   assert(siblings.length > 0, "default skill source contains no skills (discovery cannot be demonstrated)");
   return `no 'skills' key needed — built-in default source active with ${siblings.length} skill dirs (e.g. ${siblings[0].name})`;
 });

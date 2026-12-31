@@ -135,12 +135,14 @@ output. Do not load a skill "just in case".
 
 | Task is about... | Load |
 |---|---|
+| Writing, adding, refactoring, or fixing code | `ponytail` |
 | Writing or editing ANY `.md` file | `unslop` |
 | Design/UI docs or a visual design system | `unslop` + `impeccable` |
 | Auditing or critiquing an existing UI | `impeccable` |
 | UI that looks AI-generated / needs polishing | `unslop` |
 | New UI from a brief | `taste-skill`, then `impeccable` |
 | Redesigning an existing site/app | `redesign-skill` |
+| Cinematic motion graphics / promo videos / kinetic typography | `bang-motion` |
 | Choosing an animation stack | `motion-anything` -> `decision` + `motion-intent` |
 | A specific animation effect | `motion-anything` recipes |
 | Drag/swipe/sheet gestures | `gestures` |
@@ -168,6 +170,7 @@ output. Do not load a skill "just in case".
 | Cloning a website | `web-clone` |
 | Extracting a shader / WebGL effect | `web-shader-extractor` |
 | Website -> design.md tokens | `web-to-design-md` |
+| Reference analysis / visual reverse engineering (URL, screenshot, mockup, repo) | `reference-analysis` |
 | Worst-case data / break a UI | `break-ui` |
 | Finding an uninstalled skill | `find-skills` |
 
@@ -178,6 +181,7 @@ output. Do not load a skill "just in case".
 3. No match -> proceed without a skill, and say so if it looks like a gap.
 4. Never preload; at most 3 skills per task.
 5. State which skill you loaded in one line, so the choice is auditable.
+6. Optional CLI router: `C:\Users\prakul\.local\bin\skill-router.exe route "<task>"` (source in `skill-router/`, pure Rust) ranks skills/resources, checks engine gaps, and validates all 5 agent mirrors (`skill-router validate`).
 
 ## Resource usage rule
 
