@@ -3,5 +3,18 @@
   "fallbackSystemsLanguage": "blood",
   "requireApprovalBeforePublicPost": true,
   "requireApprovalBeforePolicyChange": true,
-  "maxSkillsPerTask": 5
+  "maxSkillsPerTask": 5,
+  "designAndMotionTaste": {
+    "aesthetic": "tactile-editorial-physics",
+    "reference": "https://iamtechartist.com/",
+    "palette": "warm cream graph-paper (#F7F4EC), deep ink (#121225), punchy accents (#2B2BD9, #FF6A12, #2BCB63, #FFB200, #BE8AFF)",
+    "typography": "bold geometric display headings with tight tracking (-0.04em) paired with clean sans body",
+    "motionCraft": [
+      "zero-bloat native CSS / WAAPI / IntersectionObserver / @property before heavy runtime libs",
+      "60fps compositor-only transforms & clip-path wipes (animation-timeline: view())",
+      "tactile Matter.js 2D physics with offscreen glyph caching, simT clock, and ghost spring return",
+      "scroll-velocity reactive marquees (skewX + direction reversal) and staggered word-split reveals (720ms / 70ms)",
+      "always sleep off-screen/hidden tabs and respect prefers-reduced-motion"
+    ]
+  }
 }

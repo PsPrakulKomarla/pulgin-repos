@@ -1,1 +1,1 @@
-{"workflows":[{"chain":"taste-skill -> video-production -> gsap-core -> video-editing -> social-publisher","count":1}]}
+{"workflows":[{"chain":"reference-analysis -> animate -> taste-skill -> adaptive-skill-memory","count":1},{"chain":"taste-skill -> video-production -> gsap-core -> video-editing -> social-publisher","count":1}]}

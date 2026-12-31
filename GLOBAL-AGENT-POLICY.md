@@ -195,6 +195,11 @@ output. Do not load a skill "just in case".
 - **Respect existing project stacks**: do not rewrite an existing JS/TS/Python app in Rust unless native performance or a standalone CLI/tool is needed; if the project is already in Rust/Blood or needs a new systems/CLI component, default to Rust (`~/.cargo/bin/cargo.exe`, configured for `x86_64-pc-windows-gnu`).
 - **Keep dependencies minimal** (Ponytail rule): prefer pure Rust stdlib before adding external crates.
 
+### User Design & Motion Taste (Creative / Interactive Web)
+
+- Reference benchmark: `docs/references/iamtechartist-com/` (tactile editorial craft: warm paper `#F7F4EC`, deep ink `#121225`, punchy accents, tight-tracked display headings, zero-bloat CSS/WAAPI/Matter.js physics).
+- Smoothness bar: compositor-only transforms & `clip-path` wipes (`animation-timeline: view()`), `IntersectionObserver` word-split reveals (`720ms`, `70ms` stagger, `cubic-bezier(.2,.8,.2,1)`), CSS `@property` synchronized impacts, offscreen canvas glyph caching, and `prefers-reduced-motion` fallbacks (recipes in `animate/RECIPES.md`).
+
 ## Resource usage rule
 
 Do not automatically read every resource.
